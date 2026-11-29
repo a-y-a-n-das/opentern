@@ -4502,9 +4502,6 @@ msgstr "स्केल"
 msgid "Scales and lines"
 msgstr "स्केल और रेखाएँ"
 
-msgid "Scales text"
-msgstr "स्केल टेक्स्ट"
-
 msgid "Screener"
 msgstr "स्क्रीनर"
 
@@ -4912,6 +4909,9 @@ msgstr "स्थिति"
 
 msgid "Status line"
 msgstr "स्टेटस लाइन"
+
+msgid "Status line and scale text"
+msgstr "स्टेटस लाइन और स्केल टेक्स्ट"
 
 msgid "StdDev"
 msgstr "मानक विचलन"

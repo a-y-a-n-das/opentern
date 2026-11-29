@@ -4502,9 +4502,6 @@ msgstr "Échelles"
 msgid "Scales and lines"
 msgstr "Échelles et lignes"
 
-msgid "Scales text"
-msgstr "Texte des échelles"
-
 msgid "Screener"
 msgstr "Filtre de valeurs"
 
@@ -4912,6 +4909,9 @@ msgstr "Statut"
 
 msgid "Status line"
 msgstr "Ligne d'état"
+
+msgid "Status line and scale text"
+msgstr "Texte de la ligne d’état et de l’échelle"
 
 msgid "StdDev"
 msgstr "Écart-type"

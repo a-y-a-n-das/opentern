@@ -4502,9 +4502,6 @@ msgstr "Skalor"
 msgid "Scales and lines"
 msgstr "Skalor och linjer"
 
-msgid "Scales text"
-msgstr "Skalornas text"
-
 msgid "Screener"
 msgstr "Aktiefilter"
 
@@ -4912,6 +4909,9 @@ msgstr "Status"
 
 msgid "Status line"
 msgstr "Statusrad"
+
+msgid "Status line and scale text"
+msgstr "Statusrads- och skaltext"
 
 msgid "StdDev"
 msgstr "Std.avv."

@@ -1013,7 +1013,7 @@ pub fn show(
             Align2::CENTER_CENTER,
             format!("{}, {}", chart.symbol.ticker(), chart.tf.label()),
             theme::display((g.rect.width() / 12.0).clamp(18.0, 56.0)),
-            motion::with_alpha(t.text, if t.dark { 0.05 } else { 0.06 }),
+            motion::with_alpha(pal.text, if t.dark { 0.05 } else { 0.06 }),
         );
     }
 
@@ -1139,7 +1139,7 @@ pub fn show(
                     Align2::LEFT_CENTER,
                     label,
                     font,
-                    if is_major { t.text } else { pal.scale_text },
+                    if is_major { pal.text } else { pal.scale_text },
                 );
             }
         }
@@ -1650,7 +1650,7 @@ pub fn show(
             Align2::CENTER_CENTER,
             msg,
             theme::regular(13.0),
-            t.text3,
+            pal.text2,
         );
         if chart.status == Status::Loading {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
@@ -3079,7 +3079,7 @@ fn legend(
                 let (label, text_col, dot_col, tip, next_open) = match &state {
                     opentern_core::calendar::State::Open => (
                         tr("Open").to_string(),
-                        t.pos,
+                        pal.text,
                         t.pos,
                         tr("Market open").to_string(),
                         None,
@@ -3091,8 +3091,8 @@ fn legend(
                             .unwrap_or_default();
                         (
                             tr("Closed").to_string(),
-                            t.text2,
-                            t.text3,
+                            pal.text,
+                            pal.text2,
                             trf!("Market closed{when}"),
                             *next,
                         )
@@ -3112,7 +3112,7 @@ fn legend(
                         Align2::LEFT_TOP,
                         opens,
                         theme::semibold(11.0),
-                        t.text2,
+                        pal.text2,
                     );
                     xx = r.right() + 8.0;
                     if let Some(next) = next_open {
@@ -3207,7 +3207,7 @@ fn legend(
                 let b = chart.bars[i];
                 let up = bar_color(chart, i, &b);
                 let vc = c32(if up { st.up_body } else { st.down_body });
-                let ohlc_color = if t.dark { Color32::WHITE } else { Color32::BLACK };
+                let ohlc_color = pal.text;
                 // A rate's open, high and low are its close: one value.
                 let values: &[(&str, f64)] = if daily_only {
                     &[("C", b.close)]
@@ -3285,7 +3285,7 @@ fn legend(
                     Align2::LEFT_TOP,
                     format!("{}  {}", ph::INFO, trm(&m)),
                     theme::regular(12.0),
-                    t.text2,
+                    pal.text2,
                 );
                 pos.y += LEGEND_ROW;
             }

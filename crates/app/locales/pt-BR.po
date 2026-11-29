@@ -4502,9 +4502,6 @@ msgstr "Escalas"
 msgid "Scales and lines"
 msgstr "Escalas e linhas"
 
-msgid "Scales text"
-msgstr "Texto das escalas"
-
 msgid "Screener"
 msgstr "Rastreador"
 
@@ -4912,6 +4909,9 @@ msgstr "Status"
 
 msgid "Status line"
 msgstr "Linha de status"
+
+msgid "Status line and scale text"
+msgstr "Texto da linha de status e da escala"
 
 msgid "StdDev"
 msgstr "Desv. pad."

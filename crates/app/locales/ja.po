@@ -4502,9 +4502,6 @@ msgstr "スケール"
 msgid "Scales and lines"
 msgstr "スケールと線"
 
-msgid "Scales text"
-msgstr "スケールの文字"
-
 msgid "Screener"
 msgstr "スクリーナー"
 
@@ -4912,6 +4909,9 @@ msgstr "状態"
 
 msgid "Status line"
 msgstr "ステータスライン"
+
+msgid "Status line and scale text"
+msgstr "ステータスラインと目盛りのテキスト"
 
 msgid "StdDev"
 msgstr "標準偏差"

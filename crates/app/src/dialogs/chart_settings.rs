@@ -261,6 +261,19 @@ fn theme_color(ui: &mut Ui, t: &Theme, c: &mut Option<Rgba>, fallback: egui::Col
     changed
 }
 
+fn chart_text_color(ui: &mut Ui, t: &Theme, c: &mut Option<Rgba>, fallback: egui::Color32) -> bool {
+    let mut v = c.unwrap_or(rgba(fallback));
+    let mut changed = color_button(ui, t, &mut v);
+    if changed {
+        *c = Some(v);
+    }
+    if c.is_some() && crate::widgets::text_link(ui, t, tr("Auto")).clicked() {
+        *c = None;
+        changed = true;
+    }
+    changed
+}
+
 fn up_down(ui: &mut Ui, t: &Theme, label: &str, up: &mut Rgba, down: &mut Rgba, show: Option<&mut bool>) -> bool {
     let mut changed = false;
     form_row(ui, t, label, |ui| {
@@ -450,6 +463,7 @@ fn status_tab(ui: &mut Ui, s: &mut ChartStyle) -> bool {
 
 fn scales_tab(ui: &mut Ui, t: &Theme, s: &mut ChartStyle) -> bool {
     let mut changed = false;
+    let pal = s.palette(t);
     section(ui, t, tr("Price scale"));
     for (v, label) in [
         (&mut s.last_price_label, tr("Symbol last price label")),
@@ -462,8 +476,8 @@ fn scales_tab(ui: &mut Ui, t: &Theme, s: &mut ChartStyle) -> bool {
         changed |= crate::widgets::checkbox(ui, v, label).changed();
     }
     section(ui, t, tr("Text"));
-    form_row(ui, t, tr("Scales text"), |ui| {
-        changed |= theme_color(ui, t, &mut s.scale_text, t.text2);
+    form_row(ui, t, tr("Status line and scale text"), |ui| {
+        changed |= chart_text_color(ui, t, &mut s.scale_text, pal.scale_text);
         crate::widgets::combo("scale-font")
             .width(60.0)
             .selected_text(s.scale_font.to_string())

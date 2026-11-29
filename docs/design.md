@@ -135,9 +135,10 @@ Magpie's themes, fonts, spacing, motion and hover rules provide the look. Sketch
   - **Status line:** logo, title format, OHLC values, bar change, volume, and indicator
     titles/inputs/values.
   - **Scales and lines:** price labels and lines for symbol, previous close, high/low,
-    indicators and countdown; scale placement; date and time formats.
+    indicators and countdown; scale placement and text size; date and time formats; a shared
+    status-line and scale text colour that contrasts with the chart canvas by default.
   - **Canvas:** background (solid or gradient), vertical and horizontal grid colours,
-    crosshair colour/style/width, watermark, scale text size and colour, margins.
+    crosshair colour/style/width, watermark and margins.
   - **Trading:** positions, orders and executions on the chart.
   - **Events:** dividends, splits, earnings, session breaks.
 - **Colour picker like TradingView's:** swatch grid, custom colours, opacity slider and

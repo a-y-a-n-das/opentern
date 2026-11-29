@@ -4502,9 +4502,6 @@ msgstr "刻度"
 msgid "Scales and lines"
 msgstr "刻度与线条"
 
-msgid "Scales text"
-msgstr "刻度文字"
-
 msgid "Screener"
 msgstr "筛选器"
 
@@ -4912,6 +4909,9 @@ msgstr "状态"
 
 msgid "Status line"
 msgstr "状态行"
+
+msgid "Status line and scale text"
+msgstr "状态行和刻度文本"
 
 msgid "StdDev"
 msgstr "标准差"
