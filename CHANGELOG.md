@@ -23,6 +23,11 @@
   it the saved default for the next drawing of that tool.
 - **Drawing handles show how they resize.** Single-axis handles are square, while
   handles that move in both dimensions stay round.
+- **Drawing modifiers are more precise.** Hold Shift while placing or dragging a
+  trendline endpoint to snap its angle in 45° steps. Hold Alt to temporarily
+  bypass magnet snapping during a placement or point drag.
+- **Compare panes can fill the chart.** Double-click a pane to focus its symbol
+  or indicator; double-click it again to restore the other panes.
 - **Template changes are confirmed.** Saving over an existing name asks before
   replacing it, offers matching saved names while typing, and asks before deleting.
 - **Drawing text styles apply consistently.** Bold and italic now work for

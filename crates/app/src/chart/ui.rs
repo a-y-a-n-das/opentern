@@ -78,6 +78,8 @@ pub struct ChartUi {
     /// The price the "+" menu is open at: its crosshair line stays while
     /// the menu is up (the chart takes no pointer then).
     pub pinned_price: Option<f64>,
+    /// Temporarily expanded chart pane; toggled by double-clicking its plot.
+    pub zoomed_pane: Option<u64>,
 }
 
 impl Default for ChartUi {
@@ -95,6 +97,7 @@ impl Default for ChartUi {
             alert_drag: None,
             drawbar_pos: None,
             pinned_price: None,
+            zoomed_pane: None,
         }
     }
 }
@@ -212,6 +215,10 @@ pub fn show(
 ) -> Vec<Action> {
     let mut actions = Vec::new();
     chart.replay_tick(ui.ctx());
+    cui.main_rect = Rect::NOTHING;
+    cui.zoomed_pane = cui
+        .zoomed_pane
+        .filter(|id| chart.panes.iter().any(|pane| pane.id == *id));
     let full = ui.max_rect();
     let pal = chart.style.palette(t);
     let painter = ui.painter_at(full);
@@ -304,11 +311,16 @@ pub fn show(
 
     // ---- panes
     let total_w: f32 = chart.panes.iter().map(|p| p.weight.max(0.05)).sum();
+    let zoomed_pane = cui.zoomed_pane;
     let mut y = plot_all.top();
     let mut geos: Vec<PaneGeo> = Vec::new();
     let pane_count = chart.panes.len();
     for (k, pane) in chart.panes.iter().enumerate() {
-        let h = plot_all.height() * pane.weight.max(0.05) / total_w;
+        let h = if let Some(id) = zoomed_pane {
+            if pane.id == id { plot_all.height() } else { 0.0 }
+        } else {
+            plot_all.height() * pane.weight.max(0.05) / total_w
+        };
         let bottom = if k + 1 == pane_count { plot_all.bottom() } else { y + h };
         let rect = Rect::from_min_max(pos2(plot_all.left(), y), pos2(plot_all.right(), bottom));
         y = bottom;
@@ -364,6 +376,14 @@ pub fn show(
             }
         }
         let mut format = Format::Price;
+        if !main
+            && let Some(c) = chart
+                .compares
+                .iter()
+                .find(|c| c.mode == CompareMode::Pane && c.pane == pane.id)
+        {
+            format = Format::Fixed(c.symbol.precision() as u8);
+        }
         let mut first_study = true;
         // Script labels need head room beyond their price (TradingView
         // leaves it), so the top and bottom margins grow when any show.
@@ -522,11 +542,11 @@ pub fn show(
     let on_main = plot_resp
         .interact_pointer_pos()
         .or(pointer)
-        .is_some_and(|p| geos.first().is_some_and(|g| g.rect.contains(p)));
+        .is_some_and(|p| geos.first().is_some_and(|g| g.rect.is_positive() && g.rect.contains(p)));
     // Chart trading: paper order tags drag their order; × cancels (or
     // closes the position). They sit above the plot, so they win the press.
     let mut paper_used = false;
-    if interactive && let Some(g) = geos.first() {
+    if interactive && let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         let tick = if chart.symbol.tick_size > 0.0 {
             chart.symbol.tick_size
         } else {
@@ -576,7 +596,7 @@ pub fn show(
     }
     // Active alert dragging on the chart.
     let mut alert_used = false;
-    if interactive && let Some(g) = geos.first() {
+    if interactive && let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         let tick = if chart.symbol.tick_size > 0.0 {
             chart.symbol.tick_size
         } else {
@@ -644,7 +664,7 @@ pub fn show(
         && !tools.tool.is_drawing()
         && !cui.draw.busy()
         && cui.paper_drag.is_none()
-        && let (Some(p), Some(g)) = (pointer, geos.first())
+        && let (Some(p), Some(g)) = (pointer, geos.first().filter(|g| g.rect.is_positive()))
         && g.rect.contains(p)
         && !plot_resp.dragged()
     {
@@ -676,6 +696,7 @@ pub fn show(
         && interactive
         && n > 0
         && !choosing
+        && geos.first().is_some_and(|g| g.rect.is_positive())
         && (on_main || tools.tool.is_drawing())
         && super::drawing_ui::handle(
             ui,
@@ -687,6 +708,16 @@ pub fn show(
             geos[0].y,
             geos[0].rect,
         );
+    if interactive
+        && plot_resp.double_clicked()
+        && cui.draw.open_settings.is_none()
+        && let Some(p) = plot_resp.interact_pointer_pos().or(pointer)
+        && let Some(k) = geos.iter().position(|g| g.rect.is_positive() && g.rect.contains(p))
+    {
+        let id = chart.panes[k].id;
+        cui.zoomed_pane = (cui.zoomed_pane != Some(id)).then_some(id);
+        ui.ctx().request_repaint();
+    }
     if (tools.tool.is_drawing() || tools.tool == super::draw::Tool::Measure) && interactive {
         ui.ctx().set_cursor_icon(egui::CursorIcon::Crosshair);
     }
@@ -740,9 +771,10 @@ pub fn show(
         sense(Sense::click_and_drag()),
     );
     if scale_resp.drag_started() {
-        cui.scale_drag = scale_resp
-            .interact_pointer_pos()
-            .and_then(|p| geos.iter().position(|g| p.y >= g.rect.top() && p.y <= g.rect.bottom()));
+        cui.scale_drag = scale_resp.interact_pointer_pos().and_then(|p| {
+            geos.iter()
+                .position(|g| g.rect.is_positive() && p.y >= g.rect.top() && p.y <= g.rect.bottom())
+        });
     }
     if scale_resp.dragged()
         && let Some(k) = cui.scale_drag
@@ -766,7 +798,9 @@ pub fn show(
         let scroll = ui.input(|i| i.smooth_scroll_delta);
         if scroll.y != 0.0
             && let Some(p) = pointer
-            && let Some(k) = geos.iter().position(|g| p.y >= g.rect.top() && p.y <= g.rect.bottom())
+            && let Some(k) = geos
+                .iter()
+                .position(|g| g.rect.is_positive() && p.y >= g.rect.top() && p.y <= g.rect.bottom())
         {
             let g = &geos[k];
             let pane = &mut chart.panes[k];
@@ -787,9 +821,10 @@ pub fn show(
         cui.scale_drag = None;
     }
     if scale_resp.double_clicked()
-        && let Some(k) = scale_resp
-            .interact_pointer_pos()
-            .and_then(|p| geos.iter().position(|g| p.y >= g.rect.top() && p.y <= g.rect.bottom()))
+        && let Some(k) = scale_resp.interact_pointer_pos().and_then(|p| {
+            geos.iter()
+                .position(|g| g.rect.is_positive() && p.y >= g.rect.top() && p.y <= g.rect.bottom())
+        })
     {
         chart.panes[k].scale.auto = true;
     }
@@ -911,6 +946,9 @@ pub fn show(
     let _ = time_resp.on_hover_cursor(egui::CursorIcon::ResizeHorizontal);
     // Pane dividers.
     for (k, g) in geos.iter().enumerate().skip(1) {
+        if !geos[k - 1].rect.is_positive() || !g.rect.is_positive() {
+            continue;
+        }
         let yk = g.rect.top();
         let r = Rect::from_min_max(pos2(plot_all.left(), yk - 3.0), pos2(full.right(), yk + 3.0));
         let resp = ui.interact(r, Id::new(("chart-divider", chart.id, k)), Sense::drag());
@@ -1006,7 +1044,7 @@ pub fn show(
 
     // ---- watermark
     if chart.style.watermark
-        && let Some(g) = geos.first()
+        && let Some(g) = geos.first().filter(|g| g.rect.is_positive())
     {
         painter.text(
             g.rect.center(),
@@ -1019,7 +1057,7 @@ pub fn show(
 
     // ---- main pane: bottom studies (volume), series, overlays
     let clip_painter = |r: Rect| painter.with_clip_rect(r);
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         let p = clip_painter(g.rect);
         // Volume and friends: their own scale in the bottom fifth.
         for s in chart
@@ -1073,6 +1111,9 @@ pub fn show(
     }
     // ---- sub panes
     for (k, g) in geos.iter().enumerate().skip(1) {
+        if !g.rect.is_positive() {
+            continue;
+        }
         let pane_id = chart.panes[k].id;
         let p = clip_painter(g.rect);
         for s in chart.studies.iter().filter(|s| s.pane == pane_id && s.shown(chart.tf)) {
@@ -1094,15 +1135,17 @@ pub fn show(
             draw_study(&p, &chart.bars, s, &g.y, &x, first, last, n, ppp, g.rect);
         }
         // Divider line above the pane.
-        painter.hline(
-            full.x_range(),
-            snap(g.rect.top(), ppp),
-            Stroke::new(DIVIDER, pal.border),
-        );
+        if g.rect.top() > plot_all.top() {
+            painter.hline(
+                full.x_range(),
+                snap(g.rect.top(), ppp),
+                Stroke::new(DIVIDER, pal.border),
+            );
+        }
     }
 
     // ---- drawings, on the main pane
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         super::drawing_ui::paint(&painter, chart, &cui.draw, tools, x, g.y, g.rect, pal.bg);
         cui.main_rect = g.rect;
     }
@@ -1144,7 +1187,7 @@ pub fn show(
             }
         }
     }
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         for (ci, col, y) in &owns {
             let c = &chart.compares[*ci];
             painter.vline(snap(col.left(), ppp), col.y_range(), Stroke::new(1.0, pal.border));
@@ -1190,6 +1233,9 @@ pub fn show(
     // ---- last-value labels on the price scale
     let tag_h = 18.0;
     for (k, g) in geos.iter().enumerate() {
+        if !g.rect.is_positive() {
+            continue;
+        }
         let pane_id = chart.panes[k].id;
         let mut tags: Vec<(f32, String, Color32, Option<String>)> = Vec::new();
         if k == 0 {
@@ -1386,7 +1432,7 @@ pub fn show(
             }
         }
     }
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         for (ci, col, y) in &owns {
             let c = &chart.compares[*ci];
             let Some(b) = c.bars.last() else { continue };
@@ -1418,7 +1464,7 @@ pub fn show(
     }
 
     // ---- the quick measure's ends, marked on both axes
-    if let (Some(m), Some(g)) = (cui.draw.measure(), geos.first()) {
+    if let (Some(m), Some(g)) = (cui.draw.measure(), geos.first().filter(|g| g.rect.is_positive())) {
         let col = super::draw::measure_color(m.b.p >= m.a.p);
         let tm = super::draw::TimeMap {
             bars: &chart.bars,
@@ -1465,7 +1511,7 @@ pub fn show(
     // The "+" menu's price: its dashed line and price tag stay while the
     // menu is open.
     if pointer.is_none_or(|p| !plot_all.contains(p))
-        && let (Some(v), Some(g)) = (cui.pinned_price, geos.first())
+        && let (Some(v), Some(g)) = (cui.pinned_price, geos.first().filter(|g| g.rect.is_positive()))
     {
         let y = snap(g.y.y(v), ppp);
         if g.rect.y_range().contains(y) {
@@ -1632,14 +1678,24 @@ pub fn show(
         .map(|i| i as usize)
         .or(n.checked_sub(1));
     cui.hover_index = legend_idx;
-    legend(ui, chart, &geos, legend_idx, &pal, t, &mut actions, tools.logos);
-    if let Some(g) = geos.first() {
+    legend(
+        ui,
+        chart,
+        &geos,
+        legend_idx,
+        cui.zoomed_pane,
+        &pal,
+        t,
+        &mut actions,
+        tools.logos,
+    );
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         super::drawing_ui::paint_measure(&painter, chart, &cui.draw, x, g.y, g.rect);
     }
 
     // ---- states with nothing to draw yet
     if n == 0
-        && let Some(g) = geos.first()
+        && let Some(g) = geos.first().filter(|g| g.rect.is_positive())
     {
         let msg = match &chart.status {
             Status::Error(e) | Status::Offline(e) => trm(e).into_owned(),
@@ -1684,7 +1740,7 @@ pub fn show(
         }
     }
     if chart.replay.is_some()
-        && let Some(g) = geos.first()
+        && let Some(g) = geos.first().filter(|g| g.rect.is_positive())
     {
         super::replay::controls(ui, chart, t, g.rect);
     }
@@ -3034,6 +3090,7 @@ fn legend(
     chart: &mut Chart,
     geos: &[PaneGeo],
     idx: Option<usize>,
+    zoomed_pane: Option<u64>,
     pal: &Palette,
     t: &Theme,
     actions: &mut Vec<Action>,
@@ -3048,6 +3105,9 @@ fn legend(
     let st = chart.style.clone();
     let prec = chart.precision();
     for (k, g) in geos.iter().enumerate() {
+        if !g.rect.is_positive() {
+            continue;
+        }
         let pane_id = chart.panes[k].id;
         let mut pos = g.rect.left_top() + vec2(10.0, 8.0);
         if k == 0 && st.show_title {
@@ -3289,6 +3349,40 @@ fn legend(
                 );
                 pos.y += LEGEND_ROW;
             }
+        }
+        if k != 0
+            && zoomed_pane == Some(pane_id)
+            && st.show_title
+            && let Some(c) = chart
+                .compares
+                .iter()
+                .find(|c| c.visible && c.mode == CompareMode::Pane && c.pane == pane_id)
+        {
+            let slot = painter.add(egui::Shape::Noop);
+            let tpos = match logos {
+                Some(l) => {
+                    l.paint(&painter, t, &c.symbol, pos + vec2(9.0, 8.5), 9.0);
+                    pos + vec2(24.0, 0.0)
+                }
+                None => pos,
+            };
+            let title = format!("{} · {}", c.symbol.ticker(), chart.tf.label());
+            let title_rect = painter.text(tpos, Align2::LEFT_TOP, title, symbol_title.clone(), pal.text);
+            let value = idx
+                .and_then(|i| chart.bars.get(i))
+                .and_then(|b| c.close_at(b.time))
+                .or_else(|| c.bars.last().map(|b| b.close))
+                .map(|v| format::price(v, c.symbol.precision()))
+                .unwrap_or_else(|| tr("Loading…").to_string());
+            let value_rect = painter.text(
+                pos2(title_rect.right() + 8.0, pos.y),
+                Align2::LEFT_TOP,
+                value,
+                font.clone(),
+                c32(c.color),
+            );
+            legend_backing(&painter, slot, pos, value_rect.right() + 8.0, LEGEND_ROW, pal, t, false);
+            pos.y += LEGEND_ROW;
         }
         if k == 0 {
             for ci in 0..chart.compares.len() {

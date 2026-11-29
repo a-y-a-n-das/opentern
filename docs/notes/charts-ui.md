@@ -24,6 +24,9 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   import carry them with no extra code.
 - **Drawing handles**: round for two-axis movement and square for single-axis changes
   (rectangle edge midpoints, horizontal/vertical lines and position-tool handles).
+- Hold **Shift** to snap a trendline angle to 45° increments while placing it or
+  dragging either endpoint. Hold **Alt** during placement or a point drag to temporarily
+  bypass magnet snapping.
 - **Drawing text styles**: a shared styled text layout applies bold and italic to every
   tool that supports drawing text, including trendlines, rectangles and text annotations.
 - **Drawing settings** (`DrawingSettings`): double-click a visible drawing or use its
@@ -74,6 +77,8 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
 - **Compare/overlay** (`Chart::compares`): Compare puts the scale in percent and
   scales each symbol from the first visible bar; Overlay draws on its own fitted
   scale. As-of join on time. Legend rows with hide/remove. Saved in the layout.
+  Double-click a pane to expand it to the chart, hiding the other panes; double-click
+  again to restore them.
 - **Bar replay** (`chart/replay.rs`): Replay → click a bar → play/pause, step,
   speed (10 s … 0.03 s per bar), jump to real time. Live data goes to the hidden
   bars meanwhile; studies and strategies only see replayed bars; no history paging

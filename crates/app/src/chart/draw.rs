@@ -942,6 +942,25 @@ impl TimeMap<'_> {
         }
     }
 
+    /// The interpolated time at `x`, without snapping to a whole bar.
+    pub fn time_at(&self, x: f32) -> i64 {
+        let i = self.x.index(x);
+        let b = self.bars;
+        if b.is_empty() {
+            return 0;
+        }
+        let last = b.len() - 1;
+        if i < 0.0 {
+            return b[0].time + (i * self.step as f64).round() as i64;
+        }
+        if i >= last as f64 {
+            return b[last].time + ((i - last as f64) * self.step as f64).round() as i64;
+        }
+        let left = i.floor() as usize;
+        let fraction = i - left as f64;
+        b[left].time + (fraction * (b[left + 1].time - b[left].time) as f64).round() as i64
+    }
+
     /// The bar index nearest to `x`, if it's a real bar.
     pub fn bar(&self, x: f32) -> Option<usize> {
         let i = self.x.index(x).round();
@@ -2205,6 +2224,10 @@ mod tests {
         assert_eq!(g.tm.index(-2 * 3_600_000), -2.0);
         assert_eq!(g.tm.time(g.tm.x(5 * 3_600_000)), 5 * 3_600_000);
         assert_eq!(g.tm.time(g.tm.x(14 * 3_600_000)), 14 * 3_600_000);
+        assert_eq!(
+            g.tm.time_at(g.tm.x(3 * 3_600_000 + 1_800_000)),
+            3 * 3_600_000 + 1_800_000
+        );
     }
 
     #[test]

@@ -3,7 +3,7 @@
 use super::Chart;
 use super::draw::{self, Anchor, DrawStyle, Drawing, Geo, Part, Tool};
 use super::paint::{XMap, YMap};
-use egui::{Pos2, Rect, Response, Ui};
+use egui::{Pos2, Rect, Response, Ui, vec2};
 
 /// The drawing toolbar's state, as the chart needs it this frame.
 pub struct Tools<'a> {
@@ -85,6 +85,23 @@ fn geo<'a>(chart: &'a Chart, x: XMap, y: YMap, rect: Rect) -> Geo<'a> {
     }
 }
 
+fn snap_trendline_point(chart: &Chart, x: XMap, y: YMap, rect: Rect, fixed: Anchor, pointer: Pos2) -> Anchor {
+    let g = geo(chart, x, y, rect);
+    let origin = g.pos(fixed);
+    let delta = pointer - origin;
+    let length = delta.length();
+    if length <= f32::EPSILON {
+        return g.anchor(pointer);
+    }
+    let step = std::f32::consts::FRAC_PI_4;
+    let angle = (delta.y.atan2(delta.x) / step).round() * step;
+    let snapped = origin + vec2(angle.cos(), angle.sin()) * length;
+    Anchor {
+        t: g.tm.time_at(snapped.x),
+        p: g.y.value(snapped.y),
+    }
+}
+
 /// Handles pointer input for drawings. Returns true when it used the drag
 /// (so the chart doesn't pan).
 #[allow(clippy::too_many_arguments)]
@@ -104,10 +121,11 @@ pub fn handle(
     // A drag is recognised a few pixels after the button went down; aim it
     // where the button went down (a thin line may be out of reach by then).
     let origin = ui.input(|i| i.pointer.press_origin()).or(press);
+    let magnet = tools.magnet && !ui.input(|i| i.modifiers.alt);
     let anchor_at = |chart: &Chart, p: Pos2| {
         let g = geo(chart, x, y, rect);
         let mut a = g.anchor(p);
-        if tools.magnet {
+        if magnet {
             let bar = g.tm.bar(p.x).map(|i| &chart.bars[i]);
             a.p = draw::magnet(bar, a.p, &y, p.y);
         }
@@ -221,7 +239,14 @@ pub fn handle(
         }
         // Follow the pointer with the point being placed.
         if let (Some(p), Some(d)) = (pointer, du.placing.as_mut()) {
-            let a = anchor_at_raw(chart, x, y, rect, p, tools.magnet);
+            let a = if shift
+                && tools.tool == Tool::TrendLine
+                && let Some(fixed) = d.pts.first().copied()
+            {
+                snap_trendline_point(chart, x, y, rect, fixed, p)
+            } else {
+                anchor_at_raw(chart, x, y, rect, p, magnet)
+            };
             if let Some(last) = d.pts.last_mut() {
                 *last = a;
             }
@@ -230,7 +255,14 @@ pub fn handle(
         let place = resp.clicked() || resp.drag_started() || (resp.drag_stopped() && du.placing.is_some());
         let at = if resp.drag_started() { origin } else { press.or(pointer) };
         if place && let Some(p) = at {
-            let a = anchor_at(chart, p);
+            let a = if shift
+                && tools.tool == Tool::TrendLine
+                && let Some(fixed) = du.placing.as_ref().and_then(|d| d.pts.first()).copied()
+            {
+                snap_trendline_point(chart, x, y, rect, fixed, p)
+            } else {
+                anchor_at(chart, p)
+            };
             match du.placing.as_mut() {
                 None => {
                     let d = draw::start(
@@ -411,7 +443,16 @@ pub fn handle(
             && let Some(p) = press
         {
             // Whole drawings move freely; points snap with the magnet.
-            let to = anchor_at_raw(chart, x, y, rect, p, tools.magnet && part != Part::Body);
+            let to = if shift
+                && let Part::Point(i) = part
+                && let Some(d) = chart.drawings.iter().find(|d| d.id == id)
+                && d.tool == Tool::TrendLine
+                && let Some(fixed) = d.pts.get(if i == 0 { 1 } else { 0 }).copied()
+            {
+                snap_trendline_point(chart, x, y, rect, fixed, p)
+            } else {
+                anchor_at_raw(chart, x, y, rect, p, magnet && part != Part::Body)
+            };
             let tm = draw::TimeMap {
                 bars: &chart.bars,
                 step: chart.tf.millis().unwrap_or(30 * 86_400_000),
@@ -511,5 +552,46 @@ pub fn paint_measure(painter: &egui::Painter, chart: &Chart, du: &DrawUi, x: XMa
         let g = geo(chart, x, y, rect);
         let p = painter.with_clip_rect(rect);
         draw::paint_measure(&p, &chart.symbol, &chart.bars, &g, m.a, m.b);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use opentern_core::{Bar, Timeframe};
+
+    #[test]
+    fn shift_snap_keeps_trendline_at_a_45_degree_increment() {
+        let symbol = opentern_core::starter_watchlist().remove(0);
+        let mut chart = Chart::new(1, symbol, Timeframe::parse("1h").unwrap());
+        chart.bars = (0..20)
+            .map(|i| Bar {
+                time: i * 1_000,
+                open: 100.0,
+                high: 110.0,
+                low: 90.0,
+                close: 100.0,
+                volume: 1.0,
+            })
+            .collect();
+        let x = XMap {
+            right: 1_000.0,
+            right_index: 19.0,
+            bar_w: 10.0,
+        };
+        let y = YMap {
+            top: 0.0,
+            bottom: 400.0,
+            lo: 0.0,
+            hi: 400.0,
+            log: false,
+        };
+        let rect = Rect::from_min_max(Pos2::ZERO, Pos2::new(1_000.0, 400.0));
+        let fixed = Anchor { t: 10_000, p: 200.0 };
+        let origin = geo(&chart, x, y, rect).pos(fixed);
+        let snapped = snap_trendline_point(&chart, x, y, rect, fixed, origin + vec2(20.0, -23.0));
+        let delta = geo(&chart, x, y, rect).pos(snapped) - origin;
+
+        assert!((delta.x.abs() - delta.y.abs()).abs() < 0.01);
     }
 }

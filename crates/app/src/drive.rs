@@ -1892,6 +1892,47 @@ mod formula_tests {
     }
 
     #[test]
+    fn double_clicking_a_compare_pane_expands_and_restores_it() {
+        use crate::chart::CompareMode;
+        let mut d = Driver::new("compare-pane-zoom");
+        let eth = opentern_core::starter_watchlist().remove(1);
+        d.app.add_compare(eth, CompareMode::Pane);
+        d.wait(|a| a.chart.compares.first().is_some_and(|c| !c.bars.is_empty()));
+        d.frame(vec![]);
+
+        let pane_id = d.app.chart.compares[0].pane;
+        let main = d.app.chart_ui.main_rect;
+        let pane_y = (main.bottom() + d.app.grid_rect.bottom() - 28.0) / 2.0;
+        let point = pos2(main.center().x, pane_y);
+        d.click(point);
+        d.click(point);
+        assert_eq!(d.app.chart_ui.zoomed_pane, Some(pane_id));
+        d.frame(vec![]);
+        assert!(!d.app.chart_ui.main_rect.is_positive());
+
+        for _ in 0..30 {
+            d.frame(vec![]);
+        }
+        let focused = d.app.grid_rect.center();
+        d.click(focused);
+        d.click(focused);
+        assert_eq!(d.app.chart_ui.zoomed_pane, None);
+        d.frame(vec![]);
+        assert!(d.app.chart_ui.main_rect.is_positive());
+
+        for _ in 0..30 {
+            d.frame(vec![]);
+        }
+        let normal_height = d.app.chart_ui.main_rect.height();
+        let main_pane = d.app.chart_ui.main_rect.center();
+        d.click(main_pane);
+        d.click(main_pane);
+        assert_eq!(d.app.chart_ui.zoomed_pane, Some(0));
+        d.frame(vec![]);
+        assert!(d.app.chart_ui.main_rect.height() > normal_height);
+    }
+
+    #[test]
     fn shift_drag_measures_and_a_click_clears() {
         let mut d = Driver::new("measure");
         let (a, b) = (d.at(0.3, 0.6), d.at(0.6, 0.3));
