@@ -12,13 +12,46 @@ TradingView's Strategy Report, alerts, paper trading and a coding agent beside
 the chart. It's for analysis: it never places real orders. A native Rust app for Linux, macOS and Windows, with no account and no
 telemetry. Your data stays on your computer.
 
-[Website](https://a-y-a-n-das.github.io/opentern/) · [Install](#install) · [Features](#features) · [Scripting](#scripting) · [Keyboard](#keyboard) · [Your data](#your-data) · [Building](#building-from-source)
+[Website](https://a-y-a-n-das.github.io/opentern/) · [Install](#install) · [What you can do](#what-you-can-do) · [Scripting](#scripting) · [Keyboard](#keyboard) · [Your data](#your-data) · [Building](#building-from-source)
 
 <img src="site/media/home-dark.webp" alt="Opentern's chart with Bollinger Bands, RSI, a strategy and the watchlist" width="900">
 
 </div>
 
-## Features
+## Built on upstream. Extended by this fork.
+
+This repository began as a fork of
+[Opentern by Ahaan Shah](https://github.com/ahaan-shah/opentern). The upstream
+project was already an unusually capable foundation: a native Rust and egui
+trading terminal, a serious charting and market-data engine, Pine and
+multi-language scripting, strategy backtesting, paper trading, and an agent
+beside the chart. The product direction and much of the engineering behind
+that foundation came from Ahaan and upstream contributors. We’re grateful for
+their work.
+
+This is an independent continuation, not the upstream project’s official
+release channel. Since branching, we’ve focused on making the day-to-day
+charting and trading workflow more capable:
+
+- **A deeper drawing workflow:** per-tool styles and templates, a favorites
+  toolbar, richer text and visibility settings, draggable settings that leave
+  the chart usable, Shift-based 45° snapping, and temporary Alt bypass for
+  magnet snapping.
+- **A more flexible chart workspace:** resizable multi-chart layouts and
+  double-click to focus a pane, then restore the full layout.
+- **Alerts you can work with on the chart:** drag alert levels, remove them
+  from their chart labels, or create an alert at the price scale.
+- **Search that understands trading symbols:** plain searches find connected
+  OANDA pairs; CME roots such as `6E` and `6B` find continuous contracts as
+  well as dated futures.
+- **Indicator settings that stay together:** Pine `inline` inputs render in
+  compact rows, and the settings panel can be moved without dimming or
+  blocking the chart.
+
+The feature tour below describes the combined app today: it includes both the
+upstream foundation and the work in this fork.
+
+## What you can do
 
 **Laid out like TradingView.** Drawing tools on the left, symbol and interval in
 the top bar, widgets on the right, and the Script Editor, Strategy Report and
