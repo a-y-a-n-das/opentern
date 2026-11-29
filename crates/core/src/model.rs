@@ -347,17 +347,49 @@ pub fn commodities() -> Vec<Symbol> {
 pub const FED_FUNDS_FUTURES: &str = "CBOT:ZQ1!";
 
 pub fn futures() -> Vec<Symbol> {
-    vec![Symbol {
-        id: FED_FUNDS_FUTURES.into(),
-        // Priced as 100 minus the month's average rate; CBOT's tick for the
-        // front month is a quarter of a basis point.
-        description: "30-Day Fed Funds Futures".into(),
+    let s = |exchange: &str, root: &str, description: &str, tick_size| Symbol {
+        id: format!("{exchange}:{root}1!"),
+        description: description.into(),
         kind: AssetKind::Futures,
         currency: "USD".into(),
-        tick_size: 0.0025,
+        tick_size,
         min_qty: 0.0,
-        timezone: "America/New_York".into(),
-    }]
+        timezone: "America/Chicago".into(),
+    };
+    vec![
+        s("CME", "ES", "E-mini S&P 500 Futures", 0.25),
+        s("CME", "MES", "Micro E-mini S&P 500 Futures", 0.25),
+        s("CME", "NQ", "E-mini Nasdaq-100 Futures", 0.25),
+        s("CME", "MNQ", "Micro E-mini Nasdaq-100 Futures", 0.25),
+        s("CBOT", "YM", "E-mini Dow Futures", 1.0),
+        s("CBOT", "MYM", "Micro E-mini Dow Futures", 1.0),
+        s("CME", "RTY", "E-mini Russell 2000 Futures", 0.1),
+        s("CME", "M2K", "Micro E-mini Russell 2000 Futures", 0.1),
+        s("CME", "6E", "Euro FX Futures", 0.00005),
+        s("CME", "6B", "British Pound Futures", 0.0001),
+        s("CME", "6J", "Japanese Yen Futures", 0.0000005),
+        s("CME", "6A", "Australian Dollar Futures", 0.0001),
+        s("CME", "6C", "Canadian Dollar Futures", 0.00005),
+        s("CME", "6S", "Swiss Franc Futures", 0.0001),
+        s("CME", "6N", "New Zealand Dollar Futures", 0.0001),
+        s("CME", "6M", "Mexican Peso Futures", 0.00001),
+        s("CBOT", "ZT", "2-Year Treasury Note Futures", 0.015625),
+        s("CBOT", "ZF", "5-Year Treasury Note Futures", 0.015625),
+        s("CBOT", "ZN", "10-Year Treasury Note Futures", 0.015625),
+        s("CBOT", "ZB", "30-Year Treasury Bond Futures", 0.03125),
+        s("CBOT", "UB", "Ultra Treasury Bond Futures", 0.03125),
+        Symbol {
+            id: FED_FUNDS_FUTURES.into(),
+            // Priced as 100 minus the month's average rate; CBOT's tick for
+            // the front month is a quarter of a basis point.
+            description: "30-Day Fed Funds Futures".into(),
+            kind: AssetKind::Futures,
+            currency: "USD".into(),
+            tick_size: 0.0025,
+            min_qty: 0.0,
+            timezone: "America/Chicago".into(),
+        },
+    ]
 }
 
 /// Indices, rates and volatility, served by Yahoo: (our id, Yahoo's

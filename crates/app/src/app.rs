@@ -1668,6 +1668,14 @@ impl App {
                         }
                     }
                 }
+                Event::SearchError(message) => {
+                    let title = if message.starts_with("Couldn't") {
+                        nt!("Couldn't reach the data service.").to_string()
+                    } else {
+                        msg!("The data service answered with an error ({c}).", c = "OANDA")
+                    };
+                    self.notify(crate::icons::ph::WARNING, &title, &message, None, true);
+                }
                 Event::Search { seq, results, done } if seq >= crate::claude::tools::SEARCH_BASE => {
                     if done {
                         self.claude_search_done(seq, results)

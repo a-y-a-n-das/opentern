@@ -163,6 +163,7 @@ pub enum Event {
         results: Vec<Symbol>,
         done: bool,
     },
+    SearchError(String),
     /// The chart symbol's minimum quantity (lot step), when it wasn't
     /// known at open: strategies round their sizes down to it.
     Lot {
@@ -1008,12 +1009,14 @@ fn peek(seq: u64, symbols: Vec<Symbol>, demo: bool, out: &Out) {
 fn exchange_rank(ex: &str) -> u32 {
     match ex {
         "BINANCE" => 0,
-        "NASDAQ" | "NYSE" | "AMEX" | "NSE" => 1,
-        "COINBASE" => 2,
-        "BYBIT" => 3,
-        "OKX" => 4,
-        "KRAKEN" => 5,
-        "HYPERLIQUID" => 6,
+        "CME" | "CBOT" => 1,
+        "NASDAQ" | "NYSE" | "AMEX" | "NSE" => 2,
+        "COINBASE" => 3,
+        "BYBIT" => 4,
+        "OKX" => 5,
+        "KRAKEN" => 6,
+        "HYPERLIQUID" => 7,
+        "OANDA" => 8,
         _ => 9,
     }
 }
@@ -1701,6 +1704,18 @@ fn rank(s: &Symbol, q: &str) -> Option<u32> {
     if t == q {
         return Some(0);
     }
+    if matches!(
+        s.kind,
+        opentern_core::AssetKind::Futures | opentern_core::AssetKind::Commodity
+    ) && let Some(root) = t.strip_suffix("1!")
+    {
+        if root == q {
+            return Some(0);
+        }
+        if format!("{root}=F") == q {
+            return Some(1);
+        }
+    }
     // Other names for it ("fed funds" → EFFR).
     let aliases = opentern_core::search_aliases(&s.id);
     if aliases.contains(&q) {
@@ -1735,6 +1750,20 @@ fn rank(s: &Symbol, q: &str) -> Option<u32> {
         return loose_rank(s, &t, &d, q).or_else(|| typo_rank(&t, &d, q));
     };
     Some(score)
+}
+
+fn add_oanda_hits(hits: &mut Vec<(u32, Symbol)>, symbols: &[Symbol], q: &str, want_ex: Option<&str>) {
+    if want_ex.is_some_and(|e| e != "OANDA") {
+        return;
+    }
+    for symbol in symbols {
+        if hits.iter().any(|(_, existing)| existing.id == symbol.id) {
+            continue;
+        }
+        if let Some(r) = rank(symbol, q) {
+            hits.push((r, symbol.clone()));
+        }
+    }
 }
 
 /// A word of `d` (after a space, a dash or a bracket) starts with `q`:
@@ -2041,6 +2070,10 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
         known
     };
     let mut known = load(&cache);
+    let mut oanda_symbols: Vec<Symbol> = Vec::new();
+    let mut oanda_account: Option<(String, bool)> = None;
+    let mut oanda_loaded = false;
+    let mut oanda_retry_after = std::time::Instant::now();
     // Results from the symbols already known go out at once (`done:
     // false`); Binance lookups and Yahoo's search run on their own thread
     // and their merged answer follows (`done: true`). One typed search is
@@ -2052,12 +2085,23 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
         hits: Vec<(u32, Symbol)>,
         coins: Vec<(String, Option<Symbol>)>,
         found: Option<Vec<Symbol>>,
+        want_ex: Option<String>,
+        oanda_key: Option<(String, bool)>,
+        oanda: Option<std::result::Result<Vec<Symbol>, String>>,
     }
     let (net_tx, net_rx) = crossbeam_channel::unbounded::<Job>();
-    let start = |seq: u64, q: String, want_ex: Option<String>, hits: Vec<(u32, Symbol)>, asks: Vec<String>| {
+    type OandaCredentials = (String, String, bool);
+    let start = |seq: u64,
+                 q: String,
+                 want_ex: Option<String>,
+                 hits: Vec<(u32, Symbol)>,
+                 asks: Vec<String>,
+                 oanda: Option<OandaCredentials>| {
         let net_tx = net_tx.clone();
+        let oanda_key = oanda.as_ref().map(|(_, account, live)| (account.clone(), *live));
         let _ = std::thread::Builder::new().name("symbol-search".into()).spawn(move || {
-            let (coins, found) = std::thread::scope(|s| {
+            let search_yahoo = !demo && want_ex.is_none();
+            let (coins, found, oanda) = std::thread::scope(|s| {
                 let coins = (!asks.is_empty()).then(|| {
                     s.spawn(|| {
                         asks.iter()
@@ -2065,12 +2109,23 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
                             .collect::<Vec<_>>()
                     })
                 });
-                let found = if !demo && want_ex.is_none() {
+                let oanda = oanda.map(|(token, account, live)| {
+                    s.spawn(move || {
+                        crate::oanda::Oanda::new(&token, &account, live)
+                            .symbols()
+                            .map_err(|error| error.to_string())
+                    })
+                });
+                let found = if search_yahoo {
                     Yahoo::default().search(&q).ok()
                 } else {
                     None
                 };
-                (coins.and_then(|h| h.join().ok()).unwrap_or_default(), found)
+                (
+                    coins.and_then(|h| h.join().ok()).unwrap_or_default(),
+                    found,
+                    oanda.and_then(|h| h.join().ok()),
+                )
             });
             let _ = net_tx.send(Job {
                 seq,
@@ -2078,6 +2133,9 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
                 hits,
                 coins,
                 found,
+                want_ex,
+                oanda_key,
+                oanda,
             });
         });
     };
@@ -2089,7 +2147,14 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
         });
         hits.into_iter().take(60).map(|(_, s)| s).collect()
     };
-    type Waiting = (u64, String, Option<String>, Vec<(u32, Symbol)>, Vec<String>);
+    type Waiting = (
+        u64,
+        String,
+        Option<String>,
+        Vec<(u32, Symbol)>,
+        Vec<String>,
+        Option<OandaCredentials>,
+    );
     // A typed search's network part is running; the latest one waiting.
     let mut busy = false;
     let mut waiting: Option<Waiting> = None;
@@ -2102,7 +2167,7 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
             }
             recv(net_rx) -> j => {
                 let Ok(j) = j else { continue };
-                let Job { seq, q, mut hits, coins, found } = j;
+                let Job { seq, q, mut hits, coins, found, want_ex, oanda_key, oanda } = j;
                 let mut new_coin = false;
                 for (t, got) in coins {
                     match got {
@@ -2122,6 +2187,44 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
                     // The other exchanges may list it too: fetch their lists again.
                     refresh(&cache, LISTS_SOON);
                 }
+                let mut refreshed_oanda = None;
+                let current_oanda_key = creds()
+                    .read()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .oanda
+                    .as_ref()
+                    .map(|(_, account, live)| (account.clone(), *live));
+                if current_oanda_key != oanda_account {
+                    oanda_account = current_oanda_key.clone();
+                    oanda_loaded = false;
+                    oanda_retry_after = std::time::Instant::now();
+                    oanda_symbols.clear();
+                    known.retain(|s| {
+                        !(s.exchange() == "OANDA" && s.kind == opentern_core::AssetKind::Forex)
+                    });
+                }
+                if let Some(result) = oanda
+                    && oanda_key == current_oanda_key
+                {
+                    match result {
+                        Ok(symbols) => {
+                            oanda_symbols = symbols;
+                            known.retain(|s| {
+                                !(s.exchange() == "OANDA" && s.kind == opentern_core::AssetKind::Forex)
+                            });
+                            known.extend(oanda_symbols.iter().cloned());
+                            add_oanda_hits(&mut hits, &oanda_symbols, &q, want_ex.as_deref());
+                            refreshed_oanda = Some(oanda_symbols.clone());
+                            oanda_loaded = true;
+                        }
+                        Err(error) => {
+                            oanda_loaded = false;
+                            oanda_retry_after =
+                                std::time::Instant::now() + std::time::Duration::from_secs(60);
+                            out.send(Event::SearchError(error));
+                        }
+                    }
+                }
                 if let Some(found) = found {
                     for s in found {
                         if !hits.iter().any(|(_, h)| h.id == s.id)
@@ -2132,12 +2235,17 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
                     }
                 }
                 with_hyperliquid(&known, &mut hits);
+                if let (Some(symbols), Some((_, waiting_q, waiting_ex, waiting_hits, _, _))) =
+                    (refreshed_oanda.as_ref(), waiting.as_mut())
+                {
+                    add_oanda_hits(waiting_hits, symbols, waiting_q, waiting_ex.as_deref());
+                }
                 out.send(Event::Search { seq, results: sorted(hits), done: true });
                 if seq < SEARCH_ALL {
                     busy = false;
-                    if let Some((seq, q, ex, hits, asks)) = waiting.take() {
+                    if let Some((seq, q, ex, hits, asks, oanda)) = waiting.take() {
                         busy = true;
-                        start(seq, q, ex, hits, asks);
+                        start(seq, q, ex, hits, asks, oanda);
                     }
                 }
                 continue;
@@ -2161,6 +2269,7 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
             }
             if fresh_rx.try_recv().is_ok() {
                 known = load(&cache);
+                known.extend(oanda_symbols.iter().cloned());
             }
             let (seq, query) = req;
             if crate::expr::is_expr(&query) {
@@ -2193,7 +2302,24 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
                 continue;
             }
             // OANDA's spot commodities only once there's a key to chart them.
-            let oanda = creds().read().unwrap_or_else(|e| e.into_inner()).oanda.is_some();
+            let oanda_credentials = creds().read().unwrap_or_else(|e| e.into_inner()).oanda.clone();
+            let current_oanda_key = oanda_credentials
+                .as_ref()
+                .map(|(_, account, live)| (account.clone(), *live));
+            if current_oanda_key != oanda_account {
+                oanda_account = current_oanda_key;
+                oanda_loaded = false;
+                oanda_retry_after = std::time::Instant::now();
+                oanda_symbols.clear();
+                known.retain(|s| !(s.exchange() == "OANDA" && s.kind == opentern_core::AssetKind::Forex));
+            }
+            let oanda = oanda_credentials.is_some();
+            let oanda_fetch = if !demo && !oanda_loaded && std::time::Instant::now() >= oanda_retry_after {
+                oanda_loaded = oanda_credentials.is_some();
+                oanda_credentials
+            } else {
+                None
+            };
             let mut hits: Vec<(u32, Symbol)> = known
                 .iter()
                 .filter(|s| want_ex.as_deref().is_none_or(|e| s.exchange() == e))
@@ -2248,7 +2374,7 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
             if want_ex.is_none() {
                 with_hyperliquid(&known, &mut hits);
             }
-            let network = !asks.is_empty() || (!demo && want_ex.is_none());
+            let network = !asks.is_empty() || (!demo && want_ex.is_none()) || oanda_fetch.is_some();
             out.send(Event::Search {
                 seq,
                 results: sorted(hits.clone()),
@@ -2258,12 +2384,12 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String)>, out: Out
                 continue;
             }
             if seq >= SEARCH_ALL {
-                start(seq, q, want_ex, hits, asks);
+                start(seq, q, want_ex, hits, asks, oanda_fetch);
             } else if busy {
-                waiting = Some((seq, q, want_ex, hits, asks));
+                waiting = Some((seq, q, want_ex, hits, asks, oanda_fetch));
             } else {
                 busy = true;
-                start(seq, q, want_ex, hits, asks);
+                start(seq, q, want_ex, hits, asks, oanda_fetch);
             }
         }
     }
@@ -2540,6 +2666,41 @@ mod tests {
             assert!(rank(&effr, q).is_some_and(|r| r <= 55), "{q}: {:?}", rank(&effr, q));
         }
         assert_eq!(rank(&aapl, "FED FUNDS"), None);
+        let euro = opentern_core::futures()
+            .into_iter()
+            .find(|s| s.id == "CME:6E1!")
+            .expect("Euro FX continuous future");
+        assert_eq!(rank(&euro, "6E"), Some(0));
+        assert_eq!(rank(&euro, "6E=F"), Some(1));
+    }
+
+    #[test]
+    fn account_fx_instruments_match_plain_queries_and_oanda_prefixes() {
+        let eurusd = Symbol {
+            description: "EUR/USD".into(),
+            kind: opentern_core::AssetKind::Forex,
+            currency: "USD".into(),
+            tick_size: 0.00001,
+            ..Symbol::bare("OANDA:EURUSD")
+        };
+        let mut unprefixed = Vec::new();
+        add_oanda_hits(&mut unprefixed, std::slice::from_ref(&eurusd), "EURUSD", None);
+        assert_eq!(unprefixed, [(0, eurusd.clone())]);
+
+        let mut prefixed = Vec::new();
+        add_oanda_hits(&mut prefixed, std::slice::from_ref(&eurusd), "EURUSD", Some("OANDA"));
+        assert_eq!(prefixed, [(0, eurusd)]);
+
+        let mut other_exchange = Vec::new();
+        add_oanda_hits(
+            &mut other_exchange,
+            &[Symbol::bare("OANDA:EURUSD")],
+            "EURUSD",
+            Some("CME"),
+        );
+        assert!(other_exchange.is_empty());
+        assert!(exchange_rank("OANDA") < exchange_rank("FX"));
+        assert!(exchange_rank("CME") < exchange_rank("NYSE"));
     }
 
     #[test]

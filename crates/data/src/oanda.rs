@@ -1,7 +1,7 @@
-//! OANDA v20 for forex and CFDs: REST candles (mid prices) and the HTTP
-//! pricing stream, built into bars (volume is the tick count, as OANDA's
-//! own). Days are aligned to 00:00 UTC. Needs an API token and account id;
-//! practice accounts use the fxpractice hosts.
+//! OANDA v20 for forex and CFDs: account instrument discovery, REST candles
+//! (mid prices) and the HTTP pricing stream, built into bars (volume is the
+//! tick count, as OANDA's own). Days are aligned to 00:00 UTC. Needs an API
+//! token and account id; practice accounts use the fxpractice hosts.
 
 use crate::builder::BarBuilder;
 use crate::provider::{self, Error, Live, Provider, Result, num};
@@ -83,6 +83,43 @@ pub(crate) fn parse_candles(v: &serde_json::Value) -> Result<Vec<Bar>> {
         .collect())
 }
 
+pub(crate) fn parse_instruments(v: &serde_json::Value) -> Result<Vec<Symbol>> {
+    if let Some(m) = v["errorMessage"].as_str() {
+        return Err(Error::Bad(format!("OANDA: {m}")));
+    }
+    let instruments = v["instruments"].as_array().ok_or_else(|| {
+        Error::Bad(format!(
+            "The data service answered with an error ({c}).",
+            c = "OANDA returned no instrument list"
+        ))
+    })?;
+    Ok(instruments
+        .iter()
+        .filter(|item| item["type"] == "CURRENCY")
+        .filter_map(|item| {
+            let name = item["name"].as_str()?;
+            let (base, quote) = name.split_once('_')?;
+            if base.len() != 3
+                || quote.len() != 3
+                || !base.bytes().all(|c| c.is_ascii_uppercase())
+                || !quote.bytes().all(|c| c.is_ascii_uppercase())
+            {
+                return None;
+            }
+            let precision = item["displayPrecision"].as_u64().unwrap_or(5).min(10) as i32;
+            Some(Symbol {
+                id: format!("OANDA:{base}{quote}"),
+                description: item["displayName"].as_str().unwrap_or(name).to_string(),
+                kind: opentern_core::AssetKind::Forex,
+                currency: quote.into(),
+                tick_size: 10_f64.powi(-precision),
+                min_qty: num(&item["minimumTradeSize"]).unwrap_or(0.0),
+                timezone: "UTC".into(),
+            })
+        })
+        .collect())
+}
+
 /// A pricing-stream line → (time, mid price).
 pub(crate) fn parse_price(v: &serde_json::Value) -> Option<(i64, f64)> {
     if v["type"] != "PRICE" {
@@ -109,6 +146,16 @@ impl Oanda {
         } else {
             "https://api-fxpractice.oanda.com"
         }
+    }
+
+    pub fn symbols(&self) -> Result<Vec<Symbol>> {
+        let url = format!("{}/v3/accounts/{}/instruments", self.rest(), self.account);
+        let auth = format!("Bearer {}", self.token);
+        parse_instruments(&provider::get_json_with(
+            &self.agent,
+            &url,
+            &[("Authorization", &auth)],
+        )?)
     }
 
     fn candles(&self, sym: &Symbol, tf: Timeframe, query: &str) -> Result<Vec<Bar>> {
@@ -247,5 +294,26 @@ mod tests {
         for s in opentern_core::spot_commodities() {
             assert!(instrument(&s).ends_with("_USD"), "{}", s.id);
         }
+    }
+
+    #[test]
+    fn parses_account_currency_instruments_for_search() {
+        let v = serde_json::json!({"instruments": [
+            {"name":"EUR_USD","type":"CURRENCY","displayName":"EUR/USD","displayPrecision":5,"minimumTradeSize":"1"},
+            {"name":"USD_JPY","type":"CURRENCY","displayName":"USD/JPY","displayPrecision":3,"minimumTradeSize":"1"},
+            {"name":"XAU_USD","type":"CFD","displayName":"Gold"},
+            {"name":"INVALID","type":"CURRENCY","displayPrecision":5}
+        ]});
+        let symbols = parse_instruments(&v).unwrap();
+        assert_eq!(symbols.len(), 2);
+        assert_eq!(symbols[0].id, "OANDA:EURUSD");
+        assert_eq!(symbols[0].description, "EUR/USD");
+        assert_eq!(symbols[0].currency, "USD");
+        assert_eq!(symbols[0].tick_size, 0.00001);
+        assert_eq!(symbols[0].min_qty, 1.0);
+        assert_eq!(symbols[1].id, "OANDA:USDJPY");
+        assert_eq!(symbols[1].tick_size, 0.001);
+        assert!(parse_instruments(&serde_json::json!({"errorMessage":"Invalid account"})).is_err());
+        assert!(parse_instruments(&serde_json::json!({})).is_err());
     }
 }

@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### New
+- **Search OANDA forex and CME futures by their usual tickers.** With OANDA credentials, plain searches like `EURUSD` include the account's available OANDA pairs. CME roots such as `6E`, `6B`, `ES` and `NQ` find their front-month continuous futures, while Yahoo's dated CME contracts keep exchange and expiry labels.
 - **Resizable multi-chart layouts.** Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts.
 - **Upgraded drawing tools and Settings dialogs.** Drawing tools now match TradingView's feature depth:
   - **Drawing Settings panel**: Double-clicking any drawing or clicking the gear icon on the floating toolbar opens a compact, draggable panel with Style, Text, Coordinates, Inputs, and Visibility tabs. The chart remains interactive while it is open.

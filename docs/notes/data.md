@@ -28,9 +28,12 @@ every data change (scripts re-run on it).
   credentials restarts open chart sessions. Quotes for non-Yahoo, non-Binance symbols
   come from two daily bars every 30 s. Search loads Bybit/OKX/Coinbase/Kraken lists
   (daily since Nov 2026; a coin search with no match asks Binance's exchangeInfo
-  for that pair at once, alongside Yahoo's search), ties prefer Binance, Coinbase, Bybit, OKX, Kraken; `EXCHANGE:` narrows,
-  and `EXCHANGE:` alone lists that exchange (`hub::browse`: major coins first, up to 500);
-  `OANDA:X` / `IBKR:X` are offered as typed.
+  for that pair at once, alongside Yahoo's search), ties prefer Binance, CME/CBOT futures,
+  Coinbase, Bybit, OKX and Kraken; `EXCHANGE:` narrows,
+  and `EXCHANGE:` alone lists that exchange (`hub::browse`: major coins first, up to 500).
+  With OANDA credentials, the account's currency instruments are fetched asynchronously
+  on the first search and become searchable without an `OANDA:` prefix; OANDA wins ties
+  against Yahoo's generic FX symbols. `OANDA:X` / `IBKR:X` remain available as typed.
 - **OKX gotcha:** `www.okx.com` is unreachable from some networks (it is from this
   machine); the adapter falls back to `app.okx.com` / `my.okx.com` and remembers.
 - **Yahoo hosts (Nov 2026):** `provider::get_json` sends every
@@ -149,11 +152,14 @@ every data change (scripts re-run on it).
   redistribute OK for personal or business purposes; the notice
   (`nyfed::NOTICE`, kept in English) wherever it's shown; no endorsement or
   name in advertising. Live test: `fed_funds_rate_from_the_new_york_fed`.
-- **Fed funds futures** (`CBOT:ZQ1!`, Nov 2026): `opentern_core::futures()`, kind
-  `Futures`, Yahoo's `ZQ=F` (Yahoo's search tags it `CBT`, `id_for` maps it back).
-  Tick 0.0025 (CBOT's front month), hours and the 10-minute delay like the commodities,
-  the US flag as its icon, search aliases "ZQ", "ZQ=F", "fed funds futures". Before
-  this, `ZQ=F` opened only as a raw Yahoo ticker (no name, wrong tick, no delay tag).
+- **Financial futures:** `opentern_core::futures()` indexes CME equity-index and FX
+  front months plus CBOT Treasury contracts as `EXCHANGE:ROOT1!`; Yahoo's `ROOT=F`
+  aliases chart the front month and normalize back to these symbols. Yahoo search's
+  dated CME/CBOT contracts normalize to TradingView-style IDs such as `CME:6EZ2026`
+  and map back to their Yahoo tickers. Only the provider's front-month alias is used;
+  no `2!` continuous contract is invented without a verified second-month data source.
+  `CBOT:ZQ1!` is the 30-Day Fed Funds future (tick 0.0025) and also searches by
+  "ZQ=F" and "fed funds futures".
 - **Perpetuals** (`….P`, TradingView's name): `Binance::perp()` (fapi; its
   market streams are under `/market/ws/` since late 2026: the old `/ws/`
   path connects and sends nothing), `Bybit::perp()` (`category=linear`),
