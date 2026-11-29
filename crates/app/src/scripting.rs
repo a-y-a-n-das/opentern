@@ -4,7 +4,7 @@
 //! from the script and is rebuilt when the script changes.
 
 use crate::app::App;
-use crate::chart::{SavedStudy, StudyLook};
+use crate::chart::SavedStudy;
 use crate::i18n::{msg, nt};
 use opentern_script::python;
 use opentern_series::Rgba;
@@ -516,12 +516,15 @@ impl App {
                         let sig = signature(&meta, &out);
                         let file = run.file.clone();
                         let restore = run.restore.take();
-                        let rebuild = run.uid.is_none() || sig != run.signature;
+                        let uid = run.uid;
+                        let rebuild = uid.is_none() || sig != run.signature;
                         run.signature = sig;
                         run.desc = Some(meta.clone());
+                        let _ = run;
                         if rebuild {
                             let m = python_meta(&file, &meta, &out);
-                            let inputs = match (&restore, run.uid) {
+                            let defaults = self.study_defaults(m);
+                            let inputs = match (&restore, uid) {
                                 (Some(r), _) => r.inputs.clone(),
                                 (None, Some(uid)) => self
                                     .chart
@@ -530,7 +533,7 @@ impl App {
                                     .find(|s| s.uid == uid)
                                     .map(|s| s.inst.inputs.clone())
                                     .unwrap_or_default(),
-                                (None, None) => m.default_inputs(),
+                                (None, None) => defaults.0.clone(),
                             };
                             let inst = Instance::external(m, &inputs);
                             let run = &mut self.scripts[i];
@@ -547,7 +550,7 @@ impl App {
                                         self.chart.replace_instance(uid, inst);
                                     } else {
                                         self.chart.lift_study(uid);
-                                        let look = StudyLook::defaults(m);
+                                        let look = defaults.1.clone();
                                         self.scripts[i].uid =
                                             Some(self.chart.add_instance_as(inst, look, None, true, uid));
                                     }
@@ -555,7 +558,7 @@ impl App {
                                 None => {
                                     let (look, pane, visible) = match &restore {
                                         Some(r) => (r.look.clone(), Some(r.pane), r.visible),
-                                        None => (StudyLook::defaults(m), None, true),
+                                        None => (defaults.1.clone(), None, true),
                                     };
                                     let want = restore.as_ref().map_or(0, |r| r.uid);
                                     run.uid = Some(self.chart.add_instance_as(inst, look, pane, visible, want));

@@ -337,10 +337,7 @@ impl App {
         };
         for t in app.store.templates("drawing") {
             if let (Some(tool), Ok(style)) = (
-                crate::chart::draw::Group::ALL
-                    .iter()
-                    .flat_map(|g| g.tools())
-                    .find(|x| x.key() == t.name),
+                crate::chart::draw::Tool::ALL.iter().find(|x| x.key() == t.name),
                 serde_json::from_str::<DrawStyle>(&t.json),
             ) {
                 app.draw_styles.insert(*tool, style);
@@ -1165,7 +1162,11 @@ impl App {
             })
             .ok(),
             // The selected drawing's style, else what new ones would get.
-            TemplateKind::Drawing(tool) => serde_json::to_string(&self.drawing_style_now(*tool)).ok(),
+            TemplateKind::Drawing(tool) => {
+                let style = self.drawing_style_now(*tool);
+                self.save_drawing_default(*tool, &style);
+                serde_json::to_string(&style).ok()
+            }
         };
         if let Some(j) = json
             && let Err(e) = self.store.save_template(&kind.key(), name, &j)

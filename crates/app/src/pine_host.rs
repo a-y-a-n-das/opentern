@@ -270,7 +270,11 @@ impl App {
         }
         let meta = script.meta();
         let restore = run.restore.take();
-        let inputs = match (&restore, run.uid) {
+        let uid = run.uid;
+        let _ = run; // Release mutable borrow before calling study_defaults
+
+        let defaults = self.study_defaults(meta);
+        let inputs = match (&restore, uid) {
             (Some(r), _) => r.inputs.clone(),
             (None, Some(uid)) => self
                 .chart
@@ -279,7 +283,7 @@ impl App {
                 .find(|s| s.uid == uid)
                 .map(|s| s.inst.inputs.clone())
                 .unwrap_or_default(),
-            (None, None) => meta.default_inputs(),
+            (None, None) => defaults.0.clone(),
         };
         let inst = Instance::with_factory(meta, &inputs, script.factory());
         let run = &mut self.scripts[i];
@@ -287,7 +291,7 @@ impl App {
             Compiled::Pine(p) => Some(p),
             Compiled::Other(_) => None,
         };
-        match run.uid {
+        match uid {
             Some(uid) => {
                 let placement = self
                     .chart
@@ -302,7 +306,7 @@ impl App {
                     self.chart.lift_study(uid);
                     let (look, pane, visible) = match &restore {
                         Some(r) => (r.look.clone(), Some(r.pane), r.visible),
-                        None => (StudyLook::defaults(meta), None, true),
+                        None => (defaults.1.clone(), None, true),
                     };
                     self.scripts[i].uid = Some(self.chart.add_instance_as(inst, look, pane, visible, uid));
                 }
@@ -310,7 +314,7 @@ impl App {
             None => {
                 let (look, pane, visible) = match &restore {
                     Some(r) => (r.look.clone(), Some(r.pane), r.visible),
-                    None => (StudyLook::defaults(meta), None, true),
+                    None => (defaults.1.clone(), None, true),
                 };
                 // A restored script takes back its saved id (links name it).
                 let want = restore.as_ref().map_or(0, |r| r.uid);

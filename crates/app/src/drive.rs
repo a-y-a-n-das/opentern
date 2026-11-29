@@ -1090,6 +1090,76 @@ mod tests {
         assert_eq!(d.app.panics, 0);
     }
 
+    #[test]
+    fn pine_script_uses_saved_defaults_when_added() {
+        let mut d = Driver::new("pine-defaults");
+        let dir = d.app.scripts_dir();
+        std::fs::create_dir_all(&dir).unwrap();
+        let src = "//@version=5\nindicator(\"Pine Test\")\nlen = input.int(14, \"Length\")\nplot(len)\n";
+        std::fs::write(dir.join("test.pine"), src).unwrap();
+        d.app.add_script("test.pine");
+        let id = "pine:test.pine";
+        d.wait(|a| a.chart.studies.iter().any(|s| s.meta().id == id));
+
+        let meta = d.app.chart.studies.iter().find(|s| s.meta().id == id).unwrap().meta();
+        let mut custom_inputs = meta.default_inputs();
+        custom_inputs
+            .values
+            .insert("length".into(), opentern_series::study::Value::Int(28));
+        let look = crate::chart::StudyLook::defaults(meta);
+        d.app.save_study_default(meta, &custom_inputs, &look);
+
+        // Remove from chart, then add again: should take the saved default (28), not factory (14).
+        d.app.chart.studies.clear();
+        d.app.scripts.clear();
+        d.app.add_script("test.pine");
+        d.wait(|a| a.chart.studies.iter().any(|s| s.meta().id == id));
+
+        let study = d.app.chart.studies.iter().find(|s| s.meta().id == id).unwrap();
+        assert_eq!(
+            study.inst.inputs.values.get("length"),
+            Some(&opentern_series::study::Value::Int(28))
+        );
+    }
+
+    #[test]
+    fn drawing_template_persists_as_tool_default() {
+        use crate::chart::draw::{Anchor, DrawStyle, Drawing, Tool};
+        use crate::dialogs::TemplateKind;
+        use opentern_series::study::LineStyle;
+
+        let mut d = Driver::new("drawing-defaults");
+        let tool = Tool::TrendLine;
+        let mut custom_style = DrawStyle::for_tool(tool);
+        custom_style.width = 4;
+        custom_style.line = LineStyle::Dotted;
+
+        // Place a drawing with the custom style and select it.
+        let a = Anchor { t: 1000, p: 100.0 };
+        let dw = Drawing {
+            id: 1,
+            tool,
+            pts: vec![a, a],
+            style: custom_style.clone(),
+            text: String::new(),
+            locked: false,
+            hidden: false,
+        };
+        d.app.chart.drawings.push(dw);
+        d.app.chart_ui.draw.selected = Some(1);
+
+        // Saving a drawing template makes it the default for that tool.
+        d.app.save_template(TemplateKind::Drawing(tool), "My Thick Line");
+
+        assert_eq!(d.app.draw_styles.get(&tool).map(|s| s.width), Some(4));
+        assert_eq!(d.app.draw_styles.get(&tool).map(|s| s.line), Some(LineStyle::Dotted));
+
+        // When a new drawing is resolved, it uses the saved default.
+        let new_style = d.app.draw_styles.get(&tool).cloned().unwrap();
+        assert_eq!(new_style.width, 4);
+        assert_eq!(new_style.line, LineStyle::Dotted);
+    }
+
     /// A script with so many inputs that its legend title is wider than
     /// the chart (side panel open): the title is cut short and its buttons
     /// still work.
