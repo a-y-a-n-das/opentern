@@ -77,6 +77,7 @@ enum Act {
     Fold(usize),
     RenameSection(usize),
     RemoveSection(usize),
+    AddSection,
 }
 
 /// Ids for the bits of edit state the widget keeps between frames.
@@ -758,6 +759,11 @@ impl App {
                                 section_edit = Some((k, section.clone()));
                                 ui.close();
                             }
+                            if crate::widgets::menu_item(ui, t, Some(ph::ROWS), tr("Add section"), "", false).clicked()
+                            {
+                                acts.push(Act::AddSection);
+                                ui.close();
+                            }
                             if crate::widgets::menu_danger(ui, t, Some(ph::TRASH), tr("Remove section")).clicked() {
                                 acts.push(Act::RemoveSection(k));
                                 ui.close();
@@ -867,6 +873,10 @@ impl App {
                                     },
                                 );
                             }
+                            if w(ui, t, Some(ph::ROWS), tr("Add section"), "", false).clicked() {
+                                acts.push(Act::AddSection);
+                                ui.close();
+                            }
                             if crate::widgets::menu_danger(ui, t, Some(ph::TRASH), tr("Remove from watchlist"))
                                 .clicked()
                             {
@@ -955,6 +965,15 @@ impl App {
                 }
                 Act::RemoveSection(k) => {
                     items.remove(k);
+                    changed = true;
+                }
+                Act::AddSection => {
+                    items.push(Item::Section {
+                        section: tr("New section").into(),
+                        collapsed: false,
+                    });
+                    let at = items.len() - 1;
+                    section_edit = Some((at, tr("New section").to_string()));
                     changed = true;
                 }
             }

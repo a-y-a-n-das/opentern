@@ -93,24 +93,33 @@ pub(crate) fn parse_instruments(v: &serde_json::Value) -> Result<Vec<Symbol>> {
             c = "OANDA returned no instrument list"
         ))
     })?;
+    let spot_commodities = opentern_core::spot_commodities();
     Ok(instruments
         .iter()
-        .filter(|item| item["type"] == "CURRENCY")
         .filter_map(|item| {
+            let instrument_type = item["type"].as_str()?;
             let name = item["name"].as_str()?;
             let (base, quote) = name.split_once('_')?;
-            if base.len() != 3
-                || quote.len() != 3
-                || !base.bytes().all(|c| c.is_ascii_uppercase())
+            if base.is_empty()
+                || !base.bytes().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
                 || !quote.bytes().all(|c| c.is_ascii_uppercase())
+                || quote.len() != 3
             {
                 return None;
             }
+            let ticker = format!("{base}{quote}");
+            let kind = match instrument_type {
+                "CURRENCY" if base.len() == 3 => opentern_core::AssetKind::Forex,
+                "CFD" if spot_commodities.iter().any(|s| s.ticker() == ticker) => opentern_core::AssetKind::Commodity,
+                "CFD" => opentern_core::AssetKind::Index,
+                "METAL" => opentern_core::AssetKind::Commodity,
+                _ => return None,
+            };
             let precision = item["displayPrecision"].as_u64().unwrap_or(5).min(10) as i32;
             Some(Symbol {
-                id: format!("OANDA:{base}{quote}"),
+                id: format!("OANDA:{ticker}"),
                 description: item["displayName"].as_str().unwrap_or(name).to_string(),
-                kind: opentern_core::AssetKind::Forex,
+                kind,
                 currency: quote.into(),
                 tick_size: 10_f64.powi(-precision),
                 min_qty: num(&item["minimumTradeSize"]).unwrap_or(0.0),
@@ -297,15 +306,17 @@ mod tests {
     }
 
     #[test]
-    fn parses_account_currency_instruments_for_search() {
+    fn parses_account_instruments_for_search() {
         let v = serde_json::json!({"instruments": [
             {"name":"EUR_USD","type":"CURRENCY","displayName":"EUR/USD","displayPrecision":5,"minimumTradeSize":"1"},
             {"name":"USD_JPY","type":"CURRENCY","displayName":"USD/JPY","displayPrecision":3,"minimumTradeSize":"1"},
             {"name":"XAU_USD","type":"CFD","displayName":"Gold"},
+            {"name":"NAS100_USD","type":"CFD","displayName":"US Nas 100","displayPrecision":1,"minimumTradeSize":"0.1"},
+            {"name":"XAG_USD","type":"METAL","displayName":"Silver"},
             {"name":"INVALID","type":"CURRENCY","displayPrecision":5}
         ]});
         let symbols = parse_instruments(&v).unwrap();
-        assert_eq!(symbols.len(), 2);
+        assert_eq!(symbols.len(), 5);
         assert_eq!(symbols[0].id, "OANDA:EURUSD");
         assert_eq!(symbols[0].description, "EUR/USD");
         assert_eq!(symbols[0].currency, "USD");
@@ -313,6 +324,12 @@ mod tests {
         assert_eq!(symbols[0].min_qty, 1.0);
         assert_eq!(symbols[1].id, "OANDA:USDJPY");
         assert_eq!(symbols[1].tick_size, 0.001);
+        assert_eq!(symbols[2].id, "OANDA:XAUUSD");
+        assert_eq!(symbols[2].kind, opentern_core::AssetKind::Commodity);
+        assert_eq!(symbols[3].id, "OANDA:NAS100USD");
+        assert_eq!(symbols[3].kind, opentern_core::AssetKind::Index);
+        assert_eq!(instrument(&symbols[3]), "NAS100_USD");
+        assert_eq!(symbols[4].kind, opentern_core::AssetKind::Commodity);
         assert!(parse_instruments(&serde_json::json!({"errorMessage":"Invalid account"})).is_err());
         assert!(parse_instruments(&serde_json::json!({})).is_err());
     }

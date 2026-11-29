@@ -3,7 +3,9 @@
 ## Unreleased
 
 ### New
-- **Search OANDA forex and CME futures by their usual tickers.** With OANDA credentials, plain searches like `EURUSD` include the account's available OANDA pairs. CME roots such as `6E`, `6B`, `ES` and `NQ` find their front-month continuous futures, while Yahoo's dated CME contracts keep exchange and expiry labels.
+- **Search OANDA forex, CFDs and CME futures by their usual tickers.** With OANDA credentials, plain searches like `EURUSD` and `NAS100USD` include the account's available instruments. CME roots such as `6E`, `6B`, `ES` and `NQ` find their front-month continuous futures, while Yahoo's dated CME contracts keep exchange and expiry labels.
+- **Per-indicator status-line controls.** Show or hide an indicator's inputs and plot values separately; both are off by default.
+- **Add watchlist sections from row menus.** Right-click a symbol or section header to add a section.
 - **Add vertical sections directly from a watchlist's header.** This is available even when the workspace has only one watchlist; horizontal watchlist tabs remain unchanged.
 - **Resizable multi-chart layouts.** Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts.
 - **Upgraded drawing tools and Settings dialogs.** Drawing tools now match TradingView's feature depth:

@@ -381,6 +381,10 @@ pub struct StudyLook {
     pub plots: Vec<PlotLook>,
     pub hlines: Vec<HLineLook>,
     pub fills: Vec<FillLook>,
+    #[serde(default)]
+    pub inputs_in_status_line: bool,
+    #[serde(default)]
+    pub values_in_status_line: bool,
     #[serde(default = "yes")]
     pub labels_on_scale: bool,
     #[serde(default)]
@@ -452,6 +456,8 @@ impl StudyLook {
                     colors: f.colors.iter().map(|c| c.1).collect(),
                 })
                 .collect(),
+            inputs_in_status_line: false,
+            values_in_status_line: false,
             labels_on_scale: true,
             precision: None,
             intervals: all_units(),
@@ -475,6 +481,8 @@ impl StudyLook {
                 *a = b.clone();
             }
         }
+        d.inputs_in_status_line = self.inputs_in_status_line;
+        d.values_in_status_line = self.values_in_status_line;
         d.labels_on_scale = self.labels_on_scale;
         d.precision = self.precision;
         d.intervals = self.intervals;
@@ -670,5 +678,17 @@ mod tests {
         assert_eq!(palette.text, chosen);
         assert_eq!(palette.text2, chosen);
         assert_eq!(palette.scale_text, chosen);
+    }
+
+    #[test]
+    fn older_study_looks_hide_status_line_inputs_and_values() {
+        let look: StudyLook = serde_json::from_value(serde_json::json!({
+            "plots": [],
+            "hlines": [],
+            "fills": []
+        }))
+        .unwrap();
+        assert!(!look.inputs_in_status_line);
+        assert!(!look.values_in_status_line);
     }
 }

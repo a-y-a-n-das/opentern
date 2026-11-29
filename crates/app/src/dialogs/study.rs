@@ -468,6 +468,9 @@ impl StudySettings {
                 });
             });
         }
+        section(ui, t, tr("Status line"));
+        changed |= crate::widgets::checkbox(ui, &mut self.look.inputs_in_status_line, tr("Indicator inputs")).changed();
+        changed |= crate::widgets::checkbox(ui, &mut self.look.values_in_status_line, tr("Indicator values")).changed();
         section(ui, t, tr("Outputs"));
         changed |= crate::widgets::checkbox(ui, &mut self.look.labels_on_scale, tr("Labels on price scale")).changed();
         form_row(ui, t, tr("Precision"), |ui| {

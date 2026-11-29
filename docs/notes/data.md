@@ -31,9 +31,11 @@ every data change (scripts re-run on it).
   for that pair at once, alongside Yahoo's search), ties prefer Binance, CME/CBOT futures,
   Coinbase, Bybit, OKX and Kraken; `EXCHANGE:` narrows,
   and `EXCHANGE:` alone lists that exchange (`hub::browse`: major coins first, up to 500).
-  With OANDA credentials, the account's currency instruments are fetched asynchronously
-  on the first search and become searchable without an `OANDA:` prefix; OANDA wins ties
-  against Yahoo's generic FX symbols. `OANDA:X` / `IBKR:X` remain available as typed.
+  With OANDA credentials, the account's currency and CFD instruments are fetched
+  asynchronously on the first search and become searchable without an `OANDA:` prefix;
+  OANDA wins ties against Yahoo's generic FX symbols. Index CFDs use the index filter,
+  and supported spot-commodity CFDs use the commodities filter. `OANDA:X` / `IBKR:X`
+  remain available as typed.
 - **OKX gotcha:** `www.okx.com` is unreachable from some networks (it is from this
   machine); the adapter falls back to `app.okx.com` / `my.okx.com` and remembers.
 - **Yahoo hosts (Nov 2026):** `provider::get_json` sends every

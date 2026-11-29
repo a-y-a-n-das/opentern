@@ -3480,7 +3480,7 @@ fn legend(
             let Some(s) = chart.studies.iter().find(|s| s.uid == uid) else {
                 continue;
             };
-            let title = chart.study_title(s, st.show_study_inputs);
+            let title = chart.study_title(s, st.show_study_inputs && s.look.inputs_in_status_line);
             let dim = if s.visible { 1.0 } else { 0.45 };
             // A long title (a strategy with many inputs) is cut short so its
             // buttons always fit inside the pane.
@@ -3553,6 +3553,7 @@ fn legend(
                 continue;
             };
             if st.show_study_values
+                && s.look.values_in_status_line
                 && s.visible
                 && let Some(i) = idx
             {

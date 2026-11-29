@@ -38,7 +38,9 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
 - **Indicator settings** (`StudySettings`): Pine's `inline` input keys are retained in
   metadata and render matching controls together, including when their declarations are
   separated by other inputs. Settings use a draggable foreground panel; the chart remains
-  interactive while it is open. Symbol picking still uses the blocking search dialog.
+  interactive while it is open. Indicator inputs and plot values in the status line are
+  toggled per indicator in Style settings and are off by default. Symbol picking still
+  uses the blocking search dialog.
 - **Long/Short labels**: target and stop labels are each one centered line; the center
   shows Open P&L and quantity above the risk/reward ratio. Open P&L uses the latest bar's
   close and scales the position quantity by lot size and direction.
@@ -53,6 +55,7 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
 - Named layouts (top bar menu: save, rename, copy, new, open, delete; autosaved;
   `layout_id` in settings). Several watchlists (create/rename/delete/switch, add via
   search, remove, move to top, sort by column).
+- Add a watchlist section from the list header or a row's right-click menu.
 - Shortcuts: Alt+T/H/V/F (trend, horizontal, vertical, Fib), Delete, Esc, Ctrl+Z/Y.
 
 ## Phase 11 (done): power features
