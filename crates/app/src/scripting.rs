@@ -176,6 +176,7 @@ fn input_spec(d: &python::InputDesc) -> InputSpec {
         kind,
         default,
         group: None,
+        inline: None,
     }
 }
 

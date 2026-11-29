@@ -1773,11 +1773,11 @@ impl App {
     /// TradingView's keys: start typing for symbol search, `/` for
     /// indicators, Alt+R to reset the chart.
     fn shortcuts(&mut self, ctx: &egui::Context) {
-        if self
-            .modal
-            .as_ref()
-            .is_some_and(|modal| !matches!(modal, crate::dialogs::Modal::Drawing(_)))
-            || ctx.egui_wants_keyboard_input()
+        if self.modal.as_ref().is_some_and(|modal| match modal {
+            crate::dialogs::Modal::Drawing(_) => false,
+            crate::dialogs::Modal::Study(settings) => settings.picking.is_some(),
+            _ => true,
+        }) || ctx.egui_wants_keyboard_input()
             || self.editor.tree_has_keys(ctx)
         {
             return;

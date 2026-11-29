@@ -220,6 +220,45 @@ impl App {
             }
             return;
         }
+        if let Modal::Study(settings) = &mut modal
+            && settings.picking.is_none()
+        {
+            let screen = ctx.content_rect();
+            let chart = self.chart_ui.main_rect;
+            let mut done = Done::Keep;
+            egui::Area::new(Id::new("study-settings"))
+                .order(egui::Order::Foreground)
+                .default_pos(pos2(chart.right() - 524.0, screen.top() + 42.0))
+                .constrain(true)
+                .movable(true)
+                .show(ctx, |ui| {
+                    egui::Frame::new()
+                        .fill(t.popup())
+                        .stroke(border_stroke(&t))
+                        .corner_radius(CornerRadius::same(12))
+                        .inner_margin(Margin::same(14))
+                        .shadow(egui::Shadow {
+                            offset: [0, 12],
+                            blur: 32,
+                            spread: 0,
+                            color: t.shadow(),
+                        })
+                        .show(ui, |ui| {
+                            done = settings.show(ui, self, &t);
+                        });
+                });
+            if matches!(done, Done::Close) {
+                return;
+            }
+            if ctx.input(|input| input.key_pressed(egui::Key::Escape)) && !ctx.egui_wants_keyboard_input() {
+                settings.cancel(self);
+                return;
+            }
+            if self.modal.is_none() {
+                self.modal = Some(modal);
+            }
+            return;
+        }
         let resp = egui::Modal::new(Id::new("modal"))
             .backdrop_color(egui::Color32::from_black_alpha(if t.dark { 150 } else { 70 }))
             .frame(

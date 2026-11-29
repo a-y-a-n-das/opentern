@@ -125,6 +125,8 @@ pub struct InputSpec {
     pub default: Value,
     /// A heading the input is grouped under in the Inputs tab.
     pub group: Option<&'static str>,
+    /// Pine's `inline` key, used to place related inputs on one row.
+    pub inline: Option<&'static str>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

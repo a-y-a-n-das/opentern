@@ -494,6 +494,7 @@ impl Decl {
                 },
                 default: i.default.clone(),
                 group: i.group.as_ref().map(|g| leak(g.clone())),
+                inline: None,
             })
             .collect();
         let plots = self

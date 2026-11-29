@@ -2197,6 +2197,7 @@ mod tests {
             },
             default: Value::Int(14),
             group: None,
+            inline: None,
         };
         let r = default_row(&spec).expect("row");
         assert_eq!(
@@ -2217,6 +2218,7 @@ mod tests {
             },
             default: Value::Float(2.0),
             group: None,
+            inline: None,
         };
         match default_row(&f).expect("row").range {
             Range::Float { from, to, step } => {

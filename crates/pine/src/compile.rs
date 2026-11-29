@@ -3045,6 +3045,9 @@ impl Cx {
         };
         let title = get(self, "title")?.and_then(|v| v.as_str().map(|s| s.to_string()));
         let group = get(self, "group")?.and_then(|v| v.as_str().map(|s| s.to_string()));
+        let inline = get(self, "inline")?
+            .and_then(|v| v.as_str().map(|s| s.to_string()))
+            .filter(|s| !s.is_empty());
         let minval = get(self, "minval")?;
         let maxval = get(self, "maxval")?;
         let step = get(self, "step")?;
@@ -3193,6 +3196,7 @@ impl Cx {
                 kind,
                 default,
                 group: group.map(leak),
+                inline: inline.map(leak),
             },
             conv,
         });

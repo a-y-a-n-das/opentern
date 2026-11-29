@@ -247,6 +247,21 @@ fn inputs_become_settings() {
 }
 
 #[test]
+fn input_inline_keys_are_retained_for_settings_layout() {
+    let src = "//@version=5\nindicator(\"Inline\")\n\
+               show = input.bool(true, \"\", group = \"Levels\", inline = \"level\")\n\
+               width = input.int(2, \"Width\", group = \"Levels\")\n\
+               colour = input.color(color.red, \"\", group = \"Levels\", inline = \"level\")\n\
+               plot(show ? close : na, linewidth = width, color = colour)";
+    let s = compile(src, "inline.pine", Env::default()).unwrap();
+    let inputs = &s.meta().inputs;
+    assert_eq!(inputs[0].group, Some("Levels"));
+    assert_eq!(inputs[0].inline, Some("level"));
+    assert_eq!(inputs[1].inline, None);
+    assert_eq!(inputs[2].inline, Some("level"));
+}
+
+#[test]
 fn plot_colours_map_to_the_palette() {
     let src = "//@version=5\nindicator(\"C\")\nplot(close, color = close > close[1] ? color.green : color.red)\n\
                plot(close, color = color.rgb(bar_index % 256, 0, 0))\nbgcolor(bar_index % 2 == 0 ? color.new(color.blue, 80) : na)";

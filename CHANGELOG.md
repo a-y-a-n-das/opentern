@@ -17,6 +17,9 @@
 - **Compact Change interval popover**: Redesigned as a floating popover card over the chart with an info icon, keyboard shortcut guidance tooltip, and live interval name resolution (e.g., "1 minute", "4 hours").
 
 ### Changed
+- **Indicator settings stay with the chart.** Pine inputs that share an `inline` key now
+  render together in compact rows, and the settings panel is draggable without dimming or
+  blocking the chart. Symbol search remains modal.
 - **Chart text follows the chart, not the app theme.** Status-line and scale text automatically contrast with the chart canvas, with a shared color override in Chart settings → Scales and lines. The symbol title is slightly larger, and OHLC values use that same clear foreground.
 - **Drawing templates are one click away** on the floating drawing bar, right
   after its drag handle. Applying a template or editing a drawing's style makes
