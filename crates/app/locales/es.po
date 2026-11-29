@@ -168,6 +168,9 @@ msgstr "Una sesión especial"
 msgid "A steadier install line"
 msgstr "Un comando de instalación más fiable"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Ya existe una plantilla llamada «{0}». ¿Quieres reemplazarla?"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "Un stop dinámico sigue al precio; no se puede mover."
@@ -873,6 +876,9 @@ msgstr "Cambia cualquier atajo en Ajustes → Atajos de teclado: pulsa el lápiz
 msgid "Change interval"
 msgstr "Cambiar intervalo"
 
+msgid "Change name"
+msgstr "Cambiar nombre"
+
 msgid "Change over the last 24 hours"
 msgstr "Cambio en las últimas 24 horas"
 
@@ -1473,6 +1479,12 @@ msgstr "Eliminar definitivamente"
 
 msgid "Delete list"
 msgstr "Eliminar lista"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "¿Eliminar la plantilla «{0}»? Esta acción no se puede deshacer."
+
+msgid "Delete template?"
+msgstr "¿Eliminar la plantilla?"
 
 msgid "Delete the selected drawing"
 msgstr "Eliminar el dibujo seleccionado"
@@ -4247,6 +4259,9 @@ msgstr "Reemplazar"
 msgid "Replace and restart"
 msgstr "Reemplazar y reiniciar"
 
+msgid "Replace template?"
+msgstr "¿Reemplazar la plantilla?"
+
 msgid "Replay"
 msgstr "Repetición"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  No está en el gráfico"
 
 msgid "{0}  On the chart"
 msgstr "{0}  En el gráfico"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Al guardar se reemplaza la plantilla con este nombre."
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Buscar símbolos para añadir"

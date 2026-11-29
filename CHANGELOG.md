@@ -21,6 +21,12 @@
 - **Drawing templates are one click away** on the floating drawing bar, right
   after its drag handle. Applying a template or editing a drawing's style makes
   it the saved default for the next drawing of that tool.
+- **Drawing handles show how they resize.** Single-axis handles are square, while
+  handles that move in both dimensions stay round.
+- **Template changes are confirmed.** Saving over an existing name asks before
+  replacing it, offers matching saved names while typing, and asks before deleting.
+- **Drawing text styles apply consistently.** Bold and italic now work for
+  trendlines and other drawings that support text.
 - **Drawing tools return to the cursor after each drawing.** Pick the tool again to place another.
 
 ### Fixed

@@ -168,6 +168,9 @@ msgstr "Uma sessão especial"
 msgid "A steadier install line"
 msgstr "Um comando de instalação mais confiável"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Já existe um modelo chamado \"{0}\". Quer substituí-lo?"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "Um stop móvel segue o preço; não dá para movê-lo."
@@ -873,6 +876,9 @@ msgstr "Mude qualquer atalho em Configurações → Atalhos de teclado: clique n
 msgid "Change interval"
 msgstr "Mudar intervalo"
 
+msgid "Change name"
+msgstr "Alterar nome"
+
 msgid "Change over the last 24 hours"
 msgstr "Variação nas últimas 24 horas"
 
@@ -1473,6 +1479,12 @@ msgstr "Excluir de vez"
 
 msgid "Delete list"
 msgstr "Excluir lista"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "Excluir o modelo \"{0}\"? Esta ação não pode ser desfeita."
+
+msgid "Delete template?"
+msgstr "Excluir modelo?"
 
 msgid "Delete the selected drawing"
 msgstr "Excluir o desenho selecionado"
@@ -4247,6 +4259,9 @@ msgstr "Substituir"
 msgid "Replace and restart"
 msgstr "Substituir e reiniciar"
 
+msgid "Replace template?"
+msgstr "Substituir modelo?"
+
 msgid "Replay"
 msgstr "Replay"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  Fora do gráfico"
 
 msgid "{0}  On the chart"
 msgstr "{0}  No gráfico"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Salvar substitui o modelo com este nome."
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Buscar símbolos para adicionar"

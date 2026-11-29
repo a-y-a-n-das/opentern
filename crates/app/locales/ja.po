@@ -168,6 +168,9 @@ msgstr "特別セッション"
 msgid "A steadier install line"
 msgstr "より確実なインストールコマンド"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "「{0}」というテンプレートは既にあります。置き換えますか？"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "トレーリングストップは価格に追従するため、動かせません。"
@@ -873,6 +876,9 @@ msgstr "設定 → キーボードショートカットで、どのショート�
 msgid "Change interval"
 msgstr "時間足を変更"
 
+msgid "Change name"
+msgstr "名前を変更"
+
 msgid "Change over the last 24 hours"
 msgstr "過去24時間の変化"
 
@@ -1473,6 +1479,12 @@ msgstr "完全に削除"
 
 msgid "Delete list"
 msgstr "リストを削除"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "テンプレート「{0}」を削除しますか？この操作は取り消せません。"
+
+msgid "Delete template?"
+msgstr "テンプレートを削除しますか？"
 
 msgid "Delete the selected drawing"
 msgstr "選択した描画を削除"
@@ -4247,6 +4259,9 @@ msgstr "置き換え"
 msgid "Replace and restart"
 msgstr "置き換えて再起動"
 
+msgid "Replace template?"
+msgstr "テンプレートを置き換えますか？"
+
 msgid "Replay"
 msgstr "リプレイ"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  チャート外"
 
 msgid "{0}  On the chart"
 msgstr "{0}  チャート上"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  保存すると同名のテンプレートを置き換えます。"
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  追加する銘柄を検索"

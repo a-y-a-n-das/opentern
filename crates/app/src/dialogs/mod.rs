@@ -38,6 +38,11 @@ pub enum Modal {
         kind: TemplateKind,
         name: String,
     },
+    ConfirmTemplate {
+        kind: TemplateKind,
+        name: String,
+        action: TemplateAction,
+    },
     /// "Change interval": opened by typing a number.
     Interval(String),
     Alert(Box<AlertForm>),
@@ -60,6 +65,12 @@ pub enum TemplateKind {
     Indicators,
     /// A drawing tool's named styles, distinct from its default style.
     Drawing(crate::chart::draw::Tool),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TemplateAction {
+    Replace,
+    Delete,
 }
 
 impl TemplateKind {
@@ -233,6 +244,9 @@ impl App {
                     Modal::Drawing(d) => d.show(ui, self, &t),
                     Modal::ChartSettings(s) => s.show(ui, self, &t),
                     Modal::SaveTemplate { kind, name } => save_template(ui, self, &t, kind.clone(), name),
+                    Modal::ConfirmTemplate { kind, name, action } => {
+                        confirm_template(ui, self, &t, kind.clone(), name.clone(), *action)
+                    }
                     Modal::Interval(text) => interval(ui, self, &t, text),
                     Modal::Alert(f) => f.show(ui, self, &t),
                     Modal::Providers(p) => p.show(ui, self, &t),
@@ -273,6 +287,18 @@ impl App {
             return;
         }
         if resp.should_close() {
+            if let Modal::ConfirmTemplate {
+                kind,
+                name,
+                action: TemplateAction::Replace,
+            } = &modal
+            {
+                self.modal = Some(Modal::SaveTemplate {
+                    kind: kind.clone(),
+                    name: name.clone(),
+                });
+                return;
+            }
             // Esc or a click outside: study/chart settings cancel preview,
             // while drawing settings keep user edits on canvas click.
             match &mut modal {
@@ -290,6 +316,27 @@ impl App {
             self.modal = Some(modal);
         }
     }
+}
+
+fn template_names(app: &App, kind: &TemplateKind) -> Vec<String> {
+    let key = kind.key();
+    let mut names: Vec<String> = app
+        .store
+        .templates(&key)
+        .iter()
+        .map(|template| template.name.clone())
+        .collect();
+    if let TemplateKind::Drawing(tool) = kind {
+        let legacy = format!("drawing:{}", tool.id());
+        if legacy != key {
+            for template in app.store.templates(&legacy) {
+                if !names.contains(&template.name) {
+                    names.push(template.name.clone());
+                }
+            }
+        }
+    }
+    names
 }
 
 fn save_template(ui: &mut Ui, app: &mut App, t: &Theme, kind: TemplateKind, name: &mut String) -> Done {
@@ -325,17 +372,22 @@ fn save_template(ui: &mut Ui, app: &mut App, t: &Theme, kind: TemplateKind, name
         if !r.has_focus() && name.is_empty() {
             r.request_focus();
         }
-        let exists = app.store.templates(&kind.key()).iter().any(|x| x.name == name.trim());
-        if exists {
-            ui.label(
-                egui::RichText::new(trf!(
-                    "{}  Saving replaces the template with this name.",
-                    crate::icons::ph::INFO
-                ))
-                .font(theme::regular(12.0))
-                .color(t.warn),
-            );
+        let names = template_names(app, &kind);
+        let query = name.trim().to_lowercase();
+        if !query.is_empty() {
+            let suggestions: Vec<String> = names
+                .iter()
+                .filter(|template| template.to_lowercase().starts_with(&query) && *template != name.trim())
+                .take(6)
+                .cloned()
+                .collect();
+            for suggestion in suggestions {
+                if crate::widgets::menu_item(ui, t, None, &suggestion, "", false).clicked() {
+                    *name = suggestion;
+                }
+            }
         }
+        let exists = names.iter().any(|existing| existing == name.trim());
         ui.add_space(14.0);
         // A row, not a right-to-left layout: that one takes all the height a
         // modal offers and stretched this dialog down the screen.
@@ -354,11 +406,72 @@ fn save_template(ui: &mut Ui, app: &mut App, t: &Theme, kind: TemplateKind, name
             )
             .clicked();
             if (ok || enter) && !name.trim().is_empty() {
-                app.save_template(kind, name.trim());
+                if exists {
+                    app.modal = Some(Modal::ConfirmTemplate {
+                        kind,
+                        name: name.trim().to_owned(),
+                        action: TemplateAction::Replace,
+                    });
+                } else {
+                    app.save_template(kind, name.trim());
+                }
                 done = Done::Close;
             }
         });
     }) {
+        done = Done::Close;
+    }
+    done
+}
+
+fn confirm_template(
+    ui: &mut Ui,
+    app: &mut App,
+    t: &Theme,
+    kind: TemplateKind,
+    name: String,
+    action: TemplateAction,
+) -> Done {
+    let replace = action == TemplateAction::Replace;
+    let title = if replace {
+        tr("Replace template?")
+    } else {
+        tr("Delete template?")
+    };
+    let prompt = if replace {
+        trf!("A template named \"{}\" already exists. Replace it?", name)
+    } else {
+        trf!("Delete template \"{}\"? This can't be undone.", name)
+    };
+    let mut done = Done::Keep;
+    if frame(ui, t, title, 380.0, |ui| {
+        ui.label(prompt);
+        ui.add_space(14.0);
+        ui.horizontal(|ui| {
+            ui.add_space((ui.available_width() - 208.0).max(0.0));
+            let cancel = if replace { tr("Change name") } else { tr("Cancel") };
+            if crate::widgets::secondary(ui, cancel).clicked() {
+                if replace {
+                    app.modal = Some(Modal::SaveTemplate {
+                        kind: kind.clone(),
+                        name: name.clone(),
+                    });
+                }
+                done = Done::Close;
+            }
+            let confirm = if replace { tr("Replace") } else { tr("Delete") };
+            if crate::widgets::button(ui, crate::widgets::Kind::Primary, true, None, confirm).clicked() {
+                match action {
+                    TemplateAction::Replace => app.save_template(kind.clone(), &name),
+                    TemplateAction::Delete => app.delete_template(kind.clone(), &name),
+                }
+                done = Done::Close;
+            }
+        });
+    }) {
+        if replace {
+            app.modal = Some(Modal::SaveTemplate { kind, name });
+        }
         done = Done::Close;
     }
     done
@@ -601,4 +714,98 @@ fn clear_cache(ui: &mut Ui, app: &mut App, t: &Theme) -> Done {
         done = Done::Close;
     }
     done
+}
+
+#[cfg(test)]
+mod template_confirmation_tests {
+    use super::*;
+    use crate::drive::Driver;
+    use egui::{Event, Key, Modifiers};
+
+    fn click_text(d: &mut Driver, text: &str) {
+        let at = d
+            .text_rect(text)
+            .unwrap_or_else(|| panic!("missing dialog text: {text}"))
+            .center();
+        d.click(at);
+    }
+
+    #[test]
+    fn template_suggestions_replacement_and_deletion_are_confirmed() {
+        let mut d = Driver::new("template-confirmation");
+        d.app.store.save_template("chart", "Swing", r#"{"old":true}"#).unwrap();
+        d.app.modal = Some(Modal::SaveTemplate {
+            kind: TemplateKind::Chart,
+            name: String::new(),
+        });
+        d.frame(vec![]);
+        d.frame(vec![Event::Text("Sw".into())]);
+        assert!(d.texts().iter().any(|text| text == "Swing"));
+
+        d.app.modal = Some(Modal::SaveTemplate {
+            kind: TemplateKind::Chart,
+            name: String::new(),
+        });
+        d.frame(vec![]);
+        d.frame(vec![Event::Text("Swing".into())]);
+        d.key(Key::Enter, Modifiers::NONE);
+        assert!(matches!(
+            d.app.modal,
+            Some(Modal::ConfirmTemplate {
+                action: TemplateAction::Replace,
+                ..
+            })
+        ));
+        click_text(&mut d, "Change name");
+        assert!(matches!(
+            &d.app.modal,
+            Some(Modal::SaveTemplate { name, .. }) if name == "Swing"
+        ));
+
+        click_text(&mut d, "Save");
+        click_text(&mut d, "Replace");
+        assert_ne!(
+            d.app
+                .store
+                .templates("chart")
+                .iter()
+                .find(|t| t.name == "Swing")
+                .unwrap()
+                .json,
+            r#"{"old":true}"#
+        );
+
+        d.app.store.save_template("chart", "Delete me", "{}").unwrap();
+        d.app.modal = Some(Modal::ConfirmTemplate {
+            kind: TemplateKind::Chart,
+            name: "Delete me".into(),
+            action: TemplateAction::Delete,
+        });
+        d.frame(vec![]);
+        click_text(&mut d, "Cancel");
+        assert!(d.app.store.templates("chart").iter().any(|t| t.name == "Delete me"));
+
+        d.app.modal = Some(Modal::ConfirmTemplate {
+            kind: TemplateKind::Chart,
+            name: "Delete me".into(),
+            action: TemplateAction::Delete,
+        });
+        d.frame(vec![]);
+        click_text(&mut d, "Delete");
+        assert!(!d.app.store.templates("chart").iter().any(|t| t.name == "Delete me"));
+
+        d.app.store.save_template("indicators", "Starred", "{}").unwrap();
+        d.app
+            .store
+            .set_favorites(crate::shell::TEMPLATE_FAVS, &["Starred".into()])
+            .unwrap();
+        d.app.modal = Some(Modal::ConfirmTemplate {
+            kind: TemplateKind::Indicators,
+            name: "Starred".into(),
+            action: TemplateAction::Delete,
+        });
+        d.frame(vec![]);
+        click_text(&mut d, "Delete");
+        assert!(d.app.store.favorites(crate::shell::TEMPLATE_FAVS).is_empty());
+    }
 }

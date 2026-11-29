@@ -168,6 +168,9 @@ msgstr "En särskild handelsdag"
 msgid "A steadier install line"
 msgstr "Ett stabilare installationskommando"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "En mall med namnet ”{0}” finns redan. Vill du ersätta den?"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "En släpande stopp följer priset; den kan inte flyttas."
@@ -873,6 +876,9 @@ msgstr "Ändra vilket kortkommando som helst i Inställningar → Kortkommandon:
 msgid "Change interval"
 msgstr "Ändra intervall"
 
+msgid "Change name"
+msgstr "Ändra namn"
+
 msgid "Change over the last 24 hours"
 msgstr "Förändring senaste 24 timmarna"
 
@@ -1473,6 +1479,12 @@ msgstr "Ta bort för gott"
 
 msgid "Delete list"
 msgstr "Ta bort lista"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "Ta bort mallen ”{0}”? Det går inte att ångra."
+
+msgid "Delete template?"
+msgstr "Ta bort mallen?"
 
 msgid "Delete the selected drawing"
 msgstr "Ta bort den valda ritningen"
@@ -4247,6 +4259,9 @@ msgstr "Ersätt"
 msgid "Replace and restart"
 msgstr "Ersätt och starta om"
 
+msgid "Replace template?"
+msgstr "Ersätta mallen?"
+
 msgid "Replay"
 msgstr "Repris"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  Inte i diagrammet"
 
 msgid "{0}  On the chart"
 msgstr "{0}  I diagrammet"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Om du sparar ersätts mallen med det namnet."
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Sök symboler att lägga till"

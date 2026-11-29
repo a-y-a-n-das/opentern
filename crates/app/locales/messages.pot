@@ -172,6 +172,9 @@ msgstr ""
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr ""
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr ""
+
 msgid "A value"
 msgstr ""
 
@@ -876,6 +879,9 @@ msgstr ""
 msgid "Change over the last 24 hours"
 msgstr ""
 
+msgid "Change name"
+msgstr ""
+
 msgid "Change over the last month"
 msgstr ""
 
@@ -1475,6 +1481,12 @@ msgid "Delete list"
 msgstr ""
 
 msgid "Delete the selected drawing"
+msgstr ""
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr ""
+
+msgid "Delete template?"
 msgstr ""
 
 msgid "Delete this account"
@@ -4250,6 +4262,9 @@ msgstr ""
 msgid "Replay"
 msgstr ""
 
+msgid "Replace template?"
+msgstr ""
+
 #, message
 msgid "Replay: {a}"
 msgstr ""
@@ -6145,9 +6160,6 @@ msgid "{0}  Not on the chart"
 msgstr ""
 
 msgid "{0}  On the chart"
-msgstr ""
-
-msgid "{0}  Saving replaces the template with this name."
 msgstr ""
 
 msgid "{0}  Search symbols to add"

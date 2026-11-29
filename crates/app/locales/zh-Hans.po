@@ -168,6 +168,9 @@ msgstr "特别交易时段"
 msgid "A steadier install line"
 msgstr "更可靠的安装命令"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "名为“{0}”的模板已存在。要替换它吗？"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "跟踪止损跟随价格，无法移动。"
@@ -873,6 +876,9 @@ msgstr "在 设置 → 键盘快捷键 中修改任意快捷键：先点铅笔�
 msgid "Change interval"
 msgstr "更改周期"
 
+msgid "Change name"
+msgstr "更改名称"
+
 msgid "Change over the last 24 hours"
 msgstr "过去 24 小时涨跌"
 
@@ -1473,6 +1479,12 @@ msgstr "永久删除"
 
 msgid "Delete list"
 msgstr "删除列表"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "要删除模板“{0}”吗？此操作无法撤销。"
+
+msgid "Delete template?"
+msgstr "删除模板？"
 
 msgid "Delete the selected drawing"
 msgstr "删除选中的绘图"
@@ -4247,6 +4259,9 @@ msgstr "替换"
 msgid "Replace and restart"
 msgstr "替换并重启"
 
+msgid "Replace template?"
+msgstr "替换模板？"
+
 msgid "Replay"
 msgstr "回放"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  不在图表上"
 
 msgid "{0}  On the chart"
 msgstr "{0}  在图表上"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  保存会替换同名模板。"
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  搜索要添加的品种"

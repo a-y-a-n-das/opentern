@@ -172,6 +172,9 @@ msgstr "Ein zuverlässigerer Installationsbefehl"
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "Ein Trailing-Stop folgt dem Preis; er lässt sich nicht verschieben."
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Eine Vorlage mit dem Namen „{0}“ existiert bereits. Ersetzen?"
+
 msgid "A value"
 msgstr "Ein Wert"
 
@@ -876,6 +879,9 @@ msgstr "Intervall ändern"
 msgid "Change over the last 24 hours"
 msgstr "Änderung in den letzten 24 Stunden"
 
+msgid "Change name"
+msgstr "Name ändern"
+
 msgid "Change over the last month"
 msgstr "Änderung im letzten Monat"
 
@@ -1476,6 +1482,12 @@ msgstr "Liste löschen"
 
 msgid "Delete the selected drawing"
 msgstr "Ausgewählte Zeichnung löschen"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "Vorlage „{0}“ löschen? Dies kann nicht rückgängig gemacht werden."
+
+msgid "Delete template?"
+msgstr "Vorlage löschen?"
 
 msgid "Delete this account"
 msgstr "Dieses Konto löschen"
@@ -4250,6 +4262,9 @@ msgstr "Ersetzen und neu starten"
 msgid "Replay"
 msgstr "Replay"
 
+msgid "Replace template?"
+msgstr "Vorlage ersetzen?"
+
 #, message
 msgid "Replay: {a}"
 msgstr "Replay: {a}"
@@ -6146,9 +6161,6 @@ msgstr "{0}  Nicht auf dem Chart"
 
 msgid "{0}  On the chart"
 msgstr "{0}  Auf dem Chart"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Speichern ersetzt die Vorlage mit diesem Namen."
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Symbole zum Hinzufügen suchen"

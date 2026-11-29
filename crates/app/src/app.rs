@@ -1155,6 +1155,16 @@ impl App {
     }
 
     pub fn delete_template(&mut self, kind: TemplateKind, name: &str) {
+        if kind == TemplateKind::Indicators {
+            let is_starred = self
+                .store
+                .favorites(crate::shell::TEMPLATE_FAVS)
+                .iter()
+                .any(|favorite| favorite == name);
+            if is_starred {
+                self.toggle_favorite(crate::shell::TEMPLATE_FAVS, name);
+            }
+        }
         let _ = self.store.delete_template(&kind.key(), name);
         if let TemplateKind::Drawing(tool) = kind {
             let legacy = format!("drawing:{}", tool.id());

@@ -168,6 +168,9 @@ msgstr "विशेष सत्र"
 msgid "A steadier install line"
 msgstr "ज़्यादा भरोसेमंद इंस्टॉल कमांड"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "\"{0}\" नाम का टेम्पलेट पहले से मौजूद है। क्या इसे बदलें?"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "ट्रेलिंग स्टॉप भाव के साथ चलता है; इसे हटाया नहीं जा सकता।"
@@ -873,6 +876,9 @@ msgstr "सेटिंग्स → कीबोर्ड शॉर्टकट
 msgid "Change interval"
 msgstr "अंतराल बदलें"
 
+msgid "Change name"
+msgstr "नाम बदलें"
+
 msgid "Change over the last 24 hours"
 msgstr "पिछले 24 घंटों में बदलाव"
 
@@ -1473,6 +1479,12 @@ msgstr "हमेशा के लिए हटाएँ"
 
 msgid "Delete list"
 msgstr "सूची हटाएँ"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "टेम्पलेट \"{0}\" हटाएं? इसे वापस नहीं किया जा सकता।"
+
+msgid "Delete template?"
+msgstr "टेम्पलेट हटाएं?"
 
 msgid "Delete the selected drawing"
 msgstr "चुनी ड्रॉइंग हटाएँ"
@@ -4247,6 +4259,9 @@ msgstr "बदलें"
 msgid "Replace and restart"
 msgstr "बदलकर फिर शुरू करें"
 
+msgid "Replace template?"
+msgstr "टेम्पलेट बदलें?"
+
 msgid "Replay"
 msgstr "रीप्ले"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  चार्ट पर नहीं"
 
 msgid "{0}  On the chart"
 msgstr "{0}  चार्ट पर"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  सहेजने पर इस नाम का टेम्पलेट बदल जाएगा।"
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  जोड़ने के लिए सिंबल खोजें"

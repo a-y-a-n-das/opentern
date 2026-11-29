@@ -19,8 +19,13 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   starred style (kind `drawing`). Reset to default sets `DrawStyle::for_tool` and drops
   the starred style; named ones stay. The Template button is first after the bar's drag
   handle. Applying a named template or changing a drawing's style also makes that style
-  the persisted default for the next drawing of that tool. Export and import carry them
-  with no extra code.
+  the persisted default for the next drawing of that tool. Save suggests matching names,
+  confirms before replacing an existing one, and confirms before deleting. Export and
+  import carry them with no extra code.
+- **Drawing handles**: round for two-axis movement and square for single-axis changes
+  (rectangle edge midpoints, horizontal/vertical lines and position-tool handles).
+- **Drawing text styles**: a shared styled text layout applies bold and italic to every
+  tool that supports drawing text, including trendlines, rectangles and text annotations.
 - **Drawing settings** (`DrawingSettings`): double-click a visible drawing or use its
   gear button to open a compact, draggable foreground panel. It is not a modal, so chart
   interaction continues outside it; live edits preview on the chart and Cancel restores

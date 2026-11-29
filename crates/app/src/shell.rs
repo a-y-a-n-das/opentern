@@ -92,7 +92,7 @@ impl Widget {
 }
 
 /// The favourites kind for starred indicator templates.
-const TEMPLATE_FAVS: &str = "indicator_template";
+pub(crate) const TEMPLATE_FAVS: &str = "indicator_template";
 
 /// Tabs of the bottom panel.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -680,10 +680,12 @@ impl App {
                     {
                         self.toggle_favorite(TEMPLATE_FAVS, &n);
                     } else if b.clicked() {
-                        if fav {
-                            self.toggle_favorite(TEMPLATE_FAVS, &n);
-                        }
-                        self.delete_template(TemplateKind::Indicators, &n);
+                        self.modal = Some(Modal::ConfirmTemplate {
+                            kind: TemplateKind::Indicators,
+                            name: n,
+                            action: crate::dialogs::TemplateAction::Delete,
+                        });
+                        ui.close();
                     } else if resp.clicked() {
                         self.apply_indicator_template(&n);
                         ui.close();

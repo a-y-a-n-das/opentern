@@ -1038,6 +1038,55 @@ fn position_open_pnl(tool: Tool, entry: f64, mark: f64, qty: f64, lot_size: f64)
     (mark - entry) * direction * qty * lot_size
 }
 
+fn drawing_text_size(style: &DrawStyle, fallback: f32) -> f32 {
+    if style.text_size > 0 {
+        style.text_size as f32
+    } else {
+        fallback
+    }
+}
+
+fn drawing_text_job(
+    text: &str,
+    style: &DrawStyle,
+    default_font: egui::FontId,
+    color: Color32,
+) -> egui::text::LayoutJob {
+    let font = if style.text_bold {
+        theme::semibold(default_font.size)
+    } else {
+        default_font
+    };
+    let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, f32::INFINITY);
+    for section in &mut job.sections {
+        section.format.italics = style.text_italic;
+    }
+    job
+}
+
+fn paint_drawing_text(
+    p: &Painter,
+    pos: Pos2,
+    align: Align2,
+    text: &str,
+    style: &DrawStyle,
+    default_font: egui::FontId,
+    color: Color32,
+) {
+    let galley = p.layout_job(drawing_text_job(text, style, default_font, color));
+    let rect = align.anchor_size(pos, galley.size());
+    p.galley(rect.min, galley, color);
+}
+
+fn axis_only_handle(d: &Drawing, index: usize) -> bool {
+    match d.tool {
+        Tool::Rectangle => (4..=7).contains(&index),
+        Tool::HorizontalLine | Tool::VerticalLine => true,
+        Tool::LongPosition | Tool::ShortPosition => matches!(index, 1..=3),
+        _ => false,
+    }
+}
+
 /// Paints a drawing. `sel` draws its handles.
 pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
     use Tool::*;
@@ -1085,16 +1134,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
             }
             if !d.text.is_empty() {
                 let tc = d.style.text_color.map(c32).unwrap_or(s.color);
-                let font_size = if d.style.text_size > 0 {
-                    d.style.text_size as f32
-                } else {
-                    12.0
-                };
-                let font = if d.style.text_bold {
-                    theme::semibold(font_size)
-                } else {
-                    theme::regular(font_size)
-                };
+                let font_size = drawing_text_size(&d.style, 12.0);
                 let delta = pts[1] - pts[0];
                 let len = delta.length();
                 let dir = if len > 0.0 { delta / len } else { vec2(1.0, 0.0) };
@@ -1107,7 +1147,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 let norm = vec2(-delta.y, delta.x).normalized();
                 let up_norm = if norm.y > 0.0 { -norm } else { norm };
 
-                let galley = p.layout_no_wrap(d.text.clone(), font, tc);
+                let galley = p.layout_job(drawing_text_job(&d.text, &d.style, theme::regular(font_size), tc));
                 let half_w = galley.size().x / 2.0;
 
                 // Farthest ends of the line (Right sits at the very end, Left at the start).
@@ -1155,16 +1195,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
             }
             if !d.text.is_empty() {
                 let tc = d.style.text_color.map(c32).unwrap_or(s.color);
-                let font_size = if d.style.text_size > 0 {
-                    d.style.text_size as f32
-                } else {
-                    12.0
-                };
-                let font = if d.style.text_bold {
-                    theme::semibold(font_size)
-                } else {
-                    theme::regular(font_size)
-                };
+                let font_size = drawing_text_size(&d.style, 12.0);
                 let (px, halign) = match d.style.text_halign {
                     TextHAlign::Left => (x0 + 8.0, Align2::LEFT_BOTTOM),
                     TextHAlign::Center => ((x0 + r.right()) / 2.0, Align2::CENTER_BOTTOM),
@@ -1181,7 +1212,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                     ),
                     _ => (pts[0].y - 4.0, halign),
                 };
-                p.text(pos2(px, py), align, &d.text, font, tc);
+                paint_drawing_text(p, pos2(px, py), align, &d.text, &d.style, theme::regular(font_size), tc);
             }
         }
         VerticalLine if !pts.is_empty() => {
@@ -1331,16 +1362,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 // Text inside/around the rectangle.
                 if !d.text.is_empty() {
                     let tc = d.style.text_color.map(c32).unwrap_or(s.color);
-                    let font_size = if d.style.text_size > 0 {
-                        d.style.text_size as f32
-                    } else {
-                        12.0
-                    };
-                    let font = if d.style.text_bold {
-                        theme::semibold(font_size)
-                    } else {
-                        theme::regular(font_size)
-                    };
+                    let font_size = drawing_text_size(&d.style, 12.0);
                     let (pos, align) = match (d.style.text_valign, d.style.text_halign) {
                         (TextVAlign::Top, TextHAlign::Left) => (rect.left_top() + vec2(6.0, 4.0), Align2::LEFT_TOP),
                         (TextVAlign::Top, TextHAlign::Center) => {
@@ -1364,7 +1386,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                             (rect.right_bottom() + vec2(-6.0, -4.0), Align2::RIGHT_BOTTOM)
                         }
                     };
-                    p.text(pos, align, &d.text, font, tc);
+                    paint_drawing_text(p, pos, align, &d.text, &d.style, theme::regular(font_size), tc);
                 }
             } else {
                 measure(p, d, g, pts[0], pts[1], s);
@@ -1541,10 +1563,12 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
         }
         Text if !pts.is_empty() => {
             let text = if d.text.is_empty() { tr("Text") } else { d.text.as_str() };
-            p.text(
+            paint_drawing_text(
+                p,
                 pts[0],
                 Align2::LEFT_BOTTOM,
                 text,
+                &d.style,
                 theme::medium(d.style.font as f32),
                 s.color,
             );
@@ -1571,10 +1595,12 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 Stroke::NONE,
             ));
             if !d.text.is_empty() {
-                p.text(
+                paint_drawing_text(
+                    p,
                     tip + vec2(0.0, dir * -26.0),
                     Align2::CENTER_CENTER,
                     &d.text,
+                    &d.style,
                     theme::medium(12.0),
                     s.color,
                 );
@@ -1604,19 +1630,32 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
         && let Some(&first) = pts.first()
     {
         let at = first + vec2(0.0, -4.0);
-        p.text(
+        paint_drawing_text(
+            p,
             at,
             Align2::LEFT_BOTTOM,
             &d.text,
+            &d.style,
             theme::medium(d.style.font as f32 * 0.9),
             s.color,
         );
     }
     if sel {
         for (i, q) in handle_points(d, g).into_iter().enumerate() {
-            let _ = i;
-            p.circle_filled(q, 5.0, bg);
-            p.circle_stroke(q, 5.0, Stroke::new(1.5, c32(d.style.color)));
+            let color = c32(d.style.color);
+            if axis_only_handle(d, i) {
+                let rect = Rect::from_center_size(q, vec2(10.0, 10.0));
+                p.rect_filled(rect, CornerRadius::ZERO, bg);
+                p.rect_stroke(
+                    rect,
+                    CornerRadius::ZERO,
+                    Stroke::new(1.5, color),
+                    egui::StrokeKind::Inside,
+                );
+            } else {
+                p.circle_filled(q, 5.0, bg);
+                p.circle_stroke(q, 5.0, Stroke::new(1.5, color));
+            }
         }
     }
 }
@@ -1911,12 +1950,9 @@ pub fn hit(d: &Drawing, g: &Geo, p: Pos2) -> Option<Part> {
             p.x >= x0 && p.x <= x1 && p.y >= lo && p.y <= hi
         }),
         Text if !pts.is_empty() => {
-            let w = (d.text.chars().count().max(4) as f32) * d.style.font as f32 * 0.6;
-            Rect::from_min_size(
-                pts[0] - vec2(0.0, d.style.font as f32 + 4.0),
-                vec2(w, d.style.font as f32 + 6.0),
-            )
-            .contains(p)
+            let size = d.style.font as f32;
+            let w = (d.text.chars().count().max(4) as f32) * size * 0.6;
+            Rect::from_min_size(pts[0] - vec2(0.0, size + 4.0), vec2(w, size + 6.0)).contains(p)
         }
         ArrowUp | ArrowDown if !pts.is_empty() => pts[0].distance(p) <= 16.0,
         AnchoredVwap => vwap_points(d, g).windows(2).any(|w| near_seg(w[0], w[1])),
@@ -2299,6 +2335,41 @@ mod tests {
         drag(&mut d, Part::Point(6), from1, Anchor { t: 0, p: 1.0 }, &g.tm);
         assert_eq!(d.pts[1].p, 1.0, "bottom price updated");
         assert_eq!(d.pts[0].p, 12.0, "top price unchanged");
+    }
+
+    #[test]
+    fn one_axis_handles_are_square_and_rectangle_corners_remain_round() {
+        let rectangle = Drawing {
+            id: 1,
+            tool: Tool::Rectangle,
+            pts: vec![Anchor { t: 0, p: 10.0 }, Anchor { t: 5, p: 2.0 }],
+            style: DrawStyle::default(),
+            text: String::new(),
+            locked: false,
+            hidden: false,
+        };
+        assert!(!(0..4).any(|i| axis_only_handle(&rectangle, i)));
+        assert!((4..8).all(|i| axis_only_handle(&rectangle, i)));
+        for tool in [Tool::HorizontalLine, Tool::VerticalLine] {
+            let line = Drawing {
+                tool,
+                ..rectangle.clone()
+            };
+            assert!(axis_only_handle(&line, 0));
+        }
+    }
+
+    #[test]
+    fn annotation_text_style_sets_bold_and_italic_for_all_drawing_text() {
+        let style = DrawStyle {
+            text_bold: true,
+            text_italic: true,
+            ..DrawStyle::default()
+        };
+        let job = drawing_text_job("Trend label", &style, theme::regular(12.0), Color32::WHITE);
+        let format = &job.sections[0].format;
+        assert_eq!(format.font_id, theme::semibold(12.0));
+        assert!(format.italics);
     }
 
     #[test]

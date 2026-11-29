@@ -101,7 +101,12 @@ impl ChartSettings {
                     }
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if crate::widgets::eased(ui, egui::Button::new(ph::TRASH).small()).clicked() {
-                            app.delete_template(TemplateKind::Chart, &tpl.name);
+                            app.modal = Some(crate::dialogs::Modal::ConfirmTemplate {
+                                kind: TemplateKind::Chart,
+                                name: tpl.name.clone(),
+                                action: crate::dialogs::TemplateAction::Delete,
+                            });
+                            ui.close();
                         }
                         let tip = if tpl.is_default {
                             tr("Stop using as default")

@@ -168,6 +168,9 @@ msgstr "Особая сессия"
 msgid "A steadier install line"
 msgstr "Более надёжная команда установки"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Шаблон с именем «{0}» уже существует. Заменить его?"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "Скользящий стоп следует за ценой; сдвинуть его нельзя."
@@ -873,6 +876,9 @@ msgstr "Измените любую комбинацию в Настройки �
 msgid "Change interval"
 msgstr "Сменить интервал"
 
+msgid "Change name"
+msgstr "Изменить имя"
+
 msgid "Change over the last 24 hours"
 msgstr "Изменение за последние 24 часа"
 
@@ -1473,6 +1479,12 @@ msgstr "Удалить навсегда"
 
 msgid "Delete list"
 msgstr "Удалить список"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "Удалить шаблон «{0}»? Это действие нельзя отменить."
+
+msgid "Delete template?"
+msgstr "Удалить шаблон?"
 
 msgid "Delete the selected drawing"
 msgstr "Удалить выбранный рисунок"
@@ -4247,6 +4259,9 @@ msgstr "Заменить"
 msgid "Replace and restart"
 msgstr "Заменить и перезапустить"
 
+msgid "Replace template?"
+msgstr "Заменить шаблон?"
+
 msgid "Replay"
 msgstr "Воспроизведение"
 
@@ -6146,9 +6161,6 @@ msgstr "{0}  Не на графике"
 
 msgid "{0}  On the chart"
 msgstr "{0}  На графике"
-
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Сохранение заменит шаблон с этим именем."
 
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Найти символы для добавления"

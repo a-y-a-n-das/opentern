@@ -399,7 +399,13 @@ impl App {
                     self.save_drawing_default(d.tool, &style);
                 }
             }
-            Some(Pick::Delete(name)) => self.delete_template(TemplateKind::Drawing(d.tool), &name),
+            Some(Pick::Delete(name)) => {
+                self.modal = Some(crate::dialogs::Modal::ConfirmTemplate {
+                    kind: TemplateKind::Drawing(d.tool),
+                    name,
+                    action: crate::dialogs::TemplateAction::Delete,
+                });
+            }
             Some(Pick::Reset) => {
                 edit.style = DrawStyle::for_tool(d.tool);
                 self.reset_drawing_default(d.tool);
