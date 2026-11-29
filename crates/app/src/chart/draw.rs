@@ -10,7 +10,7 @@ use crate::icons::ph;
 use crate::theme;
 use egui::epaint::{PathShape, PathStroke};
 use egui::{Align2, Color32, CornerRadius, Painter, Pos2, Rect, Shape, Stroke, pos2, vec2};
-use opentern_core::Bar;
+use opentern_core::{Bar, Timeframe, Unit};
 use opentern_series::Rgba;
 use opentern_series::study::LineStyle;
 use serde::{Deserialize, Serialize};
@@ -322,9 +322,48 @@ impl Tool {
         format!("{self:?}")
     }
 
+    /// Stable id for tool templates and settings.
+    pub fn id(self) -> &'static str {
+        use Tool::*;
+        match self {
+            Cross => "cross",
+            Eraser => "eraser",
+            Zoom => "zoom",
+            Measure => "measure",
+            TrendLine => "trend_line",
+            Ray => "ray",
+            ExtendedLine => "extended_line",
+            Arrow => "arrow",
+            HorizontalLine => "horizontal_line",
+            HorizontalRay => "horizontal_ray",
+            VerticalLine => "vertical_line",
+            CrossLine => "cross_line",
+            ParallelChannel => "parallel_channel",
+            FibRetracement => "fib_retracement",
+            FibExtension => "fib_extension",
+            Pitchfork => "pitchfork",
+            Path => "path",
+            Triangle => "triangle",
+            LongPosition => "long_position",
+            ShortPosition => "short_position",
+            PriceRange => "price_range",
+            DateRange => "date_range",
+            DatePriceRange => "date_price_range",
+            Rectangle => "rectangle",
+            Ellipse => "ellipse",
+            Brush => "brush",
+            Text => "text",
+            ArrowUp => "arrow_up",
+            ArrowDown => "arrow_down",
+            AnchoredVwap => "anchored_vwap",
+            FixedRangeVolumeProfile => "fixed_range_volume_profile",
+            AnchoredVolumeProfile => "anchored_volume_profile",
+        }
+    }
+
     /// The tool whose `key()` this is.
     pub fn from_key(key: &str) -> Option<Tool> {
-        Tool::ALL.into_iter().find(|t| t.key() == key)
+        Tool::ALL.into_iter().find(|t| t.key() == key || t.id() == key)
     }
 }
 
@@ -345,6 +384,301 @@ pub struct Anchor {
     pub p: f64,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum TextVAlign {
+    Top,
+    #[default]
+    Inside,
+    Bottom,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum TextHAlign {
+    Left,
+    Center,
+    #[default]
+    Right,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct FibLevel {
+    #[serde(rename = "on", alias = "enabled")]
+    pub enabled: bool,
+    #[serde(rename = "value", alias = "level")]
+    pub level: f64,
+    pub color: Rgba,
+}
+
+impl FibLevel {
+    pub fn standard(_tool: Tool) -> Vec<FibLevel> {
+        default_fib_levels()
+    }
+}
+
+pub fn default_fib_levels() -> Vec<FibLevel> {
+    vec![
+        FibLevel {
+            enabled: true,
+            level: 0.0,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: false,
+            level: 0.236,
+            color: Rgba::hex(0xF23645),
+        },
+        FibLevel {
+            enabled: false,
+            level: 0.382,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: true,
+            level: 0.5,
+            color: Rgba::hex(0xF23645),
+        },
+        FibLevel {
+            enabled: false,
+            level: 0.618,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: false,
+            level: 0.62,
+            color: Rgba::hex(0x673AB7),
+        },
+        FibLevel {
+            enabled: true,
+            level: 0.75,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: true,
+            level: 0.25,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: false,
+            level: 0.786,
+            color: Rgba::hex(0x00BCD4),
+        },
+        FibLevel {
+            enabled: true,
+            level: 1.0,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: false,
+            level: 1.272,
+            color: Rgba::hex(0xFF9800),
+        },
+        FibLevel {
+            enabled: false,
+            level: 1.618,
+            color: Rgba::hex(0x2962FF),
+        },
+        FibLevel {
+            enabled: false,
+            level: 2.0,
+            color: Rgba::hex(0x2962FF),
+        },
+        FibLevel {
+            enabled: true,
+            level: -1.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+        FibLevel {
+            enabled: true,
+            level: -3.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+        FibLevel {
+            enabled: false,
+            level: -1.5,
+            color: Rgba::hex(0x00BCD4),
+        },
+        FibLevel {
+            enabled: false,
+            level: 2.414,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: false,
+            level: -0.62,
+            color: Rgba::hex(0x9C27B0),
+        },
+        FibLevel {
+            enabled: false,
+            level: 0.79,
+            color: Rgba::hex(0xF23645),
+        },
+        FibLevel {
+            enabled: false,
+            level: 2.272,
+            color: Rgba::hex(0x787B86),
+        },
+        FibLevel {
+            enabled: false,
+            level: -2.5,
+            color: Rgba::hex(0x434651),
+        },
+        FibLevel {
+            enabled: true,
+            level: 4.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+        FibLevel {
+            enabled: true,
+            level: 3.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+        FibLevel {
+            enabled: true,
+            level: 2.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+        FibLevel {
+            enabled: true,
+            level: -4.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+        FibLevel {
+            enabled: true,
+            level: -2.0,
+            color: Rgba::hex(0xFFFFFF),
+        },
+    ]
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PositionParams {
+    pub account_size: f64,
+    pub currency: String,
+    pub lot_size: f64,
+    pub risk_val: f64,
+    pub risk_is_pct: bool,
+    pub leverage: f64,
+    pub qty_decimals: usize,
+    pub always_show_stats: bool,
+    pub show_price_labels: bool,
+    pub text_size: u8,
+    pub lines_color: Option<Rgba>,
+    pub lines_style: LineStyle,
+    pub stop_color: Option<Rgba>,
+    pub target_color: Option<Rgba>,
+    pub text_color: Option<Rgba>,
+}
+
+impl Default for PositionParams {
+    fn default() -> Self {
+        PositionParams {
+            account_size: 7500.0,
+            currency: "USD".into(),
+            lot_size: 1.0,
+            risk_val: 15.0,
+            risk_is_pct: false,
+            leverage: 1.0,
+            qty_decimals: 2,
+            always_show_stats: true,
+            show_price_labels: true,
+            text_size: 11,
+            lines_color: None,
+            lines_style: LineStyle::Solid,
+            stop_color: None,
+            target_color: None,
+            text_color: None,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VisibilityRange {
+    pub enabled: bool,
+    pub min: u32,
+    pub max: u32,
+}
+
+impl VisibilityRange {
+    fn new(max: u32) -> Self {
+        Self {
+            enabled: true,
+            min: 1,
+            max,
+        }
+    }
+
+    fn contains(&self, value: u32) -> bool {
+        self.enabled && (self.min..=self.max).contains(&value)
+    }
+}
+
+impl Default for VisibilityRange {
+    fn default() -> Self {
+        Self::new(u32::MAX)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DrawingVisibility {
+    pub ticks: bool,
+    pub seconds: VisibilityRange,
+    pub minutes: VisibilityRange,
+    pub hours: VisibilityRange,
+    pub days: VisibilityRange,
+    pub weeks: VisibilityRange,
+    pub months: VisibilityRange,
+    pub ranges: bool,
+}
+
+impl DrawingVisibility {
+    pub fn visible_on(&self, timeframe: Timeframe) -> bool {
+        let Timeframe { count, unit } = match timeframe {
+            Timeframe {
+                count,
+                unit: Unit::Second,
+            } if count >= 60 && count % 60 == 0 => Timeframe::new(count / 60, Unit::Minute),
+            Timeframe {
+                count,
+                unit: Unit::Minute,
+            } if count >= 60 && count % 60 == 0 => Timeframe::new(count / 60, Unit::Hour),
+            Timeframe {
+                count,
+                unit: Unit::Hour,
+            } if count >= 24 && count % 24 == 0 => Timeframe::new(count / 24, Unit::Day),
+            Timeframe { count, unit: Unit::Day } if count >= 7 && count % 7 == 0 => {
+                Timeframe::new(count / 7, Unit::Week)
+            }
+            timeframe => timeframe,
+        };
+        match unit {
+            Unit::Second => self.seconds.contains(count),
+            Unit::Minute => self.minutes.contains(count),
+            Unit::Hour => self.hours.contains(count),
+            Unit::Day => self.days.contains(count),
+            Unit::Week => self.weeks.contains(count),
+            Unit::Month => self.months.contains(count),
+        }
+    }
+}
+
+impl Default for DrawingVisibility {
+    fn default() -> Self {
+        DrawingVisibility {
+            ticks: true,
+            seconds: VisibilityRange::default(),
+            minutes: VisibilityRange::default(),
+            hours: VisibilityRange::default(),
+            days: VisibilityRange::default(),
+            weeks: VisibilityRange::default(),
+            months: VisibilityRange::default(),
+            ranges: true,
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DrawStyle {
@@ -356,6 +690,33 @@ pub struct DrawStyle {
     pub extend_right: bool,
     pub font: u8,
     pub labels: bool,
+    pub text_color: Option<Rgba>,
+    pub text_size: u8,
+    pub text_bold: bool,
+    pub text_italic: bool,
+    pub text_valign: TextVAlign,
+    pub text_halign: TextHAlign,
+    pub middle_line: bool,
+    pub middle_line_color: Option<Rgba>,
+    pub middle_line_style: LineStyle,
+    pub show_trendline: bool,
+    pub trendline_color: Option<Rgba>,
+    pub trendline_style: LineStyle,
+    #[serde(alias = "fib_levels", skip_serializing_if = "Option::is_none")]
+    pub levels: Option<Vec<FibLevel>>,
+    pub fib_use_one_color: bool,
+    pub fib_one_color: Option<Rgba>,
+    pub fib_background: bool,
+    pub fib_opacity: u8,
+    pub visibility: DrawingVisibility,
+    pub position_params: Option<PositionParams>,
+}
+
+impl DrawStyle {
+    /// The Fib levels to draw, in the order they were set.
+    pub fn fib_levels(&self, tool: Tool) -> Vec<FibLevel> {
+        self.levels.clone().unwrap_or_else(|| FibLevel::standard(tool))
+    }
 }
 
 impl Default for DrawStyle {
@@ -369,6 +730,25 @@ impl Default for DrawStyle {
             extend_right: false,
             font: 14,
             labels: true,
+            text_color: None,
+            text_size: 11,
+            text_bold: false,
+            text_italic: false,
+            text_valign: TextVAlign::Inside,
+            text_halign: TextHAlign::Right,
+            middle_line: false,
+            middle_line_color: None,
+            middle_line_style: LineStyle::Dashed,
+            show_trendline: true,
+            trendline_color: None,
+            trendline_style: LineStyle::Dashed,
+            levels: None,
+            fib_use_one_color: false,
+            fib_one_color: None,
+            fib_background: true,
+            fib_opacity: 88,
+            visibility: DrawingVisibility::default(),
+            position_params: None,
         }
     }
 }
@@ -380,14 +760,34 @@ impl DrawStyle {
         let d = DrawStyle::default();
         match tool {
             HorizontalLine | HorizontalRay | VerticalLine | CrossLine => DrawStyle { width: 1, ..d },
-            Rectangle | Ellipse | Triangle => DrawStyle {
+            Rectangle => DrawStyle {
+                color: Rgba::hex(0x2962FF),
+                fill: Rgba::hex(0x2962FF).transp(80),
+                middle_line_color: Some(Rgba::hex(0x787B86)),
+                middle_line_style: LineStyle::Dashed,
+                text_color: Some(Rgba::hex(0x000000)),
+                ..d
+            },
+            Ellipse | Triangle => DrawStyle {
                 color: Rgba::hex(0x9C27B0),
                 fill: Rgba::hex(0x9C27B0).transp(80),
                 ..d
             },
-            FibRetracement | FibExtension => DrawStyle {
+            FibRetracement => DrawStyle {
                 color: Rgba::hex(0x787B86),
                 width: 1,
+                levels: Some(default_fib_levels()),
+                fib_background: true,
+                show_trendline: true,
+                ..d
+            },
+            FibExtension => DrawStyle {
+                color: Rgba::hex(0x787B86),
+                width: 1,
+                ..d
+            },
+            LongPosition | ShortPosition => DrawStyle {
+                position_params: Some(PositionParams::default()),
                 ..d
             },
             Pitchfork => DrawStyle {
@@ -467,6 +867,29 @@ pub const FIB_LEVELS: [(f64, u32); 11] = [
     (4.236, 0xE91E63),
 ];
 
+/// The levels a Fib draws: those switched on, lowest value first.
+fn shown_levels(d: &Drawing) -> Vec<FibLevel> {
+    let mut v: Vec<_> = d
+        .style
+        .fib_levels(d.tool)
+        .into_iter()
+        .filter(|l| l.enabled && l.level.is_finite())
+        .collect();
+    v.sort_by(|a, b| a.level.total_cmp(&b.level));
+    v
+}
+
+/// Where a Fib's level 0 is and the price one level spans. Retracement:
+/// 1 at the start, 0 at the end. Extension: from the third point by the
+/// first leg's height.
+fn fib_base_span(d: &Drawing) -> (f64, f64) {
+    if d.tool == Tool::FibExtension && d.pts.len() >= 3 {
+        (d.pts[2].p, d.pts[1].p - d.pts[0].p)
+    } else {
+        (d.pts[1].p, d.pts[0].p - d.pts[1].p)
+    }
+}
+
 /// Maps times to x and back, using the bars (fractional between bars,
 /// extrapolated past either end with the interval's length).
 pub struct TimeMap<'a> {
@@ -517,6 +940,25 @@ impl TimeMap<'_> {
         } else {
             b[i as usize].time
         }
+    }
+
+    /// The interpolated time at `x`, without snapping to a whole bar.
+    pub fn time_at(&self, x: f32) -> i64 {
+        let i = self.x.index(x);
+        let b = self.bars;
+        if b.is_empty() {
+            return 0;
+        }
+        let last = b.len() - 1;
+        if i < 0.0 {
+            return b[0].time + (i * self.step as f64).round() as i64;
+        }
+        if i >= last as f64 {
+            return b[last].time + ((i - last as f64) * self.step as f64).round() as i64;
+        }
+        let left = i.floor() as usize;
+        let fraction = i - left as f64;
+        b[left].time + (fraction * (b[left + 1].time - b[left].time) as f64).round() as i64
     }
 
     /// The bar index nearest to `x`, if it's a real bar.
@@ -610,6 +1052,60 @@ fn position_parts(d: &Drawing, g: &Geo) -> Option<(f32, f32, f64, f64, f64)> {
     Some((x0, x1, e.p, t.p, s.p))
 }
 
+fn position_open_pnl(tool: Tool, entry: f64, mark: f64, qty: f64, lot_size: f64) -> f64 {
+    let direction = if tool == Tool::LongPosition { 1.0 } else { -1.0 };
+    (mark - entry) * direction * qty * lot_size
+}
+
+fn drawing_text_size(style: &DrawStyle, fallback: f32) -> f32 {
+    if style.text_size > 0 {
+        style.text_size as f32
+    } else {
+        fallback
+    }
+}
+
+fn drawing_text_job(
+    text: &str,
+    style: &DrawStyle,
+    default_font: egui::FontId,
+    color: Color32,
+) -> egui::text::LayoutJob {
+    let font = if style.text_bold {
+        theme::semibold(default_font.size)
+    } else {
+        default_font
+    };
+    let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, f32::INFINITY);
+    for section in &mut job.sections {
+        section.format.italics = style.text_italic;
+    }
+    job
+}
+
+fn paint_drawing_text(
+    p: &Painter,
+    pos: Pos2,
+    align: Align2,
+    text: &str,
+    style: &DrawStyle,
+    default_font: egui::FontId,
+    color: Color32,
+) {
+    let galley = p.layout_job(drawing_text_job(text, style, default_font, color));
+    let rect = align.anchor_size(pos, galley.size());
+    p.galley(rect.min, galley, color);
+}
+
+fn axis_only_handle(d: &Drawing, index: usize) -> bool {
+    match d.tool {
+        Tool::Rectangle => (4..=7).contains(&index),
+        Tool::HorizontalLine | Tool::VerticalLine => true,
+        Tool::LongPosition | Tool::ShortPosition => matches!(index, 1..=3),
+        _ => false,
+    }
+}
+
 /// Paints a drawing. `sel` draws its handles.
 pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
     use Tool::*;
@@ -655,6 +1151,52 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                     Stroke::NONE,
                 ));
             }
+            if !d.text.is_empty() {
+                let tc = d.style.text_color.map(c32).unwrap_or(s.color);
+                let font_size = drawing_text_size(&d.style, 12.0);
+                let delta = pts[1] - pts[0];
+                let len = delta.length();
+                let dir = if len > 0.0 { delta / len } else { vec2(1.0, 0.0) };
+                let mut angle = delta.y.atan2(delta.x);
+                if angle > std::f32::consts::FRAC_PI_2 {
+                    angle -= std::f32::consts::PI;
+                } else if angle < -std::f32::consts::FRAC_PI_2 {
+                    angle += std::f32::consts::PI;
+                }
+                let norm = vec2(-delta.y, delta.x).normalized();
+                let up_norm = if norm.y > 0.0 { -norm } else { norm };
+
+                let galley = p.layout_job(drawing_text_job(&d.text, &d.style, theme::regular(font_size), tc));
+                let half_w = galley.size().x / 2.0;
+
+                // Farthest ends of the line (Right sits at the very end, Left at the start).
+                let base_pt = match d.style.text_halign {
+                    TextHAlign::Left => {
+                        let offset_along = (half_w + 10.0).min(len * 0.48);
+                        pts[0] + dir * offset_along
+                    }
+                    TextHAlign::Center => pts[0] + delta * 0.5,
+                    TextHAlign::Right => {
+                        let offset_along = (half_w + 10.0).min(len * 0.48);
+                        pts[1] - dir * offset_along
+                    }
+                };
+                let offset = match d.style.text_valign {
+                    TextVAlign::Top => up_norm * (font_size * 0.6 + 4.0),
+                    TextVAlign::Bottom => -up_norm * (font_size * 0.6 + 4.0),
+                    TextVAlign::Inside => vec2(0.0, 0.0),
+                };
+                let pos = base_pt + offset;
+                if d.style.text_valign == TextVAlign::Inside {
+                    let mask_size = galley.size() + vec2(8.0, 4.0);
+                    let mask_r = Rect::from_center_size(pos, mask_size);
+                    p.rect_filled(mask_r, CornerRadius::same(3), bg);
+                }
+                let half = galley.size() / 2.0;
+                let rot = egui::emath::Rot2::from_angle(angle);
+                let text_pos = pos - rot * half;
+                p.add(egui::epaint::TextShape::new(text_pos, galley, tc).with_angle(angle));
+            }
         }
         HorizontalLine | HorizontalRay if !pts.is_empty() => {
             let x0 = if d.tool == HorizontalRay { pts[0].x } else { r.left() };
@@ -669,6 +1211,27 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                     Color32::WHITE,
                     s.color,
                 );
+            }
+            if !d.text.is_empty() {
+                let tc = d.style.text_color.map(c32).unwrap_or(s.color);
+                let font_size = drawing_text_size(&d.style, 12.0);
+                let (px, halign) = match d.style.text_halign {
+                    TextHAlign::Left => (x0 + 8.0, Align2::LEFT_BOTTOM),
+                    TextHAlign::Center => ((x0 + r.right()) / 2.0, Align2::CENTER_BOTTOM),
+                    TextHAlign::Right => (r.right() - 8.0, Align2::RIGHT_BOTTOM),
+                };
+                let (py, align) = match d.style.text_valign {
+                    TextVAlign::Bottom => (
+                        pts[0].y + 4.0,
+                        match halign {
+                            Align2::LEFT_BOTTOM => Align2::LEFT_TOP,
+                            Align2::CENTER_BOTTOM => Align2::CENTER_TOP,
+                            _ => Align2::RIGHT_TOP,
+                        },
+                    ),
+                    _ => (pts[0].y - 4.0, halign),
+                };
+                paint_drawing_text(p, pos2(px, py), align, &d.text, &d.style, theme::regular(font_size), tc);
             }
         }
         VerticalLine if !pts.is_empty() => {
@@ -697,47 +1260,59 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
             // Retracement: 1 at the start, 0 at the end. Extension: levels
             // from the third point by the first leg's height.
             let (x0, x1) = (pts[0].x.min(pts[pts.len() - 1].x), pts[0].x.max(pts[pts.len() - 1].x));
-            let (base, span) = if d.tool == FibExtension && d.pts.len() >= 3 {
-                (d.pts[2].p, d.pts[1].p - d.pts[0].p)
+            let (base, span) = fib_base_span(d);
+            let (x0, x1) = if d.style.extend_left && d.style.extend_right {
+                (r.left(), r.right())
+            } else if d.style.extend_left {
+                (r.left(), x1)
+            } else if d.style.extend_right {
+                (x0, r.right())
             } else {
-                (d.pts[1].p, d.pts[0].p - d.pts[1].p)
+                (x0, x1)
             };
-            let x1 = if d.style.extend_right { r.right() } else { x1 };
-            if d.tool == FibExtension && pts.len() >= 2 {
-                let tl = Stroke::new(1.0, s.color.gamma_multiply(0.7));
-                p.extend(Shape::dashed_line(&pts, tl, 5.0, 4.0));
+            if d.style.show_trendline {
+                let tl_color = d
+                    .style
+                    .trendline_color
+                    .map(c32)
+                    .unwrap_or_else(|| s.color.gamma_multiply(0.7));
+                let tl_stroke = Stroke::new(1.0, tl_color);
+                line(p, pts[0], pts[1], tl_stroke, d.style.trendline_style);
             }
-            let mut prev: Option<(f32, u32)> = None;
-            for (lvl, col) in FIB_LEVELS {
-                if d.tool == FibRetracement && lvl > 1.0 {
-                    continue;
-                }
-                let price = base + span * lvl;
+
+            let mut prev: Option<(f32, Color32)> = None;
+            for level in shown_levels(d) {
+                let col = if d.style.fib_use_one_color {
+                    d.style.fib_one_color.map(c32).unwrap_or_else(|| c32(level.color))
+                } else {
+                    c32(level.color)
+                };
+                let price = base + span * level.level;
                 let y = g.y.y(price);
-                let c = c32(Rgba::hex(col));
-                if let Some((py, pc)) = prev {
+                if d.style.fib_background
+                    && let Some((py, pc)) = prev
+                {
                     let band = Rect::from_x_y_ranges(x0..=x1, py.min(y)..=py.max(y));
-                    p.rect_filled(band, CornerRadius::ZERO, c32(Rgba::hex(pc).transp(88)));
+                    let opacity = (d.style.fib_opacity as f32 / 100.0) * 0.22;
+                    p.rect_filled(band, CornerRadius::ZERO, pc.linear_multiply(opacity));
                 }
-                p.hline(x0..=x1, y, Stroke::new(1.0, c));
+                line(
+                    p,
+                    pos2(x0, y),
+                    pos2(x1, y),
+                    Stroke::new(d.style.width as f32, col),
+                    d.style.line,
+                );
                 if d.style.labels {
                     p.text(
                         pos2(x0 - 4.0, y),
                         Align2::RIGHT_CENTER,
-                        format!("{lvl} ({})", format::price(price, g.decimals)),
+                        format!("{} ({})", level.level, format::price(price, g.decimals)),
                         theme::regular(11.0),
-                        c,
+                        col,
                     );
                 }
                 prev = Some((y, col));
-            }
-            if d.tool == FibRetracement {
-                p.extend(Shape::dashed_line(
-                    &[pts[0], pts[1]],
-                    Stroke::new(1.0, s.color.gamma_multiply(0.7)),
-                    5.0,
-                    4.0,
-                ));
             }
         }
         Pitchfork if pts.len() >= 2 => {
@@ -775,19 +1350,62 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
             )));
         }
         Rectangle | PriceRange | DateRange | DatePriceRange if pts.len() >= 2 => {
-            let rect = Rect::from_two_pos(pts[0], pts[1]);
+            let mut rect = Rect::from_two_pos(pts[0], pts[1]);
+            if d.tool == Rectangle {
+                if d.style.extend_left {
+                    rect.min.x = r.left();
+                }
+                if d.style.extend_right {
+                    rect.max.x = r.right();
+                }
+            }
             p.rect_filled(rect, CornerRadius::ZERO, fill);
             if d.tool == Rectangle {
                 p.rect_stroke(rect, CornerRadius::ZERO, s, egui::StrokeKind::Middle);
-                // A label above the box (the agent marks patterns this way).
-                if !d.text.is_empty() {
-                    p.text(
-                        rect.left_top() + vec2(0.0, -4.0),
-                        Align2::LEFT_BOTTOM,
-                        &d.text,
-                        theme::medium(d.style.font as f32 * 0.9),
-                        s.color,
+                // Middle line.
+                if d.style.middle_line {
+                    let mid_y = (rect.top() + rect.bottom()) / 2.0;
+                    let ml_col = d
+                        .style
+                        .middle_line_color
+                        .map(c32)
+                        .unwrap_or_else(|| s.color.gamma_multiply(0.7));
+                    line(
+                        p,
+                        pos2(rect.left(), mid_y),
+                        pos2(rect.right(), mid_y),
+                        Stroke::new(1.0, ml_col),
+                        d.style.middle_line_style,
                     );
+                }
+                // Text inside/around the rectangle.
+                if !d.text.is_empty() {
+                    let tc = d.style.text_color.map(c32).unwrap_or(s.color);
+                    let font_size = drawing_text_size(&d.style, 12.0);
+                    let (pos, align) = match (d.style.text_valign, d.style.text_halign) {
+                        (TextVAlign::Top, TextHAlign::Left) => (rect.left_top() + vec2(6.0, 4.0), Align2::LEFT_TOP),
+                        (TextVAlign::Top, TextHAlign::Center) => {
+                            (pos2(rect.center().x, rect.top() + 4.0), Align2::CENTER_TOP)
+                        }
+                        (TextVAlign::Top, TextHAlign::Right) => (rect.right_top() + vec2(-6.0, 4.0), Align2::RIGHT_TOP),
+                        (TextVAlign::Inside, TextHAlign::Left) => {
+                            (pos2(rect.left() + 6.0, rect.center().y), Align2::LEFT_CENTER)
+                        }
+                        (TextVAlign::Inside, TextHAlign::Center) => (rect.center(), Align2::CENTER_CENTER),
+                        (TextVAlign::Inside, TextHAlign::Right) => {
+                            (pos2(rect.right() - 6.0, rect.center().y), Align2::RIGHT_CENTER)
+                        }
+                        (TextVAlign::Bottom, TextHAlign::Left) => {
+                            (rect.left_bottom() + vec2(6.0, -4.0), Align2::LEFT_BOTTOM)
+                        }
+                        (TextVAlign::Bottom, TextHAlign::Center) => {
+                            (pos2(rect.center().x, rect.bottom() - 4.0), Align2::CENTER_BOTTOM)
+                        }
+                        (TextVAlign::Bottom, TextHAlign::Right) => {
+                            (rect.right_bottom() + vec2(-6.0, -4.0), Align2::RIGHT_BOTTOM)
+                        }
+                    };
+                    paint_drawing_text(p, pos, align, &d.text, &d.style, theme::regular(font_size), tc);
                 }
             } else {
                 measure(p, d, g, pts[0], pts[1], s);
@@ -811,9 +1429,20 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
         }
         LongPosition | ShortPosition => {
             if let Some((x0, x1, e, t, st)) = position_parts(d, g) {
+                let default_p = PositionParams::default();
+                let params = d.style.position_params.as_ref().unwrap_or(&default_p);
                 let (ye, yt, ys) = (g.y.y(e), g.y.y(t), g.y.y(st));
-                let green = Color32::from_rgba_unmultiplied(8, 153, 129, 60);
-                let red = Color32::from_rgba_unmultiplied(242, 54, 69, 60);
+                let green = params
+                    .target_color
+                    .map(c32)
+                    .unwrap_or(Color32::from_rgba_unmultiplied(8, 153, 129, 60));
+                let red = params
+                    .stop_color
+                    .map(c32)
+                    .unwrap_or(Color32::from_rgba_unmultiplied(242, 54, 69, 60));
+                let line_c = params.lines_color.map(c32).unwrap_or(Color32::from_gray(140));
+                let line_s = Stroke::new(d.style.width as f32, line_c);
+
                 p.rect_filled(
                     Rect::from_x_y_ranges(x0..=x1, ye.min(yt)..=ye.max(yt)),
                     CornerRadius::ZERO,
@@ -824,50 +1453,96 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                     CornerRadius::ZERO,
                     red,
                 );
-                p.hline(x0..=x1, ye, Stroke::new(1.0, Color32::from_gray(140)));
+                line(p, pos2(x0, ye), pos2(x1, ye), line_s, params.lines_style);
+
                 let pct = |a: f64| (a / e - 1.0) * 100.0;
-                let rr = if (e - st).abs() > 0.0 {
-                    ((t - e) / (e - st)).abs()
+                let stop_dist = (e - st).abs();
+                let target_dist = (t - e).abs();
+                let rr = if stop_dist > 0.0 { target_dist / stop_dist } else { 0.0 };
+                let risk_dollars = if params.risk_is_pct {
+                    params.account_size * (params.risk_val / 100.0)
+                } else {
+                    params.risk_val
+                };
+                let qty = if stop_dist > 0.0 {
+                    (risk_dollars / (stop_dist * params.lot_size)) * params.leverage
                 } else {
                     0.0
                 };
+                let amount = qty * e;
+                let step = if g.tm.bars.is_empty() {
+                    1.0
+                } else {
+                    (g.tm.bars[0].close * 0.0001).max(1e-6)
+                };
+                let target_ticks = (target_dist / step).round() as i64;
+                let stop_ticks = (stop_dist / step).round() as i64;
+                let mark = g.tm.bars.last().map(|bar| bar.close).unwrap_or(e);
+                let open_pnl = position_open_pnl(d.tool, e, mark, qty, params.lot_size);
+                let text_c = params.text_color.map(c32).unwrap_or(Color32::WHITE);
                 let tc = Color32::from_rgb(8, 153, 129);
                 let sc = Color32::from_rgb(242, 54, 69);
                 let cx = (x0 + x1) / 2.0;
                 let (up_t, up_s) = (yt < ye, ys < ye);
                 let place = |up: bool| if up { Align2::CENTER_BOTTOM } else { Align2::CENTER_TOP };
-                label(
-                    p,
-                    pos2(cx, yt + if up_t { -4.0 } else { 4.0 }),
-                    place(up_t),
-                    &trf!(
-                        "Target: {} ({})",
+
+                if params.show_price_labels {
+                    let target_str = format!(
+                        "Target: {} ({:+.2}%) {}, Amount: {:.0}",
                         format::price(t, g.decimals),
-                        format::signed_pct(pct(t))
-                    ),
-                    Color32::WHITE,
-                    tc,
-                );
-                label(
-                    p,
-                    pos2(cx, ys + if up_s { -4.0 } else { 4.0 }),
-                    place(up_s),
-                    &trf!(
-                        "Stop: {} ({})",
+                        pct(t),
+                        target_ticks,
+                        amount
+                    );
+                    label(
+                        p,
+                        pos2(cx, yt + if up_t { -4.0 } else { 4.0 }),
+                        place(up_t),
+                        &target_str,
+                        text_c,
+                        tc,
+                    );
+
+                    let stop_str = format!(
+                        "Stop: {} ({:+.2}%) {}, Amount: {:.0}",
                         format::price(st, g.decimals),
-                        format::signed_pct(pct(st))
-                    ),
-                    Color32::WHITE,
-                    sc,
-                );
-                label(
-                    p,
-                    pos2(x1 + 6.0, ye),
-                    Align2::LEFT_CENTER,
-                    &trf!("Risk/reward ratio: {rr:.2}"),
-                    Color32::WHITE,
-                    Color32::from_gray(90),
-                );
+                        pct(st),
+                        stop_ticks,
+                        amount
+                    );
+                    label(
+                        p,
+                        pos2(cx, ys + if up_s { -4.0 } else { 4.0 }),
+                        place(up_s),
+                        &stop_str,
+                        text_c,
+                        sc,
+                    );
+                }
+
+                if params.always_show_stats {
+                    let pnl = if params.currency.is_empty() {
+                        format!("{open_pnl:+.2}")
+                    } else {
+                        format!("{open_pnl:+.2} {}", params.currency)
+                    };
+                    let quantity = format!("{:.*}", params.qty_decimals, qty);
+                    let ratio = format!("{rr:.2}");
+                    let mid_str = trf!(
+                        "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}",
+                        pnl = pnl,
+                        qty = quantity,
+                        rr = ratio
+                    );
+                    label(
+                        p,
+                        pos2(cx, ye),
+                        Align2::CENTER_CENTER,
+                        &mid_str,
+                        text_c,
+                        Color32::from_rgb(230, 110, 15),
+                    );
+                }
             }
         }
         AnchoredVwap if !d.pts.is_empty() => {
@@ -907,10 +1582,12 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
         }
         Text if !pts.is_empty() => {
             let text = if d.text.is_empty() { tr("Text") } else { d.text.as_str() };
-            p.text(
+            paint_drawing_text(
+                p,
                 pts[0],
                 Align2::LEFT_BOTTOM,
                 text,
+                &d.style,
                 theme::medium(d.style.font as f32),
                 s.color,
             );
@@ -937,10 +1614,12 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 Stroke::NONE,
             ));
             if !d.text.is_empty() {
-                p.text(
+                paint_drawing_text(
+                    p,
                     tip + vec2(0.0, dir * -26.0),
                     Align2::CENTER_CENTER,
                     &d.text,
+                    &d.style,
                     theme::medium(12.0),
                     s.color,
                 );
@@ -955,20 +1634,47 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
     // Other tools' labels: above a horizontal line at the right, else
     // above the first point.
     if !d.text.is_empty()
-        && !matches!(d.tool, Text | ArrowUp | ArrowDown | Rectangle)
+        && !matches!(
+            d.tool,
+            Text | ArrowUp
+                | ArrowDown
+                | Rectangle
+                | TrendLine
+                | Ray
+                | ExtendedLine
+                | Arrow
+                | HorizontalLine
+                | HorizontalRay
+        )
         && let Some(&first) = pts.first()
     {
-        let (at, align) = match d.tool {
-            HorizontalLine | HorizontalRay => (pos2(r.right() - 6.0, first.y - 3.0), Align2::RIGHT_BOTTOM),
-            _ => (first + vec2(0.0, -4.0), Align2::LEFT_BOTTOM),
-        };
-        p.text(at, align, &d.text, theme::medium(d.style.font as f32 * 0.9), s.color);
+        let at = first + vec2(0.0, -4.0);
+        paint_drawing_text(
+            p,
+            at,
+            Align2::LEFT_BOTTOM,
+            &d.text,
+            &d.style,
+            theme::medium(d.style.font as f32 * 0.9),
+            s.color,
+        );
     }
     if sel {
         for (i, q) in handle_points(d, g).into_iter().enumerate() {
-            let _ = i;
-            p.circle_filled(q, 5.0, bg);
-            p.circle_stroke(q, 5.0, Stroke::new(1.5, c32(d.style.color)));
+            let color = c32(d.style.color);
+            if axis_only_handle(d, i) {
+                let rect = Rect::from_center_size(q, vec2(10.0, 10.0));
+                p.rect_filled(rect, CornerRadius::ZERO, bg);
+                p.rect_stroke(
+                    rect,
+                    CornerRadius::ZERO,
+                    Stroke::new(1.5, color),
+                    egui::StrokeKind::Inside,
+                );
+            } else {
+                p.circle_filled(q, 5.0, bg);
+                p.circle_stroke(q, 5.0, Stroke::new(1.5, color));
+            }
         }
     }
 }
@@ -1158,6 +1864,25 @@ pub fn handle_points(d: &Drawing, g: &Geo) -> Vec<Pos2> {
             .first()
             .map(|a| vec![pos2(g.tm.x(a.t), g.rect.center().y)])
             .unwrap_or_default(),
+        Tool::Rectangle if d.pts.len() >= 2 => {
+            let (p0, p1) = (g.pos(d.pts[0]), g.pos(d.pts[1]));
+            let min_x = p0.x.min(p1.x);
+            let max_x = p0.x.max(p1.x);
+            let min_y = p0.y.min(p1.y);
+            let max_y = p0.y.max(p1.y);
+            let mid_x = (min_x + max_x) / 2.0;
+            let mid_y = (min_y + max_y) / 2.0;
+            vec![
+                p0,
+                p1,
+                pos2(p0.x, p1.y),
+                pos2(p1.x, p0.y),
+                pos2(mid_x, min_y),
+                pos2(max_x, mid_y),
+                pos2(mid_x, max_y),
+                pos2(min_x, mid_y),
+            ]
+        }
         Tool::ParallelChannel if d.pts.len() >= 3 => {
             let (a, b) = (g.pos(d.pts[0]), g.pos(d.pts[1]));
             let off = g.pos(d.pts[2]).y - a.y;
@@ -1224,13 +1949,11 @@ pub fn hit(d: &Drawing, g: &Geo, p: Pos2) -> Option<Part> {
             };
             let mut rect = Rect::from_two_pos(a, b);
             if matches!(d.tool, FibRetracement | FibExtension) {
-                rect = rect.expand2(vec2(0.0, 4.0));
-                if d.tool == FibExtension && d.pts.len() >= 3 {
-                    let span = d.pts[1].p - d.pts[0].p;
-                    let ys = FIB_LEVELS.iter().map(|(l, _)| g.y.y(d.pts[2].p + span * l));
-                    let (lo, hi) = ys.fold((f32::MAX, f32::MIN), |(l, h), y| (l.min(y), h.max(y)));
-                    rect = Rect::from_x_y_ranges(rect.x_range(), lo..=hi);
-                }
+                // Every level that's drawn, even those past 0 and 1.
+                let (base, span) = fib_base_span(d);
+                let ys = shown_levels(d).into_iter().map(|l| g.y.y(base + span * l.level));
+                let (lo, hi) = ys.fold((rect.top(), rect.bottom()), |(l, h), y| (l.min(y), h.max(y)));
+                rect = Rect::from_x_y_ranges(rect.x_range(), lo..=hi).expand2(vec2(0.0, 4.0));
             }
             rect.contains(p)
         }
@@ -1246,12 +1969,9 @@ pub fn hit(d: &Drawing, g: &Geo, p: Pos2) -> Option<Part> {
             p.x >= x0 && p.x <= x1 && p.y >= lo && p.y <= hi
         }),
         Text if !pts.is_empty() => {
-            let w = (d.text.chars().count().max(4) as f32) * d.style.font as f32 * 0.6;
-            Rect::from_min_size(
-                pts[0] - vec2(0.0, d.style.font as f32 + 4.0),
-                vec2(w, d.style.font as f32 + 6.0),
-            )
-            .contains(p)
+            let size = d.style.font as f32;
+            let w = (d.text.chars().count().max(4) as f32) * size * 0.6;
+            Rect::from_min_size(pts[0] - vec2(0.0, size + 4.0), vec2(w, size + 6.0)).contains(p)
         }
         ArrowUp | ArrowDown if !pts.is_empty() => pts[0].distance(p) <= 16.0,
         AnchoredVwap => vwap_points(d, g).windows(2).any(|w| near_seg(w[0], w[1])),
@@ -1316,6 +2036,47 @@ pub fn drag(d: &mut Drawing, part: Part, from: Anchor, to: Anchor, tm: &TimeMap)
                     a.t = to.t;
                 }
             }
+            Tool::Rectangle if d.pts.len() >= 2 => match k {
+                0 => d.pts[0] = to,
+                1 => d.pts[1] = to,
+                2 => {
+                    d.pts[0].t = to.t;
+                    d.pts[1].p = to.p;
+                }
+                3 => {
+                    d.pts[1].t = to.t;
+                    d.pts[0].p = to.p;
+                }
+                4 => {
+                    if d.pts[0].p >= d.pts[1].p {
+                        d.pts[0].p = to.p;
+                    } else {
+                        d.pts[1].p = to.p;
+                    }
+                }
+                5 => {
+                    if d.pts[0].t >= d.pts[1].t {
+                        d.pts[0].t = to.t;
+                    } else {
+                        d.pts[1].t = to.t;
+                    }
+                }
+                6 => {
+                    if d.pts[0].p <= d.pts[1].p {
+                        d.pts[0].p = to.p;
+                    } else {
+                        d.pts[1].p = to.p;
+                    }
+                }
+                7 => {
+                    if d.pts[0].t <= d.pts[1].t {
+                        d.pts[0].t = to.t;
+                    } else {
+                        d.pts[1].t = to.t;
+                    }
+                }
+                _ => {}
+            },
             Tool::ParallelChannel if k == 2 && d.pts.len() >= 3 => {
                 // The middle handle of the second line sets the channel width.
                 let mid_p = (d.pts[0].p + d.pts[1].p) / 2.0;
@@ -1463,6 +2224,10 @@ mod tests {
         assert_eq!(g.tm.index(-2 * 3_600_000), -2.0);
         assert_eq!(g.tm.time(g.tm.x(5 * 3_600_000)), 5 * 3_600_000);
         assert_eq!(g.tm.time(g.tm.x(14 * 3_600_000)), 14 * 3_600_000);
+        assert_eq!(
+            g.tm.time_at(g.tm.x(3 * 3_600_000 + 1_800_000)),
+            3 * 3_600_000 + 1_800_000
+        );
     }
 
     #[test]
@@ -1554,5 +2319,184 @@ mod tests {
         // high = 2.0 sits at y = 80; a pointer at 78 snaps to it.
         assert_eq!(magnet(b.first(), 2.2, &g.y, 78.0), 2.0);
         assert_eq!(magnet(b.first(), 9.0, &g.y, 10.0), 9.0);
+    }
+
+    #[test]
+    fn test_rectangle_eight_handles() {
+        let b = bars();
+        let g = geo(&b);
+        let mut d = Drawing {
+            id: 1,
+            tool: Tool::Rectangle,
+            pts: vec![
+                Anchor { t: 0, p: 10.0 },
+                Anchor {
+                    t: 5 * 3_600_000,
+                    p: 2.0,
+                },
+            ],
+            style: DrawStyle::default(),
+            text: "My Box".into(),
+            locked: false,
+            hidden: false,
+        };
+        let handles = handle_points(&d, &g);
+        assert_eq!(
+            handles.len(),
+            8,
+            "Rectangle must have 8 handles (4 corners + 4 edge midpoints)"
+        );
+
+        // Drag top midpoint (handle 4): changes top price
+        let from0 = d.pts[0];
+        drag(&mut d, Part::Point(4), from0, Anchor { t: 0, p: 12.0 }, &g.tm);
+        assert_eq!(d.pts[0].p, 12.0, "top price updated");
+        assert_eq!(d.pts[1].p, 2.0, "bottom price unchanged");
+
+        // Drag bottom midpoint (handle 6): changes bottom price
+        let from1 = d.pts[1];
+        drag(&mut d, Part::Point(6), from1, Anchor { t: 0, p: 1.0 }, &g.tm);
+        assert_eq!(d.pts[1].p, 1.0, "bottom price updated");
+        assert_eq!(d.pts[0].p, 12.0, "top price unchanged");
+    }
+
+    #[test]
+    fn one_axis_handles_are_square_and_rectangle_corners_remain_round() {
+        let rectangle = Drawing {
+            id: 1,
+            tool: Tool::Rectangle,
+            pts: vec![Anchor { t: 0, p: 10.0 }, Anchor { t: 5, p: 2.0 }],
+            style: DrawStyle::default(),
+            text: String::new(),
+            locked: false,
+            hidden: false,
+        };
+        assert!(!(0..4).any(|i| axis_only_handle(&rectangle, i)));
+        assert!((4..8).all(|i| axis_only_handle(&rectangle, i)));
+        for tool in [Tool::HorizontalLine, Tool::VerticalLine] {
+            let line = Drawing {
+                tool,
+                ..rectangle.clone()
+            };
+            assert!(axis_only_handle(&line, 0));
+        }
+    }
+
+    #[test]
+    fn annotation_text_style_sets_bold_and_italic_for_all_drawing_text() {
+        let style = DrawStyle {
+            text_bold: true,
+            text_italic: true,
+            ..DrawStyle::default()
+        };
+        let job = drawing_text_job("Trend label", &style, theme::regular(12.0), Color32::WHITE);
+        let format = &job.sections[0].format;
+        assert_eq!(format.font_id, theme::semibold(12.0));
+        assert!(format.italics);
+    }
+
+    #[test]
+    fn test_fib_retracement_custom_levels() {
+        let lvls = default_fib_levels();
+        assert_eq!(lvls.len(), 26, "TradingView standard 26 fib levels");
+        assert!(lvls.iter().any(|l| l.level == 0.0 && l.enabled));
+        assert!(lvls.iter().any(|l| l.level == 0.5 && l.enabled));
+        assert!(lvls.iter().any(|l| l.level == 1.0 && l.enabled));
+        assert!(lvls.iter().any(|l| l.level == 1.618 && !l.enabled));
+    }
+
+    #[test]
+    fn test_position_params_defaults_and_calculation() {
+        let p = PositionParams::default();
+        assert_eq!(p.account_size, 7500.0);
+        assert_eq!(p.risk_val, 15.0);
+        assert_eq!(p.currency, "USD");
+        assert_eq!(p.qty_decimals, 2);
+    }
+
+    #[test]
+    fn position_visibility_defaults_to_all_and_filters_ranges() {
+        let mut visibility = DrawingVisibility::default();
+        assert!(visibility.visible_on(Timeframe::parse("1m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("60m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("1D").unwrap()));
+
+        visibility.minutes.min = 5;
+        visibility.minutes.max = 15;
+        assert!(!visibility.visible_on(Timeframe::parse("3m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("5m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("15m").unwrap()));
+        assert!(!visibility.visible_on(Timeframe::parse("30m").unwrap()));
+        visibility.minutes.enabled = false;
+        assert!(!visibility.visible_on(Timeframe::parse("5m").unwrap()));
+    }
+
+    #[test]
+    fn old_drawing_styles_default_to_all_timeframe_visibility() {
+        let old = r#"{"id":1,"tool":"TrendLine","pts":[{"t":0,"p":1.0},{"t":60000,"p":2.0}],
+            "style":{"color":0,"width":1,"line":"Solid","fill":0,"extend_left":false,
+            "extend_right":false,"font":14,"labels":true}}"#;
+        let drawing: Drawing = serde_json::from_str(old).unwrap();
+        assert!(drawing.style.visibility.visible_on(Timeframe::parse("1m").unwrap()));
+        assert!(drawing.style.visibility.visible_on(Timeframe::parse("1D").unwrap()));
+    }
+
+    #[test]
+    fn position_open_pnl_respects_side_and_lot_size() {
+        assert_eq!(position_open_pnl(Tool::LongPosition, 100.0, 110.0, 2.0, 5.0), 100.0);
+        assert_eq!(position_open_pnl(Tool::ShortPosition, 100.0, 110.0, 2.0, 5.0), -100.0);
+    }
+
+    /// Drawings saved before levels were editable keep TradingView's set;
+    /// edited levels are drawn on, in value order, and saved.
+    #[test]
+    fn fib_levels_default_edit_and_round_trip() {
+        let old = r#"{"id":1,"tool":"FibRetracement","pts":[{"t":0,"p":110.0},{"t":60000,"p":100.0}],
+            "style":{"color":0,"width":1,"line":"Solid","fill":0,"extend_left":false,
+            "extend_right":false,"font":14,"labels":true}}"#;
+        let mut d: Drawing = serde_json::from_str(old).unwrap();
+        assert!(d.style.levels.is_none());
+        let shown: Vec<f64> = shown_levels(&d).iter().map(|l| l.level).collect();
+        assert_eq!(
+            shown,
+            [-4.0, -3.0, -2.0, -1.0, 0.0, 0.25, 0.5, 0.75, 1.0, 2.0, 3.0, 4.0]
+        );
+        assert_eq!(
+            FibLevel::standard(Tool::FibExtension)
+                .iter()
+                .filter(|l| l.enabled)
+                .count(),
+            12
+        );
+        // An untouched style saves no levels at all.
+        assert!(!serde_json::to_string(&d.style).unwrap().contains("levels"));
+
+        let mut levels = d.style.fib_levels(d.tool);
+        levels.retain(|l| l.level != 0.236);
+        levels.iter_mut().find(|l| l.level == 1.618).unwrap().enabled = true;
+        levels.push(FibLevel {
+            level: -0.27,
+            color: Rgba::hex(0x2962FF),
+            enabled: true,
+        });
+        d.style.levels = Some(levels);
+        let shown: Vec<f64> = shown_levels(&d).iter().map(|l| l.level).collect();
+        assert_eq!(
+            shown,
+            [
+                -4.0, -3.0, -2.0, -1.0, -0.27, 0.0, 0.25, 0.5, 0.75, 1.0, 1.618, 2.0, 3.0, 4.0
+            ]
+        );
+        // 0 at the end point, 1 at the start.
+        assert_eq!(fib_base_span(&d), (100.0, 10.0));
+
+        let back: Drawing = serde_json::from_str(&serde_json::to_string(&d).unwrap()).unwrap();
+        assert_eq!(back, d);
+
+        // Every level removed stays removed, also after a save.
+        d.style.levels = Some(Vec::new());
+        assert!(shown_levels(&d).is_empty());
+        let back: Drawing = serde_json::from_str(&serde_json::to_string(&d).unwrap()).unwrap();
+        assert!(shown_levels(&back).is_empty());
     }
 }

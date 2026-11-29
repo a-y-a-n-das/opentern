@@ -3,7 +3,7 @@
 use super::Chart;
 use super::draw::{self, Anchor, DrawStyle, Drawing, Geo, Part, Tool};
 use super::paint::{XMap, YMap};
-use egui::{Pos2, Rect, Response, Ui};
+use egui::{Pos2, Rect, Response, Ui, vec2};
 
 /// The drawing toolbar's state, as the chart needs it this frame.
 pub struct Tools<'a> {
@@ -20,15 +20,18 @@ pub struct Tools<'a> {
 #[derive(Default)]
 pub struct DrawUi {
     pub selected: Option<u64>,
+    pub multi_selected: Vec<u64>,
+    pub box_select: Option<(Pos2, Pos2)>,
     pub hovered: Option<u64>,
+    pub open_settings: Option<u64>,
+    last_click: Option<(f64, Pos2, u64)>,
     placing: Option<Drawing>,
     clicks: usize,
     drag: Option<(u64, Part, Anchor)>,
     zoom_from: Option<Pos2>,
     /// The quick measure on screen (the Measure tool, or Shift+drag).
     measure: Option<Measure>,
-    /// The tool finished a drawing (the app switches back to the cross
-    /// unless "stay in drawing mode" is on).
+    /// The tool finished its job (the Zoom tool then puts itself down).
     pub finished: bool,
 }
 
@@ -41,6 +44,11 @@ pub struct Measure {
 }
 
 impl DrawUi {
+    /// A drawing is being placed or dragged, or a measure is under way.
+    pub fn busy(&self) -> bool {
+        self.placing.is_some() || self.drag.is_some() || self.measure.is_some_and(|m| !m.done)
+    }
+
     pub fn measure(&self) -> Option<Measure> {
         self.measure
     }
@@ -57,6 +65,8 @@ impl DrawUi {
         }
         if self.placing.take().is_none() {
             self.selected = None;
+            self.multi_selected.clear();
+            self.box_select = None;
         }
         self.zoom_from = None;
     }
@@ -72,6 +82,23 @@ fn geo<'a>(chart: &'a Chart, x: XMap, y: YMap, rect: Rect) -> Geo<'a> {
         y,
         rect,
         decimals: chart.precision(),
+    }
+}
+
+fn snap_trendline_point(chart: &Chart, x: XMap, y: YMap, rect: Rect, fixed: Anchor, pointer: Pos2) -> Anchor {
+    let g = geo(chart, x, y, rect);
+    let origin = g.pos(fixed);
+    let delta = pointer - origin;
+    let length = delta.length();
+    if length <= f32::EPSILON {
+        return g.anchor(pointer);
+    }
+    let step = std::f32::consts::FRAC_PI_4;
+    let angle = (delta.y.atan2(delta.x) / step).round() * step;
+    let snapped = origin + vec2(angle.cos(), angle.sin()) * length;
+    Anchor {
+        t: g.tm.time_at(snapped.x),
+        p: g.y.value(snapped.y),
     }
 }
 
@@ -94,16 +121,20 @@ pub fn handle(
     // A drag is recognised a few pixels after the button went down; aim it
     // where the button went down (a thin line may be out of reach by then).
     let origin = ui.input(|i| i.pointer.press_origin()).or(press);
+    let magnet = tools.magnet && !ui.input(|i| i.modifiers.alt);
     let anchor_at = |chart: &Chart, p: Pos2| {
         let g = geo(chart, x, y, rect);
         let mut a = g.anchor(p);
-        if tools.magnet {
+        if magnet {
             let bar = g.tm.bar(p.x).map(|i| &chart.bars[i]);
             a.p = draw::magnet(bar, a.p, &y, p.y);
         }
         a
     };
     let span = (y.hi - y.lo).abs();
+    if tools.tool != Tool::Cross {
+        du.last_click = None;
+    }
 
     // ---- the quick measure: the Measure tool, or Shift with the cross.
     // Click, then click (or drag); the next click clears it.
@@ -208,7 +239,14 @@ pub fn handle(
         }
         // Follow the pointer with the point being placed.
         if let (Some(p), Some(d)) = (pointer, du.placing.as_mut()) {
-            let a = anchor_at_raw(chart, x, y, rect, p, tools.magnet);
+            let a = if shift
+                && tools.tool == Tool::TrendLine
+                && let Some(fixed) = d.pts.first().copied()
+            {
+                snap_trendline_point(chart, x, y, rect, fixed, p)
+            } else {
+                anchor_at_raw(chart, x, y, rect, p, magnet)
+            };
             if let Some(last) = d.pts.last_mut() {
                 *last = a;
             }
@@ -217,7 +255,14 @@ pub fn handle(
         let place = resp.clicked() || resp.drag_started() || (resp.drag_stopped() && du.placing.is_some());
         let at = if resp.drag_started() { origin } else { press.or(pointer) };
         if place && let Some(p) = at {
-            let a = anchor_at(chart, p);
+            let a = if shift
+                && tools.tool == Tool::TrendLine
+                && let Some(fixed) = du.placing.as_ref().and_then(|d| d.pts.first()).copied()
+            {
+                snap_trendline_point(chart, x, y, rect, fixed, p)
+            } else {
+                anchor_at(chart, p)
+            };
             match du.placing.as_mut() {
                 None => {
                     let d = draw::start(
@@ -269,12 +314,40 @@ pub fn handle(
         if tools.hide_all {
             return None;
         }
-        chart
-            .drawings
-            .iter()
-            .rev()
-            .find_map(|d| draw::hit(d, &g, p).map(|part| (d.id, part, d.locked)))
+        chart.drawings.iter().rev().find_map(|d| {
+            (d.style.visibility.visible_on(chart.tf))
+                .then(|| draw::hit(d, &g, p).map(|part| (d.id, part, d.locked)))
+                .flatten()
+        })
     };
+    if tools.tool == Tool::Cross
+        && resp.clicked()
+        && let Some(pointer) = press.or(pointer)
+    {
+        let hit = hit_at(pointer);
+        if let Some((id, _, _)) = hit {
+            let now = ui.input(|input| input.time);
+            let (delay, distance) = ui.ctx().options(|options| {
+                (
+                    options.input_options.max_double_click_delay,
+                    options.input_options.max_click_dist,
+                )
+            });
+            let double_click = du.last_click.is_some_and(|(time, pos, prior_id)| {
+                prior_id == id && now - time <= delay && pos.distance(pointer) <= distance
+            });
+            if double_click {
+                du.selected = Some(id);
+                du.multi_selected.clear();
+                du.open_settings = Some(id);
+                du.last_click = None;
+                return true;
+            }
+            du.last_click = Some((now, pointer, id));
+        } else {
+            du.last_click = None;
+        }
+    }
     let hover = pointer.and_then(hit_at);
     du.hovered = hover.map(|h| h.0);
     if let Some((_, part, locked)) = hover {
@@ -295,8 +368,64 @@ pub fn handle(
         }
         return resp.dragged();
     }
+    let ctrl = ui.input(|i| i.modifiers.command || i.modifiers.ctrl);
     if resp.clicked() {
-        du.selected = press.and_then(hit_at).map(|h| h.0);
+        if let Some((id, _, _)) = press.and_then(hit_at) {
+            if ctrl {
+                if let Some(pos) = du.multi_selected.iter().position(|&x| x == id) {
+                    du.multi_selected.remove(pos);
+                    if du.selected == Some(id) {
+                        du.selected = du.multi_selected.last().copied();
+                    }
+                } else {
+                    if let Some(prev) = du.selected
+                        && !du.multi_selected.contains(&prev)
+                    {
+                        du.multi_selected.push(prev);
+                    }
+                    du.multi_selected.push(id);
+                    du.selected = Some(id);
+                }
+            } else {
+                du.selected = Some(id);
+                du.multi_selected.clear();
+            }
+        } else if !ctrl {
+            du.selected = None;
+            du.multi_selected.clear();
+        }
+    }
+    // Ctrl + drag starts marquee box multi-selection (Image #35).
+    if ctrl
+        && resp.drag_started()
+        && let Some(p) = origin
+    {
+        du.box_select = Some((p, press.unwrap_or(p)));
+    }
+    if let Some((from, ref mut to)) = du.box_select {
+        if let Some(p) = press {
+            *to = p;
+        }
+        if resp.drag_stopped() {
+            let sel_rect = Rect::from_two_pos(from, *to);
+            if sel_rect.width() > 3.0 || sel_rect.height() > 3.0 {
+                for d in &chart.drawings {
+                    let pts: Vec<Pos2> = d.pts.iter().map(|a| g.pos(*a)).collect();
+                    let hit = match d.tool {
+                        Tool::Rectangle if pts.len() >= 2 => sel_rect.intersects(Rect::from_two_pos(pts[0], pts[1])),
+                        _ => pts.iter().any(|pt| sel_rect.contains(*pt)),
+                    };
+                    if hit && !du.multi_selected.contains(&d.id) {
+                        du.multi_selected.push(d.id);
+                    }
+                }
+                if !du.multi_selected.is_empty() && du.selected.is_none() {
+                    du.selected = du.multi_selected.last().copied();
+                }
+            }
+            du.box_select = None;
+        }
+        return true;
     }
     if resp.drag_started()
         && let Some(p) = origin
@@ -314,7 +443,16 @@ pub fn handle(
             && let Some(p) = press
         {
             // Whole drawings move freely; points snap with the magnet.
-            let to = anchor_at_raw(chart, x, y, rect, p, tools.magnet && part != Part::Body);
+            let to = if shift
+                && let Part::Point(i) = part
+                && let Some(d) = chart.drawings.iter().find(|d| d.id == id)
+                && d.tool == Tool::TrendLine
+                && let Some(fixed) = d.pts.get(if i == 0 { 1 } else { 0 }).copied()
+            {
+                snap_trendline_point(chart, x, y, rect, fixed, p)
+            } else {
+                anchor_at_raw(chart, x, y, rect, p, magnet && part != Part::Body)
+            };
             let tm = draw::TimeMap {
                 bars: &chart.bars,
                 step: chart.tf.millis().unwrap_or(30 * 86_400_000),
@@ -373,7 +511,10 @@ pub fn paint(
     let p = painter.with_clip_rect(rect);
     if !tools.hide_all {
         for d in &chart.drawings {
-            let sel = du.selected == Some(d.id) || du.hovered == Some(d.id);
+            if !d.style.visibility.visible_on(chart.tf) {
+                continue;
+            }
+            let sel = du.selected == Some(d.id) || du.multi_selected.contains(&d.id) || du.hovered == Some(d.id);
             draw::paint(&p, d, &g, sel, bg);
         }
     }
@@ -388,6 +529,21 @@ pub fn paint(
             egui::Color32::from_rgba_unmultiplied(41, 98, 255, 30),
         );
     }
+    // Marquee / box multi-selection (Image #35).
+    if let Some((a, b)) = du.box_select {
+        let r = Rect::from_two_pos(a, b);
+        p.rect_filled(
+            r,
+            egui::CornerRadius::ZERO,
+            egui::Color32::from_rgba_unmultiplied(41, 98, 255, 35),
+        );
+        p.rect_stroke(
+            r,
+            egui::CornerRadius::ZERO,
+            egui::Stroke::new(1.0, egui::Color32::from_rgb(41, 98, 255)),
+            egui::StrokeKind::Inside,
+        );
+    }
 }
 
 /// Paints the quick measure, if any (after the legend, so it's on top).
@@ -396,5 +552,46 @@ pub fn paint_measure(painter: &egui::Painter, chart: &Chart, du: &DrawUi, x: XMa
         let g = geo(chart, x, y, rect);
         let p = painter.with_clip_rect(rect);
         draw::paint_measure(&p, &chart.symbol, &chart.bars, &g, m.a, m.b);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use opentern_core::{Bar, Timeframe};
+
+    #[test]
+    fn shift_snap_keeps_trendline_at_a_45_degree_increment() {
+        let symbol = opentern_core::starter_watchlist().remove(0);
+        let mut chart = Chart::new(1, symbol, Timeframe::parse("1h").unwrap());
+        chart.bars = (0..20)
+            .map(|i| Bar {
+                time: i * 1_000,
+                open: 100.0,
+                high: 110.0,
+                low: 90.0,
+                close: 100.0,
+                volume: 1.0,
+            })
+            .collect();
+        let x = XMap {
+            right: 1_000.0,
+            right_index: 19.0,
+            bar_w: 10.0,
+        };
+        let y = YMap {
+            top: 0.0,
+            bottom: 400.0,
+            lo: 0.0,
+            hi: 400.0,
+            log: false,
+        };
+        let rect = Rect::from_min_max(Pos2::ZERO, Pos2::new(1_000.0, 400.0));
+        let fixed = Anchor { t: 10_000, p: 200.0 };
+        let origin = geo(&chart, x, y, rect).pos(fixed);
+        let snapped = snap_trendline_point(&chart, x, y, rect, fixed, origin + vec2(20.0, -23.0));
+        let delta = geo(&chart, x, y, rect).pos(snapped) - origin;
+
+        assert!((delta.x.abs() - delta.y.abs()).abs() < 0.01);
     }
 }

@@ -5,7 +5,7 @@
 use super::{Done, frame};
 use crate::alerts::{TELEGRAM_CHAT, TELEGRAM_TOKEN, line_condition, now_ms};
 use crate::app::App;
-use crate::i18n::{msg, nt, tr, trl, trm};
+use crate::i18n::{msg, nt, tr, trf, trl, trm};
 use crate::theme::Theme;
 use egui::{Ui, vec2};
 use opentern_engine::alerts::{Alert, Condition, Freq, Op};
@@ -24,7 +24,7 @@ pub struct AlertForm {
     sources: Vec<Source>,
     sel: usize,
     op: Op,
-    value: f64,
+    pub(crate) value: f64,
     /// Plot alerts: compare with the price instead of a value.
     vs_price: bool,
     expire: bool,
@@ -48,7 +48,16 @@ pub struct AlertForm {
 impl App {
     /// Opens the alert dialog for a new alert on the chart (or to edit one).
     pub(crate) fn open_alert_dialog(&mut self, edit: Option<Alert>) {
-        let price = self.last_price(&self.chart.symbol.id).unwrap_or(0.0);
+        self.alert_dialog(edit, None);
+    }
+
+    /// A new price alert at `price` (the "+" by the price scale).
+    pub(crate) fn open_alert_at(&mut self, price: f64) {
+        self.alert_dialog(None, Some(price));
+    }
+
+    fn alert_dialog(&mut self, edit: Option<Alert>, at: Option<f64>) {
+        let price = at.or_else(|| self.last_price(&self.chart.symbol.id)).unwrap_or(0.0);
         let mut sources = vec![Source {
             label: msg!("Price: {}", self.chart.symbol.ticker()),
             cond: Condition::Price {
@@ -181,6 +190,46 @@ impl App {
             form.alert = a;
         }
         self.modal = Some(super::Modal::Alert(Box::new(form)));
+    }
+
+    pub(crate) fn open_alert_dialog_at(&mut self, price: f64) {
+        if self.store.value("alert_configured").is_some() {
+            // User has previously configured alert preferences: create immediately.
+            let sym = self.chart.symbol.clone();
+            let prec = self.chart.precision();
+            let price_str = crate::format::price(price, prec);
+            let mut a = Alert {
+                symbol: sym.id.clone(),
+                tf: self.chart.tf.label(),
+                condition: Condition::Price {
+                    op: Op::Crossing,
+                    value: price,
+                },
+                active: true,
+                ..Alert::default()
+            };
+            if let Some(j) = self.store.value("alert_defaults")
+                && let Ok(saved) = serde_json::from_str::<Alert>(&j)
+            {
+                a.freq = saved.freq;
+                a.notify = saved.notify;
+                a.sound = saved.sound;
+                a.webhook = saved.webhook;
+                a.email = saved.email;
+                a.telegram = saved.telegram;
+                a.message = saved.message;
+            }
+            let label = trf!("Add alert on {} at {}...", sym.ticker(), price_str);
+            self.save_alert(a);
+            self.notify(crate::icons::ph::ALARM, nt!("Alert created"), &label, None, false);
+            return;
+        }
+
+        self.open_alert_dialog(None);
+        if let Some(super::Modal::Alert(f)) = &mut self.modal {
+            f.value = price;
+            f.value_text = Some(crate::format::price(price, self.chart.precision()));
+        }
     }
 }
 
@@ -483,6 +532,10 @@ impl AlertForm {
                                 {
                                     self.error = e;
                                     return;
+                                }
+                                let _ = app.store.set_value("alert_configured", "1");
+                                if let Ok(j) = serde_json::to_string(&a) {
+                                    let _ = app.store.set_value("alert_defaults", &j);
                                 }
                                 app.save_alert(a);
                                 *done = Done::Close;

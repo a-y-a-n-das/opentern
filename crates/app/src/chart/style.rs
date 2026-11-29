@@ -122,8 +122,9 @@ pub enum TimeZoneChoice {
     Zone(String),
 }
 
-/// Chart settings. Colours that are `None` follow the app theme, so a
-/// chart nobody has customised looks right in light and dark.
+/// Chart settings. Colours that are `None` follow the app theme or contrast
+/// with the chart canvas, so a chart nobody has customised looks right in
+/// light and dark.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ChartStyle {
@@ -184,6 +185,7 @@ pub struct ChartStyle {
     pub show_grid_horz: bool,
     pub crosshair: Option<Rgba>,
     pub crosshair_style: LineStyle,
+    /// Status-line and scale text. When unset, contrast with the chart canvas.
     pub scale_text: Option<Rgba>,
     pub scale_font: u8,
     pub watermark: bool,
@@ -256,7 +258,8 @@ pub fn default_bottom(t: &Theme) -> Color32 {
     crate::motion::lerp_color(base, t.accent, if t.dark { 0.30 } else { 0.18 })
 }
 
-/// The colours actually used this frame, with theme fallbacks resolved.
+/// The colours actually used this frame, with theme and canvas-contrast
+/// fallbacks resolved.
 pub struct Palette {
     pub bg: Color32,
     /// The gradient's bottom colour, when the background is a gradient.
@@ -306,18 +309,22 @@ impl ChartStyle {
     }
 
     pub fn palette(&self, t: &Theme) -> Palette {
+        let bg = self.background.map(c32).unwrap_or(t.bg);
+        let auto_text = contrast_text(bg);
+        let auto_text2 = crate::motion::lerp_color(auto_text, bg, 0.35);
+        let text_override = self.scale_text.map(c32);
         let grid = crate::motion::lerp_color(t.bg, t.border, if t.dark { 0.55 } else { 0.6 });
         Palette {
-            bg: self.background.map(c32).unwrap_or(t.bg),
+            bg,
             bg2: self
                 .gradient
                 .then(|| self.background2.map(c32).unwrap_or_else(|| default_bottom(t))),
             grid_v: self.grid_vert.map(c32).unwrap_or(grid),
             grid_h: self.grid_horz.map(c32).unwrap_or(grid),
             crosshair: self.crosshair.map(c32).unwrap_or(t.text3),
-            scale_text: self.scale_text.map(c32).unwrap_or(t.text2),
-            text: t.text,
-            text2: t.text2,
+            scale_text: text_override.unwrap_or(auto_text2),
+            text: text_override.unwrap_or(auto_text),
+            text2: text_override.unwrap_or(auto_text2),
             border: t.border,
             label_bg: if t.dark {
                 Color32::from_rgb(0x36, 0x3A, 0x45)
@@ -325,6 +332,23 @@ impl ChartStyle {
                 Color32::from_rgb(0x13, 0x17, 0x22)
             },
         }
+    }
+}
+
+fn contrast_text(bg: Color32) -> Color32 {
+    let linear = |channel: u8| {
+        let value = f32::from(channel) / 255.0;
+        if value <= 0.04045 {
+            value / 12.92
+        } else {
+            ((value + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let luminance = 0.2126 * linear(bg.r()) + 0.7152 * linear(bg.g()) + 0.0722 * linear(bg.b());
+    if luminance > 0.179 {
+        Color32::BLACK
+    } else {
+        Color32::WHITE
     }
 }
 
@@ -607,5 +631,44 @@ pub fn paint_kind_icon(p: &egui::Painter, r: egui::Rect, kind: SeriesKind, color
                 p.circle_stroke(at(11.0, cy), 1.7 * u, thin);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn chart_text_contrasts_with_custom_canvas_independently_of_app_theme() {
+        let dark_theme = Theme::by_name("Tern Dark");
+        let light_canvas = ChartStyle {
+            background: Some(Rgba::hex(0xFFFFFF)),
+            ..ChartStyle::default()
+        };
+        let light_palette = light_canvas.palette(&dark_theme);
+        assert_eq!(light_palette.text, Color32::BLACK);
+        assert_ne!(light_palette.scale_text, dark_theme.text2);
+
+        let dark_canvas = ChartStyle {
+            background: Some(Rgba::hex(0x000000)),
+            ..ChartStyle::default()
+        };
+        assert_eq!(
+            dark_canvas.palette(&Theme::by_name("Opentern Light")).text,
+            Color32::WHITE
+        );
+    }
+
+    #[test]
+    fn chart_text_override_is_shared_by_status_and_scales() {
+        let style = ChartStyle {
+            scale_text: Some(Rgba::hex(0x123456)),
+            ..ChartStyle::default()
+        };
+        let palette = style.palette(&Theme::by_name("Tern Dark"));
+        let chosen = c32(Rgba::hex(0x123456));
+        assert_eq!(palette.text, chosen);
+        assert_eq!(palette.text2, chosen);
+        assert_eq!(palette.scale_text, chosen);
     }
 }

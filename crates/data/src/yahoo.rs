@@ -1,4 +1,4 @@
-//! Yahoo Finance's public chart API, for stocks, ETFs, indices and forex.
+//! Yahoo Finance's public chart API, for stocks, ETFs, indices, forex and futures.
 //! Unofficial and best effort: history is limited for short intervals
 //! (1m: 7 days, up to 30m: 60 days, 1h: 2 years) and quotes may be delayed.
 //! "Live" is a poll every 30 seconds.
@@ -43,6 +43,9 @@ pub fn ticker(id: &str) -> String {
         return t.into();
     }
     let (ex, t) = id.split_once(':').unwrap_or(("", id));
+    if let Some(ticker) = yahoo_contract_ticker(ex, t) {
+        return ticker;
+    }
     match (ex, t) {
         ("NSE", t) => format!("{t}.NS"),
         ("BSE", t) => format!("{t}.BO"),
@@ -56,9 +59,42 @@ pub fn ticker(id: &str) -> String {
     }
 }
 
+fn yahoo_contract_ticker(exchange: &str, ticker: &str) -> Option<String> {
+    let suffix = match exchange {
+        "CME" => "CME",
+        "CBOT" => "CBT",
+        "NYMEX" => "NYM",
+        "COMEX" => "CMX",
+        _ => return None,
+    };
+    let bytes = ticker.as_bytes();
+    if bytes.len() < 6 || !bytes.iter().all(u8::is_ascii) {
+        return None;
+    }
+    let year_start = bytes.len() - 4;
+    let month_at = year_start - 1;
+    let month = bytes[month_at];
+    if !b"FGHJKMNQUVXZ".contains(&month) {
+        return None;
+    }
+    let year = ticker[year_start..].parse::<u16>().ok()?;
+    if !(2000..=2099).contains(&year) || !bytes[..month_at].iter().all(u8::is_ascii_alphanumeric) {
+        return None;
+    }
+    Some(format!(
+        "{}{}{:02}.{suffix}",
+        &ticker[..month_at],
+        char::from(month),
+        year % 100
+    ))
+}
+
 /// A Yahoo exchange code and ticker → our symbol id.
 fn id_for(exchange: &str, symbol: &str) -> String {
     let base = |s: &str, suffix: &str| s.strip_suffix(suffix).unwrap_or(s).to_string();
+    if let Some(id) = cme_contract_id(exchange, symbol) {
+        return id;
+    }
     // Indices and rates we list (^N225 → TVC:NI225).
     if let Some(id) = opentern_core::index_from_yahoo(symbol) {
         return id.into();
@@ -74,12 +110,64 @@ fn id_for(exchange: &str, symbol: &str) -> String {
         _ if symbol.ends_with("=F")
             && let Some(c) = opentern_core::commodities()
                 .into_iter()
+                .chain(opentern_core::futures())
                 .find(|c| ticker(&c.id) == symbol) =>
         {
             c.id
         }
         _ => format!("YAHOO:{symbol}"),
     }
+}
+
+fn cme_contract_id(exchange: &str, symbol: &str) -> Option<String> {
+    let (our_exchange, suffix) = match exchange {
+        "CME" => ("CME", "CME"),
+        "CBT" => ("CBOT", "CBT"),
+        "NYM" => ("NYMEX", "NYM"),
+        "CMX" => ("COMEX", "CMX"),
+        _ => return None,
+    };
+    let root_month_year = symbol.strip_suffix(&format!(".{suffix}"))?;
+    let bytes = root_month_year.as_bytes();
+    if bytes.len() < 4 || !bytes.iter().all(u8::is_ascii) {
+        return None;
+    }
+    let year_at = bytes.len() - 2;
+    let month_at = year_at - 1;
+    let month = bytes[month_at];
+    if !b"FGHJKMNQUVXZ".contains(&month) || !bytes[..month_at].iter().all(u8::is_ascii_alphanumeric) {
+        return None;
+    }
+    let year = root_month_year[year_at..].parse::<u8>().ok()?;
+    Some(format!(
+        "{our_exchange}:{}{}20{year:02}",
+        &root_month_year[..month_at],
+        char::from(month)
+    ))
+}
+
+fn continuous_contract(id: &str) -> Option<Symbol> {
+    let (exchange, ticker) = id.split_once(':')?;
+    let bytes = ticker.as_bytes();
+    if bytes.len() < 6 || !bytes.iter().all(u8::is_ascii) {
+        return None;
+    }
+    let year_start = bytes.len() - 4;
+    let month_at = year_start - 1;
+    if !b"FGHJKMNQUVXZ".contains(&bytes[month_at])
+        || !bytes[..month_at].iter().all(u8::is_ascii_alphanumeric)
+        || ticker[year_start..]
+            .parse::<u16>()
+            .ok()
+            .is_none_or(|year| !(2000..=2099).contains(&year))
+    {
+        return None;
+    }
+    let root = &ticker[..month_at];
+    opentern_core::futures()
+        .into_iter()
+        .chain(opentern_core::commodities())
+        .find(|symbol| symbol.exchange() == exchange && symbol.ticker().strip_suffix("1!") == Some(root))
 }
 
 fn kind(quote_type: &str) -> AssetKind {
@@ -504,7 +592,7 @@ impl Yahoo {
         Ok((bars.into_iter().filter(|b| b.time >= start).collect(), meta))
     }
 
-    /// Searches Yahoo for stocks, funds, indices and currencies.
+    /// Searches Yahoo for stocks, funds, indices, currencies and futures.
     pub fn search(&self, query: &str) -> Result<Vec<Symbol>> {
         let url = format!("{SEARCH}?q={}&quotesCount=20&newsCount=0", urlencode(query));
         let v = provider::get_json(&self.agent, &url)?;
@@ -521,22 +609,35 @@ impl Yahoo {
                     return None;
                 }
                 let id = id_for(exchange, symbol);
-                let tz = match id.split(':').next() {
-                    Some("NSE" | "BSE") => "Asia/Kolkata",
-                    Some("NASDAQ" | "NYSE" | "AMEX") => "America/New_York",
-                    _ => "UTC",
-                };
+                let contract = continuous_contract(&id);
+                let timezone =
+                    contract
+                        .as_ref()
+                        .map(|s| s.timezone.as_str())
+                        .unwrap_or_else(|| match id.split(':').next() {
+                            Some("NSE" | "BSE") => "Asia/Kolkata",
+                            Some("NASDAQ" | "NYSE" | "AMEX") => "America/New_York",
+                            Some("CME" | "CBOT" | "NYMEX" | "COMEX") => "America/Chicago",
+                            _ => "UTC",
+                        });
                 Some(Symbol {
                     description: q["longname"]
                         .as_str()
                         .or(q["shortname"].as_str())
                         .unwrap_or(symbol)
                         .to_string(),
-                    kind: kind(qt),
-                    currency: String::new(),
-                    tick_size: 0.01,
-                    min_qty: 0.0,
-                    timezone: tz.into(),
+                    kind: contract.as_ref().map_or_else(|| kind(qt), |s| s.kind),
+                    currency: contract.as_ref().map_or_else(
+                        || q["currency"].as_str().unwrap_or("").to_string(),
+                        |s| s.currency.clone(),
+                    ),
+                    tick_size: if kind(qt) == AssetKind::Forex {
+                        if symbol.ends_with("JPY=X") { 0.001 } else { 0.00001 }
+                    } else {
+                        contract.as_ref().map_or(0.01, |s| s.tick_size)
+                    },
+                    min_qty: contract.as_ref().map_or(0.0, |s| s.min_qty),
+                    timezone: timezone.into(),
                     id,
                 })
             })
@@ -763,6 +864,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn maps_cme_front_month_and_dated_futures() {
+        assert_eq!(ticker("CME:6E1!"), "6E=F");
+        assert_eq!(id_for("CME", "6E=F"), "CME:6E1!");
+        assert_eq!(id_for("CME", "6EZ26.CME"), "CME:6EZ2026");
+        assert_eq!(ticker("CME:6EZ2026"), "6EZ26.CME");
+        assert_eq!(id_for("CBT", "ZCZ26.CBT"), "CBOT:ZCZ2026");
+        assert_eq!(ticker("CBOT:ZCZ2026"), "ZCZ26.CBT");
+        assert_eq!(id_for("CME", "NQZ26.CME"), "CME:NQZ2026");
+        assert_eq!(continuous_contract("CME:6EZ2026").unwrap().tick_size, 0.00005);
+        for symbol in opentern_core::futures() {
+            let exchange = if symbol.exchange() == "CBOT" { "CBT" } else { "CME" };
+            assert_eq!(id_for(exchange, &ticker(&symbol.id)), symbol.id);
+        }
+    }
+
+    #[test]
     fn yahoos_now_point_joins_its_bar() {
         // NVDA, 11-12 Nov 2026 (seconds): 15m bars, session 14:30-21:00 UTC.
         let m15 = 900_000;
@@ -886,6 +1003,8 @@ mod tests {
         assert_eq!(ticker("COMEX:GC1!"), "GC=F");
         assert_eq!(ticker("ICEEUR:BRN1!"), "BZ=F");
         assert_eq!(id_for("CMX", "GC=F"), "COMEX:GC1!");
+        assert_eq!(ticker("CBOT:ZQ1!"), "ZQ=F");
+        assert_eq!(id_for("CBT", "ZQ=F"), "CBOT:ZQ1!");
         assert_eq!(ticker("FX:EURUSD"), "EURUSD=X");
         assert_eq!(id_for("NSI", "RELIANCE.NS"), "NSE:RELIANCE");
         assert_eq!(id_for("NSI", "^NSEI"), "NSE:NIFTY");

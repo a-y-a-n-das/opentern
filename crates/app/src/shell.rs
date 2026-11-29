@@ -22,7 +22,7 @@ pub const TOP_H: f32 = 44.0;
 pub const TOOLBAR_W: f32 = 48.0;
 pub const RAIL_W: f32 = 46.0;
 pub const RANGE_H: f32 = 32.0;
-pub const TABS_H: f32 = 32.0;
+pub const TABS_H: f32 = 40.0;
 /// The gap between cards, and their corner radius.
 pub const GAP: f32 = 5.0;
 /// The least the chart keeps when the bottom panel grows (legend, a few
@@ -92,7 +92,7 @@ impl Widget {
 }
 
 /// The favourites kind for starred indicator templates.
-const TEMPLATE_FAVS: &str = "indicator_template";
+pub(crate) const TEMPLATE_FAVS: &str = "indicator_template";
 
 /// Tabs of the bottom panel.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -145,10 +145,6 @@ pub struct Arrangement {
     /// The tool each toolbar group shows (the last one picked from it).
     pub group_tools: Vec<(Group, Tool)>,
     pub magnet: bool,
-    /// After a drawing is placed, go back to the cursor (TradingView's
-    /// default). Off: the tool stays picked for the next one. (Replaces
-    /// `stay_drawing`, whose saved "off" would have kept the old way.)
-    pub back_to_cursor: bool,
     pub lock_drawings: bool,
     pub hide_drawings: bool,
     /// The bottom panel takes nearly all the height (the chart keeps a sliver).
@@ -180,7 +176,6 @@ impl Default for Arrangement {
             tool: Tool::Cross,
             group_tools: Vec::new(),
             magnet: false,
-            back_to_cursor: false,
             lock_drawings: false,
             hide_drawings: false,
             panel_max: false,
@@ -511,20 +506,25 @@ impl App {
                     self.chart.toggle_replay();
                 }
                 w::vdivider(ui, t);
-                let undo = egui::Button::new(ph::ARROW_U_UP_LEFT).frame(false);
+                // Undo and redo look like the drawing toolbar's buttons.
+                let undo_tip = self.keys.tip(tr("Undo"), Action::Undo);
+                let can_undo = self.chart.can_undo();
                 if ui
-                    .add_enabled_ui(self.chart.can_undo(), |ui| w::eased(ui, undo))
+                    .add_enabled_ui(can_undo, |ui| {
+                        w::tool_button(ui, t, ph::ARROW_U_UP_LEFT, &undo_tip, false, 30.0)
+                    })
                     .inner
-                    .on_hover_text(self.keys.tip(tr("Undo"), Action::Undo))
                     .clicked()
                 {
                     self.chart.undo();
                 }
-                let redo = egui::Button::new(ph::ARROW_U_UP_RIGHT).frame(false);
+                let redo_tip = self.keys.tip(tr("Redo"), Action::Redo);
+                let can_redo = self.chart.can_redo();
                 if ui
-                    .add_enabled_ui(self.chart.can_redo(), |ui| w::eased(ui, redo))
+                    .add_enabled_ui(can_redo, |ui| {
+                        w::tool_button(ui, t, ph::ARROW_U_UP_RIGHT, &redo_tip, false, 30.0)
+                    })
                     .inner
-                    .on_hover_text(self.keys.tip(tr("Redo"), Action::Redo))
                     .clicked()
                 {
                     self.chart.redo();
@@ -680,10 +680,12 @@ impl App {
                     {
                         self.toggle_favorite(TEMPLATE_FAVS, &n);
                     } else if b.clicked() {
-                        if fav {
-                            self.toggle_favorite(TEMPLATE_FAVS, &n);
-                        }
-                        self.delete_template(TemplateKind::Indicators, &n);
+                        self.modal = Some(Modal::ConfirmTemplate {
+                            kind: TemplateKind::Indicators,
+                            name: n,
+                            action: crate::dialogs::TemplateAction::Delete,
+                        });
+                        ui.close();
                     } else if resp.clicked() {
                         self.apply_indicator_template(&n);
                         ui.close();
@@ -782,18 +784,6 @@ impl App {
             .clicked()
             {
                 l.magnet = !l.magnet;
-            }
-            if w::tool_button(
-                ui,
-                t,
-                ph::PENCIL_SIMPLE,
-                tr("Stay in drawing mode"),
-                !l.back_to_cursor,
-                36.0,
-            )
-            .clicked()
-            {
-                l.back_to_cursor = !l.back_to_cursor;
             }
             let lock = if l.lock_drawings {
                 ph::LOCK_SIMPLE
@@ -1380,10 +1370,16 @@ impl App {
     // ------------------------------------------------------------- chart
 
     /// One chart in `ui`'s rect (the active one, or a slot swapped in).
-    pub(crate) fn chart_area_in(&mut self, ui: &mut Ui, t: &Theme) {
-        let interactive = self.modal.is_none()
+    pub(crate) fn chart_area_in(&mut self, ui: &mut Ui, t: &Theme, allow_interaction: bool) {
+        let interactive = allow_interaction
+            && self
+                .modal
+                .as_ref()
+                .is_none_or(|modal| matches!(modal, Modal::Drawing(_)))
             && self.study_menu.is_none()
             && self.compare_menu.is_none()
+            && self.chart_menu.is_none()
+            && self.price_menu.is_none()
             && !egui::Popup::is_any_open(ui.ctx());
         let saved = self.draw_styles.clone();
         let styles = move |tool| {
@@ -1402,8 +1398,7 @@ impl App {
         };
         let actions = crate::chart::ui::show(ui, &mut self.chart, &mut self.chart_ui, t, interactive, &tools);
         let finished = self.chart_ui.draw.finished;
-        // Zooming is one go whatever the setting, as on TradingView.
-        if finished && (self.layout.back_to_cursor || self.layout.tool == Tool::Zoom) {
+        if finished {
             self.layout.tool = Tool::Cross;
         }
         self.chart_actions(actions);

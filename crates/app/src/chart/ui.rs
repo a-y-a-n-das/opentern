@@ -33,13 +33,24 @@ pub enum Action {
     /// on its legend row or price scale).
     CompareMenu(usize, Pos2),
     MoreHistory,
-    ChartSettings,
+    ChartMenu(Pos2, f64),
+    DeleteAlert(i64),
+    EditAlert(i64),
+    MoveAlert(i64, f64),
     RemoveCompare(usize),
     /// Chart trading: a paper order's line was dragged to a new price.
     PaperMove(u64, f64),
     PaperCancel(u64),
     /// The × on the position's line.
     PaperClose,
+    /// The "+" beside the crosshair's price label: a menu to add an alert
+    /// or a horizontal line at `price` (`text` as the scale shows it),
+    /// with its top-right corner at the position.
+    PriceMenu {
+        price: f64,
+        text: String,
+        pos: Pos2,
+    },
 }
 
 /// Interaction state that isn't worth saving.
@@ -60,6 +71,15 @@ pub struct ChartUi {
     pub season: super::profile::SeasonCache,
     /// A paper order being dragged: (order, price under the pointer).
     pub paper_drag: Option<(u64, f64)>,
+    /// An alert line being dragged: (alert id, price under the pointer).
+    pub alert_drag: Option<(i64, f64)>,
+    /// Floating drawing properties toolbar position (movable).
+    pub drawbar_pos: Option<Pos2>,
+    /// The price the "+" menu is open at: its crosshair line stays while
+    /// the menu is up (the chart takes no pointer then).
+    pub pinned_price: Option<f64>,
+    /// Temporarily expanded chart pane; toggled by double-clicking its plot.
+    pub zoomed_pane: Option<u64>,
 }
 
 impl Default for ChartUi {
@@ -74,6 +94,10 @@ impl Default for ChartUi {
             hover_time: None,
             season: Default::default(),
             paper_drag: None,
+            alert_drag: None,
+            drawbar_pos: None,
+            pinned_price: None,
+            zoomed_pane: None,
         }
     }
 }
@@ -86,6 +110,21 @@ struct PaneGeo {
     format: Format,
     /// Base value for percent mode (main pane only).
     pct_base: Option<f64>,
+}
+
+/// How long until a countdown showing `left` ms (whole seconds, rounded
+/// down) shows the next second, a few ms past so it has turned over.
+fn next_second(left: i64) -> std::time::Duration {
+    std::time::Duration::from_millis(left.rem_euclid(1000) as u64 + 5)
+}
+
+/// Where the crosshair's "+" sits: at the pointer's height, against the
+/// price scale inside the main pane.
+fn plus_rect(pane: Rect, y: f32) -> Rect {
+    // Small, so it stays out of the way of the bars.
+    const S: f32 = 18.0;
+    let y = y.clamp(pane.top() + S / 2.0, pane.bottom() - S / 2.0);
+    Rect::from_min_size(pos2(pane.right() - S - 3.0, y - S / 2.0), vec2(S, S))
 }
 
 fn value_format(chart: &Chart, f: Format) -> impl Fn(f64) -> String {
@@ -176,6 +215,10 @@ pub fn show(
 ) -> Vec<Action> {
     let mut actions = Vec::new();
     chart.replay_tick(ui.ctx());
+    cui.main_rect = Rect::NOTHING;
+    cui.zoomed_pane = cui
+        .zoomed_pane
+        .filter(|id| chart.panes.iter().any(|pane| pane.id == *id));
     let full = ui.max_rect();
     let pal = chart.style.palette(t);
     let painter = ui.painter_at(full);
@@ -243,8 +286,9 @@ pub fn show(
         pos2(plot_all.right(), full.bottom()),
     );
 
-    if !chart.bars.is_empty() && chart.status != Status::Loading {
-        chart.fit_range(plot_all.width());
+    if !chart.bars.is_empty() {
+        let done = chart.status != Status::Loading;
+        chart.fit_range(plot_all.width(), done);
     }
 
     // ---- horizontal map and visible range
@@ -267,11 +311,16 @@ pub fn show(
 
     // ---- panes
     let total_w: f32 = chart.panes.iter().map(|p| p.weight.max(0.05)).sum();
+    let zoomed_pane = cui.zoomed_pane;
     let mut y = plot_all.top();
     let mut geos: Vec<PaneGeo> = Vec::new();
     let pane_count = chart.panes.len();
     for (k, pane) in chart.panes.iter().enumerate() {
-        let h = plot_all.height() * pane.weight.max(0.05) / total_w;
+        let h = if let Some(id) = zoomed_pane {
+            if pane.id == id { plot_all.height() } else { 0.0 }
+        } else {
+            plot_all.height() * pane.weight.max(0.05) / total_w
+        };
         let bottom = if k + 1 == pane_count { plot_all.bottom() } else { y + h };
         let rect = Rect::from_min_max(pos2(plot_all.left(), y), pos2(plot_all.right(), bottom));
         y = bottom;
@@ -295,6 +344,11 @@ pub fn show(
                     grow(b.high);
                     grow(b.low);
                 }
+            }
+            // The Fed's target range behind the Fed funds rate.
+            for (_, lo, hi) in target_band(chart, first, last) {
+                grow(lo);
+                grow(hi);
             }
             // The pre-market or after-hours price, while the latest bar
             // shows, so its label stays on the scale.
@@ -322,6 +376,14 @@ pub fn show(
             }
         }
         let mut format = Format::Price;
+        if !main
+            && let Some(c) = chart
+                .compares
+                .iter()
+                .find(|c| c.mode == CompareMode::Pane && c.pane == pane.id)
+        {
+            format = Format::Fixed(c.symbol.precision() as u8);
+        }
         let mut first_study = true;
         // Script labels need head room beyond their price (TradingView
         // leaves it), so the top and bottom margins grow when any show.
@@ -480,11 +542,11 @@ pub fn show(
     let on_main = plot_resp
         .interact_pointer_pos()
         .or(pointer)
-        .is_some_and(|p| geos.first().is_some_and(|g| g.rect.contains(p)));
+        .is_some_and(|p| geos.first().is_some_and(|g| g.rect.is_positive() && g.rect.contains(p)));
     // Chart trading: paper order tags drag their order; × cancels (or
     // closes the position). They sit above the plot, so they win the press.
     let mut paper_used = false;
-    if interactive && let Some(g) = geos.first() {
+    if interactive && let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         let tick = if chart.symbol.tick_size > 0.0 {
             chart.symbol.tick_size
         } else {
@@ -532,11 +594,109 @@ pub fn show(
             }
         }
     }
+    // Active alert dragging on the chart.
+    let mut alert_used = false;
+    if interactive && let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
+        let tick = if chart.symbol.tick_size > 0.0 {
+            chart.symbol.tick_size
+        } else {
+            0.01
+        };
+        for alert in &chart.alerts {
+            let price = match cui.alert_drag {
+                Some((id, p)) if id == alert.id => p,
+                _ => alert.price,
+            };
+            let yy = g.y.y(price);
+            if yy < g.rect.top() || yy > g.rect.bottom() {
+                continue;
+            }
+            let pill_w = (alert.label.chars().count() as f32 * 7.5 + 38.0).max(60.0);
+            let pill_r = Rect::from_center_size(pos2(g.rect.center().x, yy), vec2(pill_w, 22.0));
+            let trash_r = Rect::from_min_max(pos2(pill_r.right() - 24.0, pill_r.top()), pill_r.max);
+            let pill_body_r = Rect::from_min_max(pill_r.min, pos2(trash_r.left(), pill_r.bottom()));
+
+            let del_resp = ui.interact(trash_r, Id::new(("del-alert", alert.id)), Sense::click());
+            let over_trash = del_resp.hovered() || pointer.is_some_and(|p| trash_r.contains(p));
+            if over_trash {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                alert_used = true;
+                if del_resp.clicked() {
+                    actions.push(Action::DeleteAlert(alert.id));
+                }
+                continue;
+            }
+
+            let line_r = Rect::from_min_max(pos2(g.rect.left(), yy - 8.0), pos2(g.rect.right(), yy + 8.0));
+            let t = ui.interact(
+                line_r,
+                Id::new(("alert-drag", chart.id, alert.id)),
+                Sense::click_and_drag(),
+            );
+            if t.hovered() || t.dragged() {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeVertical);
+                alert_used = true;
+            }
+            if t.dragged()
+                && let Some(p) = t.interact_pointer_pos()
+            {
+                let v = (g.y.value(p.y) / tick).round() * tick;
+                cui.alert_drag = Some((alert.id, v));
+            }
+            if t.drag_stopped()
+                && let Some((id, v)) = cui.alert_drag.take()
+            {
+                actions.push(Action::MoveAlert(id, v));
+            }
+            if t.clicked() && pointer.is_some_and(|p| pill_body_r.contains(p)) {
+                actions.push(Action::EditAlert(alert.id));
+            }
+        }
+    }
     let choosing = chart.replay.as_ref().is_some_and(|r| r.selecting);
+    // The "+" at the crosshair's height, by the price scale: it follows the
+    // pointer and wins the press over the plot, like the paper tags.
+    let mut plus: Option<(Rect, f32)> = None;
+    let mut plus_used = false;
+    if interactive
+        && n > 0
+        && !choosing
+        && !tools.tool.is_drawing()
+        && !cui.draw.busy()
+        && cui.paper_drag.is_none()
+        && let (Some(p), Some(g)) = (pointer, geos.first().filter(|g| g.rect.is_positive()))
+        && g.rect.contains(p)
+        && !plot_resp.dragged()
+    {
+        let r = plus_rect(g.rect, p.y);
+        let resp = ui.interact(r, Id::new(("chart-plus", chart.id)), Sense::click_and_drag());
+        if resp.hovered() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        }
+        if resp.clicked() {
+            let tick = if chart.symbol.tick_size > 0.0 {
+                chart.symbol.tick_size
+            } else {
+                0.01
+            };
+            // The crosshair's price (the "+" only moves off it at the pane's edges).
+            let price = (g.y.value(p.y) / tick).round() * tick;
+            actions.push(Action::PriceMenu {
+                price,
+                text: format::price(price, chart.precision()),
+                pos: pos2(r.right(), r.bottom() + 4.0),
+            });
+        }
+        plus_used = resp.hovered() || resp.is_pointer_button_down_on() || resp.clicked();
+        plus = Some((r, motion::hover(&resp)));
+    }
     let drawing_used = !paper_used
+        && !alert_used
+        && !plus_used
         && interactive
         && n > 0
         && !choosing
+        && geos.first().is_some_and(|g| g.rect.is_positive())
         && (on_main || tools.tool.is_drawing())
         && super::drawing_ui::handle(
             ui,
@@ -548,10 +708,20 @@ pub fn show(
             geos[0].y,
             geos[0].rect,
         );
+    if interactive
+        && plot_resp.double_clicked()
+        && cui.draw.open_settings.is_none()
+        && let Some(p) = plot_resp.interact_pointer_pos().or(pointer)
+        && let Some(k) = geos.iter().position(|g| g.rect.is_positive() && g.rect.contains(p))
+    {
+        let id = chart.panes[k].id;
+        cui.zoomed_pane = (cui.zoomed_pane != Some(id)).then_some(id);
+        ui.ctx().request_repaint();
+    }
     if (tools.tool.is_drawing() || tools.tool == super::draw::Tool::Measure) && interactive {
         ui.ctx().set_cursor_icon(egui::CursorIcon::Crosshair);
     }
-    if plot_resp.dragged() && !drawing_used && !paper_used {
+    if plot_resp.dragged() && !drawing_used && !paper_used && !alert_used && !plus_used {
         let d = plot_resp.drag_delta();
         chart.view.right -= (d.x / chart.view.bar_w) as f64;
         // Dragging vertically pans the price too, which ends autoscale.
@@ -569,8 +739,11 @@ pub fn show(
             pane.scale.hi = hi;
         }
     }
-    if plot_resp.secondary_clicked() {
-        actions.push(Action::ChartSettings);
+    if plot_resp.secondary_clicked()
+        && let Some(p) = plot_resp.interact_pointer_pos()
+    {
+        let price = geos.first().map(|g| g.y.value(p.y)).unwrap_or(0.0);
+        actions.push(Action::ChartMenu(p, price));
     }
     if plot_resp.hovered() && interactive {
         let (scroll, zoom) = ui.input(|i| (i.smooth_scroll_delta, i.zoom_delta()));
@@ -598,9 +771,10 @@ pub fn show(
         sense(Sense::click_and_drag()),
     );
     if scale_resp.drag_started() {
-        cui.scale_drag = scale_resp
-            .interact_pointer_pos()
-            .and_then(|p| geos.iter().position(|g| p.y >= g.rect.top() && p.y <= g.rect.bottom()));
+        cui.scale_drag = scale_resp.interact_pointer_pos().and_then(|p| {
+            geos.iter()
+                .position(|g| g.rect.is_positive() && p.y >= g.rect.top() && p.y <= g.rect.bottom())
+        });
     }
     if scale_resp.dragged()
         && let Some(k) = cui.scale_drag
@@ -608,7 +782,7 @@ pub fn show(
         let dy = scale_resp.drag_delta().y;
         let g = &geos[k];
         let pane = &mut chart.panes[k];
-        let f = (dy as f64 * 0.006).exp();
+        let f = (dy as f64 * 0.0018).exp();
         let (tlo, thi) = if g.y.log {
             (pane.scale.lo.ln(), pane.scale.hi.ln())
         } else {
@@ -620,13 +794,37 @@ pub fn show(
         pane.scale.auto = false;
         (pane.scale.lo, pane.scale.hi) = if g.y.log { (nlo.exp(), nhi.exp()) } else { (nlo, nhi) };
     }
+    if scale_resp.hovered() && interactive {
+        let scroll = ui.input(|i| i.smooth_scroll_delta);
+        if scroll.y != 0.0
+            && let Some(p) = pointer
+            && let Some(k) = geos
+                .iter()
+                .position(|g| g.rect.is_positive() && p.y >= g.rect.top() && p.y <= g.rect.bottom())
+        {
+            let g = &geos[k];
+            let pane = &mut chart.panes[k];
+            let f = (-scroll.y as f64 * 0.0012).exp();
+            let (tlo, thi) = if g.y.log {
+                (pane.scale.lo.ln(), pane.scale.hi.ln())
+            } else {
+                (pane.scale.lo, pane.scale.hi)
+            };
+            let mid = (tlo + thi) / 2.0;
+            let half = (thi - tlo) / 2.0 * f;
+            let (nlo, nhi) = (mid - half, mid + half);
+            pane.scale.auto = false;
+            (pane.scale.lo, pane.scale.hi) = if g.y.log { (nlo.exp(), nhi.exp()) } else { (nlo, nhi) };
+        }
+    }
     if scale_resp.drag_stopped() {
         cui.scale_drag = None;
     }
     if scale_resp.double_clicked()
-        && let Some(k) = scale_resp
-            .interact_pointer_pos()
-            .and_then(|p| geos.iter().position(|g| p.y >= g.rect.top() && p.y <= g.rect.bottom()))
+        && let Some(k) = scale_resp.interact_pointer_pos().and_then(|p| {
+            geos.iter()
+                .position(|g| g.rect.is_positive() && p.y >= g.rect.top() && p.y <= g.rect.bottom())
+        })
     {
         chart.panes[k].scale.auto = true;
     }
@@ -640,7 +838,7 @@ pub fn show(
         );
         let sc = &mut chart.compares[*ci].scale;
         if resp.dragged() {
-            let f = (resp.drag_delta().y as f64 * 0.006).exp();
+            let f = (resp.drag_delta().y as f64 * 0.0018).exp();
             let (tl, th) = if y.log {
                 (sc.lo.ln(), sc.hi.ln())
             } else {
@@ -748,6 +946,9 @@ pub fn show(
     let _ = time_resp.on_hover_cursor(egui::CursorIcon::ResizeHorizontal);
     // Pane dividers.
     for (k, g) in geos.iter().enumerate().skip(1) {
+        if !geos[k - 1].rect.is_positive() || !g.rect.is_positive() {
+            continue;
+        }
         let yk = g.rect.top();
         let r = Rect::from_min_max(pos2(plot_all.left(), yk - 3.0), pos2(full.right(), yk + 3.0));
         let resp = ui.interact(r, Id::new(("chart-divider", chart.id, k)), Sense::drag());
@@ -813,7 +1014,7 @@ pub fn show(
                 let (vals, step) = if g.y.log {
                     log_ticks(g.y.lo, g.y.hi, g.rect.height())
                 } else {
-                    scale::price_ticks(g.y.lo, g.y.hi, g.rect.height(), 48.0)
+                    scale::price_ticks(g.y.lo, g.y.hi, g.rect.height(), 34.0)
                 };
                 let d = format::decimals_for(step, 0);
                 vals.into_iter()
@@ -822,7 +1023,7 @@ pub fn show(
                         let v = if v.abs() < step * 1e-6 { 0.0 } else { v };
                         let s = match g.format {
                             Format::Volume => format::compact_for(v, &chart.symbol),
-                            Format::Price => format::price(v, d.max(chart.precision().min(d))),
+                            Format::Price => format::price(v, d.max(chart.precision())),
                             Format::Fixed(_) => format::price(v, d),
                         };
                         (v, if s.is_empty() { fmt(v) } else { s })
@@ -843,20 +1044,20 @@ pub fn show(
 
     // ---- watermark
     if chart.style.watermark
-        && let Some(g) = geos.first()
+        && let Some(g) = geos.first().filter(|g| g.rect.is_positive())
     {
         painter.text(
             g.rect.center(),
             Align2::CENTER_CENTER,
             format!("{}, {}", chart.symbol.ticker(), chart.tf.label()),
             theme::display((g.rect.width() / 12.0).clamp(18.0, 56.0)),
-            motion::with_alpha(t.text, if t.dark { 0.05 } else { 0.06 }),
+            motion::with_alpha(pal.text, if t.dark { 0.05 } else { 0.06 }),
         );
     }
 
     // ---- main pane: bottom studies (volume), series, overlays
     let clip_painter = |r: Rect| painter.with_clip_rect(r);
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         let p = clip_painter(g.rect);
         // Volume and friends: their own scale in the bottom fifth.
         for s in chart
@@ -887,6 +1088,7 @@ pub fn show(
         if chart.ext {
             draw_ext_hours(&p, chart, &x, first, last, g.rect);
         }
+        draw_target_band(&p, chart, &g.y, &x, first, last, g.rect);
         draw_series(&p, chart, &g.y, &x, first, last, ppp, g.rect);
         draw_compares(&p, chart, &g.y, &x, first, last, &owns);
         super::profile::paint_overlays(&p, chart, &g.y, &x, first, last, g.rect);
@@ -909,6 +1111,9 @@ pub fn show(
     }
     // ---- sub panes
     for (k, g) in geos.iter().enumerate().skip(1) {
+        if !g.rect.is_positive() {
+            continue;
+        }
         let pane_id = chart.panes[k].id;
         let p = clip_painter(g.rect);
         for s in chart.studies.iter().filter(|s| s.pane == pane_id && s.shown(chart.tf)) {
@@ -930,15 +1135,17 @@ pub fn show(
             draw_study(&p, &chart.bars, s, &g.y, &x, first, last, n, ppp, g.rect);
         }
         // Divider line above the pane.
-        painter.hline(
-            full.x_range(),
-            snap(g.rect.top(), ppp),
-            Stroke::new(DIVIDER, pal.border),
-        );
+        if g.rect.top() > plot_all.top() {
+            painter.hline(
+                full.x_range(),
+                snap(g.rect.top(), ppp),
+                Stroke::new(DIVIDER, pal.border),
+            );
+        }
     }
 
     // ---- drawings, on the main pane
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         super::drawing_ui::paint(&painter, chart, &cui.draw, tools, x, g.y, g.rect, pal.bg);
         cui.main_rect = g.rect;
     }
@@ -958,17 +1165,29 @@ pub fn show(
         for (v, label) in list {
             let yy = g.y.y(*v);
             if yy > g.rect.top() + 6.0 && yy < g.rect.bottom() - 6.0 {
+                let is_major = if *v != 0.0 {
+                    let mag = 10f64.powi(v.abs().log10().floor() as i32);
+                    let rem = (v / (mag * 0.01)).round();
+                    (v - rem * (mag * 0.01)).abs() < 1e-6
+                } else {
+                    false
+                };
+                let font = if is_major {
+                    theme::semibold(chart.style.scale_font as f32)
+                } else {
+                    scale_font.clone()
+                };
                 painter.text(
                     pos2(scale_col.left() + 8.0, yy),
                     Align2::LEFT_CENTER,
                     label,
-                    scale_font.clone(),
-                    pal.scale_text,
+                    font,
+                    if is_major { pal.text } else { pal.scale_text },
                 );
             }
         }
     }
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         for (ci, col, y) in &owns {
             let c = &chart.compares[*ci];
             painter.vline(snap(col.left(), ppp), col.y_range(), Stroke::new(1.0, pal.border));
@@ -1014,8 +1233,81 @@ pub fn show(
     // ---- last-value labels on the price scale
     let tag_h = 18.0;
     for (k, g) in geos.iter().enumerate() {
+        if !g.rect.is_positive() {
+            continue;
+        }
         let pane_id = chart.panes[k].id;
         let mut tags: Vec<(f32, String, Color32, Option<String>)> = Vec::new();
+        if k == 0 {
+            let line_col = if t.dark {
+                Color32::from_gray(180)
+            } else {
+                Color32::from_rgb(40, 40, 40)
+            };
+            let black_badge_col = Color32::from_rgb(20, 20, 20);
+            for alert in &chart.alerts {
+                let price = match cui.alert_drag {
+                    Some((id, p)) if id == alert.id => p,
+                    _ => alert.price,
+                };
+                let yy = g.y.y(price);
+                if yy >= g.rect.top() && yy <= g.rect.bottom() {
+                    styled_hline(
+                        &clip_painter(g.rect),
+                        g.rect.left(),
+                        g.rect.right(),
+                        snap(yy, ppp),
+                        Stroke::new(1.0, line_col),
+                        opentern_series::study::LineStyle::Dashed,
+                    );
+                    tags.push((yy, format::price(price, prec), black_badge_col, None));
+                    let near = pointer.is_some_and(|p| (p.y - yy).abs() < 12.0 && g.rect.contains(p))
+                        || cui.alert_drag.is_some_and(|(id, _)| id == alert.id);
+                    if near {
+                        let handle_pos = pos2(g.rect.right() - 8.0, snap(yy, ppp));
+                        painter.circle_filled(handle_pos, 4.0, t.bg);
+                        painter.circle_stroke(handle_pos, 4.0, Stroke::new(1.5, line_col));
+
+                        let text_g = painter.layout_no_wrap(alert.label.clone(), theme::medium(11.5), Color32::WHITE);
+                        let pill_w = text_g.size().x + 36.0;
+                        let pill_r = Rect::from_center_size(pos2(g.rect.center().x, yy), vec2(pill_w, 22.0));
+                        painter.rect_filled(pill_r, CornerRadius::same(5), Color32::from_black_alpha(220));
+                        painter.rect_stroke(
+                            pill_r,
+                            CornerRadius::same(5),
+                            Stroke::new(1.0, line_col),
+                            egui::StrokeKind::Inside,
+                        );
+                        painter.galley(
+                            pos2(pill_r.left() + 8.0, pill_r.center().y - text_g.size().y / 2.0),
+                            text_g,
+                            Color32::WHITE,
+                        );
+                        let trash_r = Rect::from_min_max(pos2(pill_r.right() - 24.0, pill_r.top()), pill_r.max);
+                        let trash_hov = pointer.is_some_and(|p| trash_r.contains(p));
+                        painter.text(
+                            trash_r.center(),
+                            Align2::CENTER_CENTER,
+                            ph::TRASH,
+                            theme::regular(13.0),
+                            if trash_hov { t.neg } else { Color32::WHITE },
+                        );
+                    } else {
+                        let tip = pos2(g.rect.right() - 1.0, snap(yy, ppp));
+                        let arrow_size = 5.0;
+                        painter.add(egui::Shape::convex_polygon(
+                            vec![
+                                tip,
+                                tip + vec2(-arrow_size, -arrow_size * 0.7),
+                                tip + vec2(-arrow_size, arrow_size * 0.7),
+                            ],
+                            line_col,
+                            Stroke::NONE,
+                        ));
+                    }
+                }
+            }
+        }
         if k == 0
             && let Some(b) = chart.bars.last()
         {
@@ -1140,7 +1432,7 @@ pub fn show(
             }
         }
     }
-    if let Some(g) = geos.first() {
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         for (ci, col, y) in &owns {
             let c = &chart.compares[*ci];
             let Some(b) = c.bars.last() else { continue };
@@ -1159,12 +1451,20 @@ pub fn show(
             }
         }
     }
-    if chart.style.countdown && chart.status == Status::Live && chart.tf.millis().is_some() {
-        ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
+    // Wake when the countdown's second turns over, not a second after this
+    // frame: price updates land at any moment, and a timer counted from
+    // them drifted against the clock (a 1.8 s pause, then a 0.2 s step).
+    if chart.style.countdown
+        && chart.status == Status::Live
+        && !chart.style.kind.time_free()
+        && let (Some(len), Some(b)) = (chart.tf.millis(), chart.bars.last())
+    {
+        let left = b.time + len - jiff::Timestamp::now().as_millisecond();
+        ui.ctx().request_repaint_after(next_second(left));
     }
 
     // ---- the quick measure's ends, marked on both axes
-    if let (Some(m), Some(g)) = (cui.draw.measure(), geos.first()) {
+    if let (Some(m), Some(g)) = (cui.draw.measure(), geos.first().filter(|g| g.rect.is_positive())) {
         let col = super::draw::measure_color(m.b.p >= m.a.p);
         let tm = super::draw::TimeMap {
             bars: &chart.bars,
@@ -1208,6 +1508,32 @@ pub fn show(
         }
     }
 
+    // The "+" menu's price: its dashed line and price tag stay while the
+    // menu is open.
+    if pointer.is_none_or(|p| !plot_all.contains(p))
+        && let (Some(v), Some(g)) = (cui.pinned_price, geos.first().filter(|g| g.rect.is_positive()))
+    {
+        let y = snap(g.y.y(v), ppp);
+        if g.rect.y_range().contains(y) {
+            styled_hline(
+                &painter,
+                g.rect.left(),
+                g.rect.right(),
+                y,
+                Stroke::new(1.0, pal.crosshair),
+                chart.style.crosshair_style,
+            );
+            let text = match g.pct_base {
+                Some(base) if base > 0.0 => format::signed_pct((v / base - 1.0) * 100.0),
+                _ => value_format(chart, g.format)(v),
+            };
+            let r = Rect::from_min_size(
+                pos2(scale_col.left() + 1.0, y - tag_h / 2.0),
+                vec2(scale_w - 2.0, tag_h),
+            );
+            paint::scale_tag(&painter, r, &text, pal.label_bg, scale_font.clone());
+        }
+    }
     // ---- crosshair
     let hover_idx = pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
     if let (Some(p), Some(hi)) = (pointer, hover_idx) {
@@ -1240,6 +1566,32 @@ pub fn show(
                 vec2(scale_w - 2.0, tag_h),
             );
             paint::scale_tag(&painter, r, &text, pal.label_bg, scale_font.clone());
+            if let Some((r, over)) = plus {
+                // As an indicator row's button on its hovered backing
+                // (`legend_backing`): the chart's background, a hairline
+                // edge, the hover wash under a muted glyph. Dimmed until
+                // the pointer is on it.
+                let a = 0.45 + 0.55 * over;
+                painter.rect(
+                    r,
+                    CornerRadius::same(4),
+                    motion::with_alpha(pal.bg, 0.94),
+                    Stroke::new(1.0, motion::with_alpha(t.border, a)),
+                    egui::StrokeKind::Inside,
+                );
+                painter.rect_filled(
+                    r.shrink(1.0),
+                    CornerRadius::same(3),
+                    motion::with_alpha(t.hover_wash(), over),
+                );
+                painter.text(
+                    r.center(),
+                    Align2::CENTER_CENTER,
+                    ph::PLUS,
+                    theme::regular(12.0),
+                    motion::with_alpha(pal.text2, a),
+                );
+            }
             if geos.first().is_some_and(|m| m.rect == g.rect) {
                 for (ci, col, y) in &owns {
                     let c = &chart.compares[*ci];
@@ -1326,14 +1678,24 @@ pub fn show(
         .map(|i| i as usize)
         .or(n.checked_sub(1));
     cui.hover_index = legend_idx;
-    legend(ui, chart, &geos, legend_idx, &pal, t, &mut actions, tools.logos);
-    if let Some(g) = geos.first() {
+    legend(
+        ui,
+        chart,
+        &geos,
+        legend_idx,
+        cui.zoomed_pane,
+        &pal,
+        t,
+        &mut actions,
+        tools.logos,
+    );
+    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         super::drawing_ui::paint_measure(&painter, chart, &cui.draw, x, g.y, g.rect);
     }
 
     // ---- states with nothing to draw yet
     if n == 0
-        && let Some(g) = geos.first()
+        && let Some(g) = geos.first().filter(|g| g.rect.is_positive())
     {
         let msg = match &chart.status {
             Status::Error(e) | Status::Offline(e) => trm(e).into_owned(),
@@ -1344,7 +1706,7 @@ pub fn show(
             Align2::CENTER_CENTER,
             msg,
             theme::regular(13.0),
-            t.text3,
+            pal.text2,
         );
         if chart.status == Status::Loading {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(250));
@@ -1378,7 +1740,7 @@ pub fn show(
         }
     }
     if chart.replay.is_some()
-        && let Some(g) = geos.first()
+        && let Some(g) = geos.first().filter(|g| g.rect.is_positive())
     {
         super::replay::controls(ui, chart, t, g.rect);
     }
@@ -1615,19 +1977,26 @@ fn draw_series(p: &Painter, chart: &Chart, y: &YMap, x: &XMap, first: usize, las
     let bw = chart.view.bar_w;
     let px = 1.0 / ppp;
     let up_of = |i: usize| bar_color(chart, i, &chart.bars[i]);
-    match st.kind {
+    // A rate published once a day has no candles (open = high = low =
+    // close): it steps from one value to the next.
+    let kind = if opentern_core::daily_only(&chart.symbol.id) && !st.kind.is_line() {
+        SeriesKind::StepLine
+    } else {
+        st.kind
+    };
+    match kind {
         SeriesKind::Line | SeriesKind::LineMarkers | SeriesKind::StepLine | SeriesKind::Area => {
             let mut pts: Vec<Pos2> = Vec::with_capacity((last - first + 1) * 2);
             for (i, bar) in chart.bars.iter().enumerate().take(last + 1).skip(first) {
                 let q = pos2(x.x(i as f64), y.y(bar.close));
-                if st.kind == SeriesKind::StepLine
+                if kind == SeriesKind::StepLine
                     && let Some(prev) = pts.last().copied()
                 {
                     pts.push(pos2(q.x, prev.y));
                 }
                 pts.push(q);
             }
-            if st.kind == SeriesKind::Area {
+            if kind == SeriesKind::Area {
                 let mut mesh = Mesh::default();
                 paint::area_under(
                     &mut mesh,
@@ -1640,7 +2009,7 @@ fn draw_series(p: &Painter, chart: &Chart, y: &YMap, x: &XMap, first: usize, las
                 p.add(mesh);
             }
             let stroke = Stroke::new(st.line_width as f32, c32(st.line_color));
-            if st.kind == SeriesKind::LineMarkers && bw >= 3.0 {
+            if kind == SeriesKind::LineMarkers && bw >= 3.0 {
                 let r = (st.line_width as f32 + 1.5).min(bw * 0.45);
                 for q in &pts {
                     p.circle_filled(*q, r, stroke.color);
@@ -2487,6 +2856,55 @@ fn draw_ext_hours(p: &Painter, chart: &Chart, x: &XMap, first: usize, last: usiz
     flush(run);
 }
 
+/// The FOMC's target range on each visible bar of the Fed funds rate
+/// (the range on the bar's last day): (bar, from, to). Empty for other
+/// symbols, or before the rate has loaded.
+fn target_band(chart: &Chart, first: usize, last: usize) -> Vec<(usize, f64, f64)> {
+    let n = chart.bars.len();
+    if !opentern_core::daily_only(&chart.symbol.id) || n == 0 || first >= n {
+        return Vec::new();
+    }
+    let days = opentern_data::nyfed::targets();
+    let mut out = Vec::new();
+    for i in first..=last.min(n - 1) {
+        let end = chart.bars.get(i + 1).map_or(i64::MAX, |b| b.time);
+        let k = days.partition_point(|d| d.time < end);
+        if let Some((lo, hi)) = k.checked_sub(1).and_then(|k| days[k].target) {
+            out.push((i, lo, hi));
+        }
+    }
+    out
+}
+
+/// The target range as a soft band behind the rate, stepping where the
+/// Fed moved it (a single target before Dec 2008 shows as a thin line).
+#[allow(clippy::too_many_arguments)]
+fn draw_target_band(p: &Painter, chart: &Chart, y: &YMap, x: &XMap, first: usize, last: usize, rect: Rect) {
+    let band = target_band(chart, first, last);
+    if band.is_empty() {
+        return;
+    }
+    let fill = c32(chart.style.line_color).gamma_multiply(0.14);
+    let half = x.bar_w / 2.0;
+    let mut k = 0;
+    while k < band.len() {
+        // One rectangle per run of bars with the same range.
+        let (a, lo, hi) = band[k];
+        let mut b = a;
+        while k + 1 < band.len() && band[k + 1].1 == lo && band[k + 1].2 == hi && band[k + 1].0 == b + 1 {
+            k += 1;
+            b = band[k].0;
+        }
+        let (top, bottom) = (y.y(hi), y.y(lo));
+        let r = Rect::from_x_y_ranges(
+            x.x(a as f64) - half..=x.x(b as f64) + half,
+            top.min(bottom - 1.0)..=bottom,
+        );
+        p.rect_filled(r.intersect(rect), 0.0, fill);
+        k += 1;
+    }
+}
+
 fn trim_num(v: f64) -> String {
     let s = format!("{v:.4}");
     s.trim_end_matches('0').trim_end_matches('.').to_string()
@@ -2652,7 +3070,19 @@ fn draw_shape(
 /// per study with its values, and the eye / settings / remove buttons on
 /// hover.
 /// Room for a study row's buttons (eye, settings, source, remove, more).
-const LEGEND_BUTTONS: f32 = 5.0 * 22.0;
+const LEGEND_BUTTONS: f32 = 5.0 * (LEGEND_BTN + 2.0);
+/// A study row's button, and the row's height.
+const LEGEND_BTN: f32 = 24.0;
+const STUDY_ROW: f32 = 24.0;
+
+fn opens_in(next_open: Option<i64>, now: i64) -> Option<String> {
+    let remaining = next_open?.saturating_sub(now);
+    if remaining <= 0 {
+        return None;
+    }
+    let span = format::span(std::time::Duration::from_millis(remaining as u64));
+    Some(trf!("Opens in {span}"))
+}
 
 #[allow(clippy::too_many_arguments)]
 fn legend(
@@ -2660,6 +3090,7 @@ fn legend(
     chart: &mut Chart,
     geos: &[PaneGeo],
     idx: Option<usize>,
+    zoomed_pane: Option<u64>,
     pal: &Palette,
     t: &Theme,
     actions: &mut Vec<Action>,
@@ -2669,11 +3100,14 @@ fn legend(
     let plot = geos.iter().fold(egui::Rect::NOTHING, |r, g| r.union(g.rect));
     let painter = ui.painter().with_clip_rect(plot);
     let font = theme::regular(12.5);
-    let bold = theme::semibold(13.0);
+    let symbol_title = theme::semibold(14.0);
     let n = chart.bars.len();
     let st = chart.style.clone();
     let prec = chart.precision();
     for (k, g) in geos.iter().enumerate() {
+        if !g.rect.is_positive() {
+            continue;
+        }
         let pane_id = chart.panes[k].id;
         let mut pos = g.rect.left_top() + vec2(10.0, 8.0);
         if k == 0 && st.show_title {
@@ -2691,23 +3125,62 @@ fn legend(
                 }
                 None => pos,
             };
-            let r = painter.text(tpos, Align2::LEFT_TOP, &title, bold.clone(), pal.text);
+            let r = painter.text(tpos, Align2::LEFT_TOP, &title, symbol_title.clone(), pal.text);
             let mut xx = r.right() + 10.0;
-            // Market open or closed (not for crypto, which never closes).
+            // Market open or closed (not for crypto, which never closes,
+            // nor a rate published once a day).
             let market = opentern_core::calendar::Market::of(&chart.symbol);
-            if market != opentern_core::calendar::Market::Crypto {
+            let daily_only = opentern_core::daily_only(&chart.symbol.id);
+            if daily_only {
+                xx = daily_rate_tags(ui, &painter, pal, chart, idx, xx, pos.y);
+            } else if market != opentern_core::calendar::Market::Crypto {
                 let now = jiff::Timestamp::now().as_millisecond();
                 let state = opentern_core::calendar::state(market, now);
-                let (col, tip) = match &state {
-                    opentern_core::calendar::State::Open => (t.pos, tr("Market open").to_string()),
+                let (label, text_col, dot_col, tip, next_open) = match &state {
+                    opentern_core::calendar::State::Open => (
+                        tr("Open").to_string(),
+                        pal.text,
+                        t.pos,
+                        tr("Market open").to_string(),
+                        None,
+                    ),
                     opentern_core::calendar::State::Closed(next) => {
                         let when = next
                             .and_then(|n| jiff::Timestamp::from_millisecond(n).ok())
                             .map(|ts| trf!(" · opens {}", date(&ts.to_zoned(chart.tz.clone()), "%a %H:%M")))
                             .unwrap_or_default();
-                        (t.text3, trf!("Market closed{when}"))
+                        (
+                            tr("Closed").to_string(),
+                            pal.text,
+                            pal.text2,
+                            trf!("Market closed{when}"),
+                            *next,
+                        )
                     }
                 };
+                let status_g = painter.layout_no_wrap(label, theme::semibold(11.0), text_col);
+                let status_r = Rect::from_min_size(pos2(xx + 4.0, pos.y + 1.0), status_g.size() + vec2(18.0, 4.0));
+                painter.rect_filled(status_r, CornerRadius::same(5), dot_col.gamma_multiply(0.12));
+                painter.circle_filled(pos2(status_r.left() + 7.0, status_r.center().y), 2.5, dot_col);
+                painter.galley(status_r.min + vec2(12.0, 2.0), status_g, text_col);
+                ui.interact(status_r, ui.id().with("market-state"), Sense::hover())
+                    .on_hover_text(tip.clone());
+                xx = status_r.right() + 6.0;
+                if let Some(opens) = opens_in(next_open, now) {
+                    let r = painter.text(
+                        pos2(xx, pos.y + 2.0),
+                        Align2::LEFT_TOP,
+                        opens,
+                        theme::semibold(11.0),
+                        pal.text2,
+                    );
+                    xx = r.right() + 8.0;
+                    if let Some(next) = next_open {
+                        let wait_ms = next.saturating_sub(now).clamp(1, 60_000) as u64;
+                        ui.ctx()
+                            .request_repaint_after(std::time::Duration::from_millis(wait_ms));
+                    }
+                }
                 let c = pos2(xx + 3.0, pos.y + 9.0);
                 // Pre-market or after hours: TradingView's sun or moon, with
                 // the price in the tooltip.
@@ -2735,15 +3208,14 @@ fn legend(
                         );
                         (tip, 20.0)
                     }
-                    None => {
-                        painter.circle_filled(c, 3.5, col);
-                        (tip, 14.0)
-                    }
+                    None => (String::new(), 0.0),
                 };
-                let hit = Rect::from_center_size(c + vec2((w - 14.0) / 2.0, 0.0), vec2(w, 14.0));
-                ui.interact(hit, ui.id().with("market-state"), Sense::hover())
-                    .on_hover_text(tip);
-                xx += w + 2.0;
+                if w > 0.0 {
+                    let hit = Rect::from_center_size(c + vec2((w - 14.0) / 2.0, 0.0), vec2(w, 14.0));
+                    ui.interact(hit, ui.id().with("extended-market-state"), Sense::hover())
+                        .on_hover_text(tip);
+                    xx += w + 2.0;
+                }
             }
             // Free futures prices run behind the exchange (CME's rule).
             if let Some(min) = opentern_data::hub::delayed_minutes(&chart.symbol) {
@@ -2795,14 +3267,21 @@ fn legend(
                 let b = chart.bars[i];
                 let up = bar_color(chart, i, &b);
                 let vc = c32(if up { st.up_body } else { st.down_body });
-                for (l, v) in [("O", b.open), ("H", b.high), ("L", b.low), ("C", b.close)] {
-                    let r1 = painter.text(pos2(xx, pos.y + 1.0), Align2::LEFT_TOP, l, font.clone(), pal.text2);
+                let ohlc_color = pal.text;
+                // A rate's open, high and low are its close: one value.
+                let values: &[(&str, f64)] = if daily_only {
+                    &[("C", b.close)]
+                } else {
+                    &[("O", b.open), ("H", b.high), ("L", b.low), ("C", b.close)]
+                };
+                for &(l, v) in values {
+                    let r1 = painter.text(pos2(xx, pos.y + 1.0), Align2::LEFT_TOP, l, font.clone(), ohlc_color);
                     let r2 = painter.text(
                         pos2(r1.right() + 3.0, pos.y + 1.0),
                         Align2::LEFT_TOP,
                         format::price(v, prec),
                         font.clone(),
-                        vc,
+                        ohlc_color,
                     );
                     xx = r2.right() + 8.0;
                 }
@@ -2811,13 +3290,12 @@ fn legend(
                     let ch = b.close - prev;
                     let pct = if prev != 0.0 { ch / prev * 100.0 } else { 0.0 };
                     let sign = if ch >= 0.0 { "+" } else { "" };
-                    let r = painter.text(
-                        pos2(xx, pos.y + 1.0),
-                        Align2::LEFT_TOP,
-                        format!("{sign}{} ({})", format::price(ch, prec), format::signed_pct(pct)),
-                        font.clone(),
-                        vc,
-                    );
+                    let text = if daily_only {
+                        format::bp(ch)
+                    } else {
+                        format!("{sign}{} ({})", format::price(ch, prec), format::signed_pct(pct))
+                    };
+                    let r = painter.text(pos2(xx, pos.y + 1.0), Align2::LEFT_TOP, text, font.clone(), vc);
                     xx = r.right() + 8.0;
                 }
                 if st.show_volume {
@@ -2867,10 +3345,44 @@ fn legend(
                     Align2::LEFT_TOP,
                     format!("{}  {}", ph::INFO, trm(&m)),
                     theme::regular(12.0),
-                    t.text2,
+                    pal.text2,
                 );
                 pos.y += LEGEND_ROW;
             }
+        }
+        if k != 0
+            && zoomed_pane == Some(pane_id)
+            && st.show_title
+            && let Some(c) = chart
+                .compares
+                .iter()
+                .find(|c| c.visible && c.mode == CompareMode::Pane && c.pane == pane_id)
+        {
+            let slot = painter.add(egui::Shape::Noop);
+            let tpos = match logos {
+                Some(l) => {
+                    l.paint(&painter, t, &c.symbol, pos + vec2(9.0, 8.5), 9.0);
+                    pos + vec2(24.0, 0.0)
+                }
+                None => pos,
+            };
+            let title = format!("{} · {}", c.symbol.ticker(), chart.tf.label());
+            let title_rect = painter.text(tpos, Align2::LEFT_TOP, title, symbol_title.clone(), pal.text);
+            let value = idx
+                .and_then(|i| chart.bars.get(i))
+                .and_then(|b| c.close_at(b.time))
+                .or_else(|| c.bars.last().map(|b| b.close))
+                .map(|v| format::price(v, c.symbol.precision()))
+                .unwrap_or_else(|| tr("Loading…").to_string());
+            let value_rect = painter.text(
+                pos2(title_rect.right() + 8.0, pos.y),
+                Align2::LEFT_TOP,
+                value,
+                font.clone(),
+                c32(c.color),
+            );
+            legend_backing(&painter, slot, pos, value_rect.right() + 8.0, LEGEND_ROW, pal, t, false);
+            pos.y += LEGEND_ROW;
         }
         if k == 0 {
             for ci in 0..chart.compares.len() {
@@ -2961,11 +3473,14 @@ fn legend(
             .filter(|s| s.pane == pane_id)
             .map(|s| s.uid)
             .collect();
+        // Indicator rows: a touch larger than the symbol's, with buttons
+        // big enough to hit easily.
+        let sfont = theme::regular(13.5);
         for uid in uids {
             let Some(s) = chart.studies.iter().find(|s| s.uid == uid) else {
                 continue;
             };
-            let title = s.title(st.show_study_inputs);
+            let title = chart.study_title(s, st.show_study_inputs);
             let dim = if s.visible { 1.0 } else { 0.45 };
             // A long title (a strategy with many inputs) is cut short so its
             // buttons always fit inside the pane.
@@ -2973,7 +3488,7 @@ fn legend(
             let galley = st.show_study_titles.then(|| {
                 let mut job = egui::text::LayoutJob::single_section(
                     title.clone(),
-                    egui::TextFormat::simple(font.clone(), motion::with_alpha(pal.text, dim)),
+                    egui::TextFormat::simple(sfont.clone(), motion::with_alpha(pal.text, dim)),
                 );
                 job.wrap = egui::text::TextWrapping::truncate_at_width(max_title);
                 ui.fonts_mut(|f| f.layout_job(job))
@@ -2982,7 +3497,7 @@ fn legend(
             let title_w = galley.as_ref().map_or(0.0, |g| g.size().x);
             // Hover covers the title and its buttons, however wide.
             let row_w = (g.rect.width() * 0.75).max(title_w + 12.0 + LEGEND_BUTTONS);
-            let row_rect = Rect::from_min_size(pos - vec2(4.0, 2.0), vec2(row_w, LEGEND_ROW));
+            let row_rect = Rect::from_min_size(pos - vec2(4.0, 2.0), vec2(row_w, STUDY_ROW));
             let hovered = ui.rect_contains_pointer(row_rect);
             let slot = painter.add(egui::Shape::Noop);
             let title_rect = match galley {
@@ -2997,8 +3512,8 @@ fn legend(
             // Buttons sit right after the title while hovered.
             if hovered {
                 let mut btn = |glyph: &str, tip: &str, id: &str| -> bool {
-                    let r = Rect::from_min_size(pos2(xx, pos.y - 2.0), vec2(20.0, 18.0));
-                    xx += 22.0;
+                    let r = Rect::from_min_size(pos2(xx, pos.y - 3.0), vec2(LEGEND_BTN, LEGEND_BTN - 2.0));
+                    xx += LEGEND_BTN + 2.0;
                     let resp = ui.interact(r, Id::new(("legend", chart.id, uid, id)), Sense::click());
                     let bg = motion::with_alpha(t.hover_wash(), motion::hover(&resp));
                     painter.rect_filled(r, CornerRadius::same(4), bg);
@@ -3006,7 +3521,7 @@ fn legend(
                         r.center(),
                         Align2::CENTER_CENTER,
                         glyph,
-                        theme::regular(13.0),
+                        theme::regular(15.0),
                         pal.text2,
                     );
                     resp.on_hover_text(tip).clicked()
@@ -3031,7 +3546,7 @@ fn legend(
                     actions.push(Action::RemoveStudy(uid));
                 }
                 if more {
-                    actions.push(Action::StudyMenu(uid, pos2(xx, pos.y + LEGEND_ROW)));
+                    actions.push(Action::StudyMenu(uid, pos2(xx, pos.y + STUDY_ROW)));
                 }
             }
             let Some(s) = chart.studies.iter().find(|s| s.uid == uid) else {
@@ -3055,7 +3570,7 @@ fn legend(
                     };
                     let col = c32(*look.colors.get(ci as usize).unwrap_or(&look.colors[0])).to_opaque();
                     let text = if v.is_finite() { fmt(v) } else { "—".into() };
-                    let r = painter.text(pos2(xx, pos.y), Align2::LEFT_TOP, text, font.clone(), col);
+                    let r = painter.text(pos2(xx, pos.y), Align2::LEFT_TOP, text, sfont.clone(), col);
                     xx = r.right() + 8.0;
                 }
             }
@@ -3065,12 +3580,12 @@ fn legend(
                     pos2(xx, pos.y),
                     Align2::LEFT_TOP,
                     format!("{}  {}", ph::WARNING_CIRCLE, first.trim()),
-                    font.clone(),
+                    sfont.clone(),
                     t.neg,
                 );
                 xx = r.right() + 8.0;
             }
-            legend_backing(&painter, slot, pos, xx - 8.0, LEGEND_ROW, pal, t, hovered);
+            legend_backing(&painter, slot, pos, xx - 8.0, STUDY_ROW, pal, t, hovered);
             // Double-click the title for settings, as on TradingView.
             let mut title_resp = ui.interact(title_rect, Id::new(("legend-title", chart.id, uid)), Sense::click());
             if cut {
@@ -3082,10 +3597,60 @@ fn legend(
             if title_resp.secondary_clicked() {
                 actions.push(Action::StudyMenu(uid, title_rect.left_bottom()));
             }
-            pos.y += LEGEND_ROW;
+            pos.y += STUDY_ROW;
         }
     }
     let _ = FontId::default();
+}
+
+/// A rate published once a day (the Fed funds rate): a "Daily" tag in
+/// place of the market's open/closed dot, its source and terms in the
+/// tooltip (the New York Fed's terms ask for both), and the FOMC's target
+/// range on the bar under the crosshair. Returns where the row goes on.
+#[allow(clippy::too_many_arguments)]
+fn daily_rate_tags(
+    ui: &mut Ui,
+    painter: &egui::Painter,
+    pal: &Palette,
+    chart: &Chart,
+    idx: Option<usize>,
+    mut xx: f32,
+    y: f32,
+) -> f32 {
+    let g = painter.layout_no_wrap(tr("Daily").to_string(), theme::regular(11.0), pal.text2);
+    let r = Rect::from_min_size(pos2(xx + 2.0, y + 1.0), g.size() + vec2(10.0, 2.0));
+    painter.rect_filled(r, CornerRadius::same(4), pal.text2.gamma_multiply(0.14));
+    painter.galley(r.min + vec2(5.0, 1.0), g, pal.text2);
+    let tip = format!(
+        "{}\n{}\n\n{}",
+        tr("Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."),
+        tr("Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."),
+        // The wording the New York Fed's terms ask for, kept in English.
+        opentern_data::nyfed::NOTICE,
+    );
+    ui.interact(r, ui.id().with("daily-rate"), Sense::hover())
+        .on_hover_text(tip);
+    xx = r.right() + 8.0;
+    // The range on the bar's last day (a week's or month's end).
+    let end = idx
+        .or(chart.bars.len().checked_sub(1))
+        .map(|i| chart.bars.get(i + 1).map_or(i64::MAX, |b| b.time));
+    if let Some((lo, hi)) = end.and_then(crate::chart::fed_target) {
+        let text = if lo == hi {
+            trf!("Target {lo:.2}%")
+        } else {
+            trf!("Target {lo:.2}–{hi:.2}%")
+        };
+        let r = painter.text(
+            pos2(xx, y + 1.0),
+            Align2::LEFT_TOP,
+            text,
+            theme::regular(12.0),
+            pal.text2,
+        );
+        xx = r.right() + 10.0;
+    }
+    xx
 }
 
 /// A soft backing behind one legend row, so the text reads over candles
@@ -3117,4 +3682,29 @@ fn legend_backing(
         slot,
         egui::epaint::RectShape::new(r, CornerRadius::same(5), fill, stroke, egui::StrokeKind::Inside),
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{next_second, opens_in};
+    use std::time::Duration;
+
+    #[test]
+    fn market_open_countdown_shows_the_remaining_time() {
+        assert_eq!(opens_in(Some(2 * 3_600_000), 0).as_deref(), Some("Opens in 2 h"));
+        assert_eq!(opens_in(Some(2 * 86_400_000), 0).as_deref(), Some("Opens in 2 days"));
+        assert_eq!(opens_in(Some(0), 0), None);
+        assert_eq!(opens_in(None, 0), None);
+    }
+
+    /// The countdown wakes just after its shown second turns over, whenever
+    /// the frame that asks happens to be.
+    #[test]
+    fn the_countdown_wakes_on_the_second() {
+        assert_eq!(next_second(59_870), Duration::from_millis(875));
+        assert_eq!(next_second(59_001), Duration::from_millis(6));
+        assert_eq!(next_second(59_000), Duration::from_millis(5));
+        // Past the close, before the new bar arrives: still once a second.
+        assert_eq!(next_second(-250), Duration::from_millis(755));
+    }
 }

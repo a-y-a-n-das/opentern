@@ -89,6 +89,9 @@ msgstr "1 минута"
 msgid "1 month"
 msgstr "1 месяц"
 
+msgid "1 more trade"
+msgstr "Ещё 1 сделка"
+
 msgid "1 script has unsaved changes. Save it to include them."
 msgstr "В 1 скрипте есть несохранённые изменения. Сохраните его, чтобы включить их."
 
@@ -137,8 +140,8 @@ msgstr "Доходность 6М"
 msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
 msgstr "Скрипт Python запускается в Python вашей системы. В зависимости от кода он может читать и менять ваши файлы и выходить в интернет, в том числе код, который пишет для вас агент. Запускайте только те, которым доверяете."
 
-msgid "A drawing tool stays picked after each drawing. Esc puts it down."
-msgstr "Инструмент рисования остаётся выбранным после каждого рисунка. Esc снимает выбор."
+msgid "A deeper equity chart"
+msgstr "Более подробный график капитала"
 
 msgid "A fast, local-first market analysis terminal."
 msgstr "Быстрый локальный терминал для анализа рынков."
@@ -164,6 +167,9 @@ msgstr "Особая сессия"
 
 msgid "A steadier install line"
 msgstr "Более надёжная команда установки"
+
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Шаблон с именем «{0}» уже существует. Заменить его?"
 
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
@@ -241,6 +247,9 @@ msgstr "ID счёта"
 msgid "Account settings"
 msgstr "Настройки счёта"
 
+msgid "Account size"
+msgstr ""
+
 msgid "Account size required"
 msgstr "Необходимый размер счёта"
 
@@ -256,11 +265,23 @@ msgstr "Активно"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Сначала добавьте стратегию на график. Стратегия — это скрипт, который начинается с strategy(…)."
 
+msgid "Add alert on {0} at {1}..."
+msgstr ""
+
+msgid "Add alert on {ticker} at {0}"
+msgstr "Создать оповещение по {ticker} на {0}"
+
 msgid "Add filter"
 msgstr "Добавить фильтр"
 
+msgid "Add level"
+msgstr "Добавить уровень"
+
 msgid "Add section"
 msgstr "Добавить раздел"
+
+msgid "Add text"
+msgstr ""
 
 msgid "Add to chart"
 msgstr "Добавить на график"
@@ -321,6 +342,12 @@ msgstr "Панель агента"
 msgid "Alert"
 msgstr "Оповещение"
 
+msgid "Alert created"
+msgstr ""
+
+msgid "Alert or line from the price scale"
+msgstr "Оповещение или линия от ценовой шкалы"
+
 msgid "Alerts"
 msgstr "Оповещения"
 
@@ -374,6 +401,9 @@ msgstr "Alpaca · акции США"
 msgid "Also used by {0}"
 msgstr "Также используется: {0}"
 
+msgid "Always show stats"
+msgstr ""
+
 msgid "Americas"
 msgstr "Америка"
 
@@ -418,6 +448,9 @@ msgstr "Применён результат лаборатории"
 
 msgid "Applied to the chart."
 msgstr "Применено к графику."
+
+msgid "Apply Default Drawing Template"
+msgstr ""
 
 msgid "Apply a lab result"
 msgstr "Применить результат лаборатории"
@@ -557,11 +590,11 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
-msgid "BUILT-IN INDICATORS"
-msgstr "ВСТРОЕННЫЕ ИНДИКАТОРЫ"
-
 msgid "Background"
 msgstr "Фон"
+
+msgid "Background color"
+msgstr ""
 
 msgid "Backtest's max drawdown"
 msgstr "Макс. просадка бэктеста"
@@ -678,8 +711,17 @@ msgstr "Полосы Боллинджера"
 msgid "Bollinger Bands %B"
 msgstr "Полосы Боллинджера %B"
 
+msgid "Border"
+msgstr ""
+
+msgid "Border / line style"
+msgstr ""
+
 msgid "Borders"
 msgstr "Границы"
+
+msgid "Bottom"
+msgstr ""
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -696,6 +738,9 @@ msgstr "Кисть"
 
 msgid "Buddha's Birthday"
 msgstr "День рождения Будды"
+
+msgid "Built-in indicators"
+msgstr "Встроенные индикаторы"
 
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "Встроенный код, только чтение. Сделайте копию, чтобы изменить и запустить его."
@@ -752,6 +797,9 @@ msgstr ""
 msgid "CSV"
 msgstr ""
 
+msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
+msgstr "С 1 марта 2016 года рассчитывается по более широкому кругу сделок; более ранние значения — в том виде, в каком были опубликованы."
+
 msgid "Calendar"
 msgstr "Календарь"
 
@@ -789,6 +837,9 @@ msgstr "Наличные"
 msgid "Categories"
 msgstr "Категории"
 
+msgid "Center"
+msgstr ""
+
 msgid "Centered"
 msgstr "По центру"
 
@@ -824,6 +875,9 @@ msgstr "Измените любую комбинацию в Настройки �
 
 msgid "Change interval"
 msgstr "Сменить интервал"
+
+msgid "Change name"
+msgstr "Изменить имя"
 
 msgid "Change over the last 24 hours"
 msgstr "Изменение за последние 24 часа"
@@ -933,6 +987,9 @@ msgstr "Изм.% сегодня"
 msgid "Children's Day"
 msgstr "День детей"
 
+msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
+msgstr "Выбирайте уровни Fib кнопкой «Уровни» на его панели и сохраняйте стиль любого рисунка как шаблон."
+
 msgid "Choose a scripts folder"
 msgstr "Выберите папку скриптов"
 
@@ -1001,6 +1058,9 @@ msgstr "Очистка…"
 
 msgid "Click a bar to start from it"
 msgstr "Щёлкните бар, чтобы начать с него"
+
+msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
+msgstr "Нажмите + у ценовой шкалы, чтобы добавить оповещение или горизонтальную линию на этой цене."
 
 msgid "Close"
 msgstr "Закрыть"
@@ -1115,6 +1175,9 @@ msgstr "Линия конверсии"
 msgid "Conversion Line Length"
 msgstr "Длина линии конверсии"
 
+msgid "Coordinates"
+msgstr ""
+
 #, message
 msgid "Copied to {name}."
 msgstr "Скопировано в {name}."
@@ -1128,8 +1191,14 @@ msgstr "Копировать"
 msgid "Copy image"
 msgstr "Копировать изображение"
 
+msgid "Copy price {0}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "Праздник Тела Христова"
+
+msgid "Correlation Coefficient"
+msgstr "Коэффициент корреляции"
 
 msgid "Costs"
 msgstr "Издержки"
@@ -1399,6 +1468,9 @@ msgstr "Задержка {min} мин"
 msgid "Delete"
 msgstr "Удалить"
 
+msgid "Delete all alerts"
+msgstr ""
+
 msgid "Delete folder (if empty)"
 msgstr "Удалить папку (если пуста)"
 
@@ -1407,6 +1479,12 @@ msgstr "Удалить навсегда"
 
 msgid "Delete list"
 msgstr "Удалить список"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "Удалить шаблон «{0}»? Это действие нельзя отменить."
+
+msgid "Delete template?"
+msgstr "Удалить шаблон?"
 
 msgid "Delete the selected drawing"
 msgstr "Удалить выбранный рисунок"
@@ -1489,6 +1567,9 @@ msgstr ""
 msgid "Diwali Laxmi Pujan"
 msgstr ""
 
+msgid "Don't extend"
+msgstr ""
+
 msgid "Donchian Channels"
 msgstr "Каналы Дончиана"
 
@@ -1538,11 +1619,20 @@ msgstr "Подсветка нисходящего тренда"
 msgid "Dr. Baba Saheb Ambedkar Jayanti"
 msgstr ""
 
+msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
+msgstr "Проведите по графику капитала в отчёте о стратегии, чтобы увидеть прибыль, просадку и сделки за отрезок. А также проценты, логарифмическая шкала и свои цвета."
+
+msgid "Drag to move"
+msgstr ""
+
 msgid "Drag to scale · double-click to fit · right-click for options"
 msgstr "Тяните для масштаба · двойной щелчок — вместить · правый щелчок — параметры"
 
-msgid "Draw again without picking again"
-msgstr "Рисуйте снова, не выбирая заново"
+msgid "Draw horizontal line at {0}"
+msgstr "Провести горизонтальную линию на {0}"
+
+msgid "Draw horizontal ray at {0}"
+msgstr ""
 
 msgid "Draw with replacement"
 msgstr "Выборка с возвращением"
@@ -1603,9 +1693,6 @@ msgstr ""
 
 msgid "EV/EBITDA"
 msgstr ""
-
-msgid "EXPLORER"
-msgstr "ПРОВОДНИК"
 
 msgid "EXT"
 msgstr ""
@@ -1706,6 +1793,9 @@ msgstr "Введите этот код на другом устройстве"
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "Стоимость компании к EBITDA за 12 месяцев. Для индекса: суммарная EV к суммарной EBITDA"
 
+msgid "Entry price"
+msgstr ""
+
 msgid "Entry {side}"
 msgstr "Вход {side}"
 
@@ -1773,6 +1863,9 @@ msgstr "Истекло"
 msgid "Expires"
 msgstr "Истекает"
 
+msgid "Explorer"
+msgstr "Проводник"
+
 msgid "Exponential"
 msgstr "Экспоненциальная"
 
@@ -1791,8 +1884,17 @@ msgstr "Экспортировано {when} · Opentern {0}"
 msgid "Exporting"
 msgstr "Экспорт"
 
+msgid "Extend"
+msgstr ""
+
+msgid "Extend both"
+msgstr ""
+
 msgid "Extend left"
 msgstr "Продлить влево"
+
+msgid "Extend lines"
+msgstr ""
 
 msgid "Extend lines left"
 msgstr "Продлить линии влево"
@@ -2046,6 +2148,9 @@ msgstr "Скрыто"
 msgid "Hide"
 msgstr "Скрыть"
 
+msgid "Hide / show"
+msgstr ""
+
 msgid "Hide VWAP on 1D or Above"
 msgstr "Скрывать VWAP на 1D и выше"
 
@@ -2130,6 +2235,16 @@ msgstr "Насколько цена выше или ниже 50-дневной �
 msgid "Hull Moving Average"
 msgstr "Скользящая средняя Хала"
 
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
+
+#, message
+msgid "Hyperliquid has no {0} bars"
+msgstr "У Hyperliquid нет баров {0}"
+
+msgid "Hyperliquid's perpetuals, and its gold, oil, forex, index and stock markets. Type HYPERLIQUID: in the symbol search to see them all."
+msgstr "Бессрочные фьючерсы Hyperliquid, а также рынки золота, нефти, валют, индексов и акций. Введите HYPERLIQUID: в поиске символа, чтобы увидеть все."
+
 #, message
 msgid "IBKR doesn't know {0}."
 msgstr "IBKR не знает {0}."
@@ -2204,6 +2319,9 @@ msgstr "Рынки Индии"
 msgid "Indian large caps"
 msgstr "Крупные компании Индии"
 
+msgid "Indicator"
+msgstr "Индикатор"
+
 msgid "Indicator inputs"
 msgstr "Параметры индикаторов"
 
@@ -2236,6 +2354,9 @@ msgstr "Ввод"
 
 msgid "Inputs"
 msgstr "Параметры"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Install {0}"
 msgstr "Установить {0}"
@@ -2337,6 +2458,9 @@ msgstr "День основания Кореи"
 #, message
 msgid "Kraken has no {0} bars"
 msgstr "У Kraken нет баров {0}"
+
+msgid "LEVELS"
+msgstr ""
 
 msgid "Labels on price scale"
 msgstr "Метки на шкале цен"
@@ -2452,6 +2576,9 @@ msgstr "Линейный прорыв"
 msgid "Line color"
 msgstr "Цвет линии"
 
+msgid "Line style"
+msgstr ""
+
 msgid "Line width"
 msgstr "Толщина линии"
 
@@ -2520,6 +2647,9 @@ msgstr "Загрузка…"
 msgid "Local"
 msgstr "Местное"
 
+msgid "Lock / unlock"
+msgstr ""
+
 msgid "Lock all drawings"
 msgstr "Закрепить все рисунки"
 
@@ -2528,6 +2658,9 @@ msgstr "Лог"
 
 msgid "Log scale"
 msgstr "Логарифмическая шкала"
+
+msgid "Log scale needs equity above zero"
+msgstr "Для логарифмической шкалы капитал должен быть выше нуля"
 
 msgid "London"
 msgstr "Лондон"
@@ -2605,6 +2738,9 @@ msgstr "Серия убытков, худшие 5%"
 
 msgid "Losing trades"
 msgstr "Убыточные сделки"
+
+msgid "Lot size"
+msgstr ""
 
 msgid "Low"
 msgstr "Низкое"
@@ -2888,6 +3024,12 @@ msgstr "Средний RCI"
 msgid "Middle RCI Length"
 msgstr "Длина среднего RCI"
 
+msgid "Middle line"
+msgstr ""
+
+msgid "Middle line style"
+msgstr ""
+
 msgid "Millions, billions"
 msgstr "Миллионы, миллиарды"
 
@@ -3012,6 +3154,9 @@ msgstr "Муниципальные выборы (Махараштра)"
 
 msgid "My plan includes SIP"
 msgstr "Мой тариф включает SIP"
+
+msgid "My scripts"
+msgstr "Мои скрипты"
 
 msgid "NEW SCRIPT HERE"
 msgstr "НОВЫЙ СКРИПТ"
@@ -3215,6 +3360,9 @@ msgstr "Ни один прогон не выполнил условия (мал�
 msgid "No script"
 msgstr "Без скрипта"
 
+msgid "No scripts yet"
+msgstr "Скриптов пока нет"
+
 msgid "No scripts yet. Press + to start one."
 msgstr "Скриптов пока нет. Нажмите +, чтобы создать."
 
@@ -3337,11 +3485,11 @@ msgstr "Стакан бессрочных контрактов OKX считае�
 msgid "OPEN LAYOUT"
 msgstr "ОТКРЫТЬ МАКЕТ"
 
-msgid "OUTLINE"
-msgstr "СТРУКТУРА"
-
 msgid "OUTPUT"
 msgstr "ВЫВОД"
+
+msgid "Object tree"
+msgstr ""
 
 msgid "Object tree and data window"
 msgstr "Дерево объектов и окно данных"
@@ -3391,11 +3539,17 @@ msgstr "Только один раз"
 msgid "Opacity"
 msgstr "Непрозрачность"
 
+msgid "Open"
+msgstr "Открыт"
+
 msgid "Open Local Network settings"
 msgstr "Открыть настройки локальной сети"
 
 msgid "Open P&L"
 msgstr "Открытая P&L"
+
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "Открытый P&L: {pnl}, Кол-во: {qty}\nСоотношение риска и прибыли: {rr}"
 
 msgid "Open chart"
 msgstr "Открыть график"
@@ -3443,6 +3597,9 @@ msgstr "Открыто: {0}"
 msgid "Opened {0} in the editor"
 msgstr "{0} открыто в редакторе"
 
+msgid "Opens in {span}"
+msgstr "Откроется через {span}"
+
 msgid "Opentern couldn't start"
 msgstr "Opentern не удалось запустить"
 
@@ -3451,6 +3608,9 @@ msgstr "Экспорт Opentern"
 
 msgid "Opentern in your language"
 msgstr "Opentern на вашем языке"
+
+msgid "Opentern is already open."
+msgstr "Opentern уже открыт."
 
 msgid "Opentern is open in another window. Close it, then import."
 msgstr "Opentern открыт в другом окне. Закройте его и импортируйте."
@@ -3527,6 +3687,9 @@ msgstr "P&L вне выборки"
 msgid "Out-of-sample bars"
 msgstr "Баров вне выборки"
 
+msgid "Outline"
+msgstr "Структура"
+
 msgid "Output"
 msgstr "Вывод"
 
@@ -3559,6 +3722,9 @@ msgstr ""
 
 msgid "PROBLEMS"
 msgstr "ПРОБЛЕМЫ"
+
+msgid "PROFIT LEVEL"
+msgstr ""
 
 msgid "PVT"
 msgstr ""
@@ -3674,9 +3840,6 @@ msgstr "Результаты"
 msgid "Periods"
 msgstr "Периоды"
 
-msgid "Pick a new starting bar"
-msgstr "Выбрать другой начальный бар"
-
 #, message
 msgid "Pick at least one input to optimize."
 msgstr "Выберите хотя бы один параметр для оптимизации."
@@ -3759,9 +3922,6 @@ msgstr "Линия цены до/после рынка"
 msgid "Precision"
 msgstr "Точность"
 
-msgid "Press Enter for {0}"
-msgstr "Нажмите Enter для {0}"
-
 msgid "Press keys"
 msgstr "Нажмите клавиши"
 
@@ -3837,6 +3997,9 @@ msgstr "Прибыльные окна"
 msgid "Properties"
 msgstr "Свойства"
 
+msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
+msgstr "Публикуется ФРБ Нью-Йорка около 9:00 по нью-йоркскому времени за предыдущий рабочий день."
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Применить лучшие параметры к стратегии на графике"
 
@@ -3860,6 +4023,9 @@ msgstr "Кол-во"
 
 msgid "Quantity"
 msgstr "Количество"
+
+msgid "Quantity precision"
+msgstr ""
 
 msgid "Quarter"
 msgstr "Квартал"
@@ -3931,6 +4097,9 @@ msgstr "Случайный"
 msgid "Range"
 msgstr "Диапазон"
 
+msgid "Ranges"
+msgstr "Диапазоны"
+
 msgid "Rank Correlation Index"
 msgstr "Индекс ранговой корреляции"
 
@@ -3964,9 +4133,6 @@ msgstr "Прочитать сезонность"
 #, message
 msgid "Read {0}"
 msgstr "Прочитать {0}"
-
-msgid "Real time"
-msgstr "Реальное время"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Цены Индии в реальном времени со счётом Upstox. Создайте приложение на upstox.com/developer и вставьте его токен доступа (действует до следующего утра)."
@@ -4002,6 +4168,9 @@ msgstr "Повторить"
 
 msgid "Refresh"
 msgstr "Обновить"
+
+msgid "Regular"
+msgstr "Обычный"
 
 msgid "Rel volume"
 msgstr "Отн. объём"
@@ -4090,6 +4259,9 @@ msgstr "Заменить"
 msgid "Replace and restart"
 msgstr "Заменить и перезапустить"
 
+msgid "Replace template?"
+msgstr "Заменить шаблон?"
+
 msgid "Replay"
 msgstr "Воспроизведение"
 
@@ -4109,6 +4281,12 @@ msgstr "Сбросить"
 msgid "Reset account"
 msgstr "Сбросить счёт"
 
+msgid "Reset chart view"
+msgstr ""
+
+msgid "Reset levels"
+msgstr "Сбросить уровни"
+
 msgid "Reset settings"
 msgstr "Сбросить настройки"
 
@@ -4117,6 +4295,9 @@ msgstr "Чтобы сменить валюту, сбросьте счёт"
 
 msgid "Reset the chart view"
 msgstr "Сбросить вид графика"
+
+msgid "Reset to default"
+msgstr "Сбросить по умолчанию"
 
 msgid "Respect for the Aged Day"
 msgstr "День почитания пожилых"
@@ -4175,11 +4356,11 @@ msgstr "Баров справа"
 msgid "Rises and falls"
 msgstr "Рост и падение"
 
+msgid "Risk"
+msgstr ""
+
 msgid "Risk/performance ratios"
 msgstr "Показатели риска и доходности"
-
-msgid "Risk/reward ratio: {rr}"
-msgstr "Соотношение риск/прибыль: {rr}"
 
 msgid "Ruin at drawdown"
 msgstr "Разорение при просадке"
@@ -4220,9 +4401,6 @@ msgstr "СОХРАНЁННЫЕ"
 msgid "SCALE"
 msgstr "ШКАЛА"
 
-msgid "SCRIPTS"
-msgstr "СКРИПТЫ"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: цены со всех бирж США, а не только IEX"
 
@@ -4262,6 +4440,9 @@ msgstr ""
 msgid "SMTP server"
 msgstr "SMTP-сервер"
 
+msgid "STOP LEVEL"
+msgstr ""
+
 msgid "Same % scale"
 msgstr "Та же шкала %"
 
@@ -4273,6 +4454,9 @@ msgstr "суббота"
 
 msgid "Save"
 msgstr "Сохранить"
+
+msgid "Save Drawing Template As..."
+msgstr ""
 
 msgid "Save a snapshot"
 msgstr "Сохранить снимок"
@@ -4292,11 +4476,17 @@ msgstr "Сделать по умолчанию"
 msgid "Save chart template"
 msgstr "Сохранить шаблон графика"
 
+msgid "Save drawing template"
+msgstr "Сохранить шаблон рисунка"
+
 msgid "Save indicator template"
 msgstr "Сохранить шаблон индикаторов"
 
 msgid "Save layout"
 msgstr "Сохранить макет"
+
+msgid "Save template as"
+msgstr "Сохранить шаблон как"
 
 msgid "Save the results as CSV"
 msgstr "Сохранить результаты в CSV"
@@ -4326,9 +4516,6 @@ msgstr "Шкалы"
 
 msgid "Scales and lines"
 msgstr "Шкалы и линии"
-
-msgid "Scales text"
-msgstr "Текст шкал"
 
 msgid "Screener"
 msgstr "Скринер"
@@ -4459,6 +4646,9 @@ msgstr "Настройки"
 msgid "Settings → Export and import → Import → Receive"
 msgstr "Настройки → Экспорт и импорт → Импорт → Получить"
 
+msgid "Settings..."
+msgstr ""
+
 msgid "Shanghai"
 msgstr "Шанхай"
 
@@ -4507,6 +4697,9 @@ msgstr "Показывать POC"
 msgid "Show Pearson's R"
 msgstr "Показывать R Пирсона"
 
+msgid "Show all (double-click)"
+msgstr "Показать всё (двойной щелчок)"
+
 msgid "Show favorite drawings toolbar"
 msgstr "Показать панель избранных инструментов"
 
@@ -4521,6 +4714,9 @@ msgstr "Показать на верхней панели"
 
 msgid "Show labels"
 msgstr "Показывать метки"
+
+msgid "Show on chart"
+msgstr ""
 
 msgid "Show on intervals"
 msgstr "Показывать на интервалах"
@@ -4729,8 +4925,8 @@ msgstr "Статус"
 msgid "Status line"
 msgstr "Строка статуса"
 
-msgid "Stay in drawing mode"
-msgstr "Оставаться в режиме рисования"
+msgid "Status line and scale text"
+msgstr "Текст строки состояния и шкалы"
 
 msgid "StdDev"
 msgstr "Ст. откл."
@@ -4774,6 +4970,9 @@ msgstr "Стоп лонга"
 msgid "Stop Short"
 msgstr "Стоп шорта"
 
+msgid "Stop color"
+msgstr ""
+
 msgid "Stop limit"
 msgstr "Стоп-лимит"
 
@@ -4786,9 +4985,6 @@ msgstr "Стоп-цена"
 msgid "Stop using as default"
 msgstr "Не использовать по умолчанию"
 
-msgid "Stop: {0} ({1})"
-msgstr "Стоп: {0} ({1})"
-
 msgid "Stopped"
 msgstr "Остановлено"
 
@@ -4797,6 +4993,9 @@ msgstr "Остановлено."
 
 msgid "Stop|order"
 msgstr "Стоп"
+
+msgid "Strategy"
+msgstr "Стратегия"
 
 msgid "Strategy Lab"
 msgstr "Лаборатория стратегий"
@@ -4923,8 +5122,14 @@ msgstr "Уберите его скрипты с графика перед пер
 msgid "Take profit"
 msgstr "Тейк-профит"
 
-msgid "Target: {0} ({1})"
-msgstr "Цель: {0} ({1})"
+msgid "Target color"
+msgstr ""
+
+msgid "Target {lo}%"
+msgstr "Цель {lo}%"
+
+msgid "Target {lo}–{hi}%"
+msgstr "Цель {lo}–{hi}%"
 
 msgid "Teachers' Day"
 msgstr "День учителя"
@@ -4950,6 +5155,9 @@ msgstr "Токен бота Telegram"
 msgid "Telegram chat id"
 msgstr "ID чата Telegram"
 
+msgid "Template"
+msgstr "Шаблон"
+
 msgid "Template  {0}"
 msgstr "Шаблон  {0}"
 
@@ -4958,6 +5166,15 @@ msgstr "Шаблоны"
 
 msgid "Text"
 msgstr "Текст"
+
+msgid "Text alignment"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Text style"
+msgstr ""
 
 msgid "Thanksgiving"
 msgstr "День благодарения"
@@ -4994,6 +5211,18 @@ msgstr "Это {0} комбинаций на окно, больше лимита
 #, message
 msgid "That's {combos} combinations, more than the grid's {MAX_GRID}. Narrow the ranges or use Random or Bayesian."
 msgstr "Это {combos} комбинаций, больше лимита сетки {MAX_GRID}. Сузьте диапазоны или выберите случайный или байесовский поиск."
+
+#, message
+msgid "The Fed funds rate is published once a day. Pick 1D or longer."
+msgstr "Ставка по федеральным фондам публикуется раз в день. Выберите 1D или больше."
+
+#, message
+msgid "The New York Fed sent no rates."
+msgstr "ФРБ Нью-Йорка не прислал ставок."
+
+#, message
+msgid "The New York Fed's rates didn't load."
+msgstr "Не удалось загрузить ставки ФРБ Нью-Йорка."
 
 msgid "The account was reset."
 msgstr "Счёт сброшен."
@@ -5084,11 +5313,17 @@ msgstr "Для этого рынка нет бесплатного стакан�
 msgid "There's no image or file on the clipboard."
 msgstr "В буфере обмена нет изображения или файла."
 
+msgid "Thickness"
+msgstr ""
+
 msgid "Thinking"
 msgstr "Думает"
 
 msgid "This device"
 msgstr "Это устройство"
+
+msgid "This drawing and new ones go back to the standard style"
+msgstr "Этот и новые рисунки вернутся к стандартному стилю"
 
 msgid "This file has a Python script"
 msgstr "В этом файле есть скрипт Python"
@@ -5102,6 +5337,10 @@ msgstr "Скриптов Python в этом файле: {0}"
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
 msgstr "Файл создан более новой версией Opentern. Обновите Opentern, чтобы импортировать его."
+
+#, message
+msgid "This is a development copy: it doesn't update itself."
+msgstr "Это версия для разработки: она не обновляется сама."
 
 msgid "This is a library: import it from another script."
 msgstr "Это библиотека: импортируйте её из другого скрипта."
@@ -5128,6 +5367,9 @@ msgstr "Отметьте параметры для перебора."
 #, message
 msgid "Ticked members of {0}"
 msgstr "Отмечены участники {0}"
+
+msgid "Ticks"
+msgstr ""
 
 msgid "Tiles show the regular session. Hover one for its extended-hours price."
 msgstr "Плитки показывают основную сессию. Наведите, чтобы увидеть цену вне сессии."
@@ -5171,6 +5413,9 @@ msgstr "Слишком много неверных кодов. Начните з
 msgid "Took a picture of the chart"
 msgstr "Сделан снимок графика"
 
+msgid "Top"
+msgstr ""
+
 msgid "Top 150"
 msgstr "Топ-150"
 
@@ -5194,6 +5439,9 @@ msgstr "Всего сделок"
 
 msgid "Trade #"
 msgstr "Сделка №"
+
+msgid "Trade {0} · {1}"
+msgstr "Сделка {0} · {1}"
 
 msgid "Trades"
 msgstr "Сделки"
@@ -5275,6 +5523,9 @@ msgstr "Введите число"
 
 msgid "Type anywhere"
 msgstr "Печатайте где угодно"
+
+msgid "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
+msgstr ""
 
 msgid "UO"
 msgstr ""
@@ -5738,6 +5989,9 @@ msgstr "Годовой"
 msgid "Yes, reset"
 msgstr "Да, сбросить"
 
+msgid "Your Fib levels and drawing templates"
+msgstr "Свои уровни Fib и шаблоны рисунков"
+
 msgid "Your address"
 msgstr "Ваш адрес"
 
@@ -5856,6 +6110,9 @@ msgstr ""
 msgid "open"
 msgstr "открытие"
 
+msgid "price, bar"
+msgstr ""
+
 msgid "sell"
 msgstr "продажа"
 
@@ -5881,9 +6138,6 @@ msgstr "к SMA 50 %"
 msgid "your other device"
 msgstr "другое устройство"
 
-msgid "{0}\nEquity  {1}\nBuy & hold  {2}\nDrawdown  {3}"
-msgstr "{0}\nКапитал  {1}\nКупить и держать  {2}\nПросадка  {3}"
-
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\nНовой цены нет {1}"
 
@@ -5908,14 +6162,14 @@ msgstr "{0}  Не на графике"
 msgid "{0}  On the chart"
 msgstr "{0}  На графике"
 
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Сохранение заменит шаблон с этим именем."
-
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Найти символы для добавления"
 
 msgid "{0}  insert"
 msgstr "{0}  вставить"
+
+msgid "{0} ({1}% opacity)"
+msgstr ""
 
 msgid "{0} ({1})\n{bars} bars, {time}"
 msgstr "{0} ({1})\nбаров: {bars}, {time}"
@@ -5947,6 +6201,12 @@ msgstr "{0} копия"
 msgid "{0} days"
 msgstr "{0} дн."
 
+msgid "{0} decimals"
+msgstr ""
+
+msgid "{0} drawings selected"
+msgstr ""
+
 msgid "{0} h {1} min"
 msgstr "{0} ч {1} мин"
 
@@ -5963,6 +6223,9 @@ msgstr "{0} не установлен"
 
 msgid "{0} min"
 msgstr "{0} мин"
+
+msgid "{0} more trades"
+msgstr "Ещё сделок: {0}"
 
 msgid "{0} per contract"
 msgstr "{0} за контракт"
@@ -6162,6 +6425,9 @@ msgstr "Прогонов: {p} из {combos} комбинаций, баров н�
 
 msgid "{sign}{0} ({1}) {sign}{2}\n{nb} bars, {time}"
 msgstr "{sign}{0} ({1}) {sign}{2}\nбаров: {nb}, {time}"
+
+msgid "{sign}{n} bp"
+msgstr "{sign}{n} б. п."
 
 msgid "{state} · {0} · fired {1}×"
 msgstr "{state} · {0} · сработало {1}×"

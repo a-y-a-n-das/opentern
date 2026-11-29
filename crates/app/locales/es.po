@@ -89,6 +89,9 @@ msgstr "1 minuto"
 msgid "1 month"
 msgstr "1 mes"
 
+msgid "1 more trade"
+msgstr "1 operación más"
+
 msgid "1 script has unsaved changes. Save it to include them."
 msgstr "1 script tiene cambios sin guardar. Guárdalo para incluirlos."
 
@@ -137,8 +140,8 @@ msgstr "Rentabilidad 6M"
 msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
 msgstr "Un script de Python se ejecuta en el Python de tu sistema. Según su código, puede leer y cambiar tus archivos y conectarse a internet, y eso incluye el código que un agente escriba para ti. Ejecuta solo los que te den confianza."
 
-msgid "A drawing tool stays picked after each drawing. Esc puts it down."
-msgstr "Una herramienta de dibujo sigue elegida tras cada dibujo. Esc la suelta."
+msgid "A deeper equity chart"
+msgstr "Un gráfico de capital más completo"
 
 msgid "A fast, local-first market analysis terminal."
 msgstr "Un terminal de análisis de mercados rápido y local."
@@ -164,6 +167,9 @@ msgstr "Una sesión especial"
 
 msgid "A steadier install line"
 msgstr "Un comando de instalación más fiable"
+
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Ya existe una plantilla llamada «{0}». ¿Quieres reemplazarla?"
 
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
@@ -241,6 +247,9 @@ msgstr "ID de cuenta"
 msgid "Account settings"
 msgstr "Ajustes de la cuenta"
 
+msgid "Account size"
+msgstr ""
+
 msgid "Account size required"
 msgstr "Tamaño de cuenta necesario"
 
@@ -256,11 +265,23 @@ msgstr "Activa"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Añade primero una estrategia al gráfico. Una estrategia es un script que empieza con strategy(…)."
 
+msgid "Add alert on {0} at {1}..."
+msgstr ""
+
+msgid "Add alert on {ticker} at {0}"
+msgstr "Crear alerta en {ticker} a {0}"
+
 msgid "Add filter"
 msgstr "Añadir filtro"
 
+msgid "Add level"
+msgstr "Añadir nivel"
+
 msgid "Add section"
 msgstr "Añadir sección"
+
+msgid "Add text"
+msgstr ""
 
 msgid "Add to chart"
 msgstr "Añadir al gráfico"
@@ -321,6 +342,12 @@ msgstr "Panel del agente"
 msgid "Alert"
 msgstr "Alerta"
 
+msgid "Alert created"
+msgstr ""
+
+msgid "Alert or line from the price scale"
+msgstr "Alerta o línea desde la escala de precios"
+
 msgid "Alerts"
 msgstr "Alertas"
 
@@ -374,6 +401,9 @@ msgstr "Alpaca · acciones de EE. UU."
 msgid "Also used by {0}"
 msgstr "También lo usa {0}"
 
+msgid "Always show stats"
+msgstr ""
+
 msgid "Americas"
 msgstr "América"
 
@@ -418,6 +448,9 @@ msgstr "Aplicó un resultado del laboratorio"
 
 msgid "Applied to the chart."
 msgstr "Aplicado al gráfico."
+
+msgid "Apply Default Drawing Template"
+msgstr ""
 
 msgid "Apply a lab result"
 msgstr "Aplicar un resultado del laboratorio"
@@ -557,11 +590,11 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
-msgid "BUILT-IN INDICATORS"
-msgstr "INDICADORES INTEGRADOS"
-
 msgid "Background"
 msgstr "Fondo"
+
+msgid "Background color"
+msgstr ""
 
 msgid "Backtest's max drawdown"
 msgstr "Drawdown máximo del backtest"
@@ -678,8 +711,17 @@ msgstr "Bandas de Bollinger"
 msgid "Bollinger Bands %B"
 msgstr "Bandas de Bollinger %B"
 
+msgid "Border"
+msgstr ""
+
+msgid "Border / line style"
+msgstr ""
+
 msgid "Borders"
 msgstr "Bordes"
+
+msgid "Bottom"
+msgstr ""
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -696,6 +738,9 @@ msgstr "Pincel"
 
 msgid "Buddha's Birthday"
 msgstr "Cumpleaños de Buda"
+
+msgid "Built-in indicators"
+msgstr "Indicadores integrados"
 
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "Código integrado, de solo lectura. Haz una copia para cambiarlo y ejecutarlo."
@@ -752,6 +797,9 @@ msgstr ""
 msgid "CSV"
 msgstr ""
 
+msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
+msgstr "Calculada con un conjunto más amplio de operaciones desde el 1 de marzo de 2016; los valores anteriores son los publicados entonces."
+
 msgid "Calendar"
 msgstr "Calendario"
 
@@ -789,6 +837,9 @@ msgstr "Efectivo"
 msgid "Categories"
 msgstr "Categorías"
 
+msgid "Center"
+msgstr ""
+
 msgid "Centered"
 msgstr "Centrado"
 
@@ -824,6 +875,9 @@ msgstr "Cambia cualquier atajo en Ajustes → Atajos de teclado: pulsa el lápiz
 
 msgid "Change interval"
 msgstr "Cambiar intervalo"
+
+msgid "Change name"
+msgstr "Cambiar nombre"
 
 msgid "Change over the last 24 hours"
 msgstr "Cambio en las últimas 24 horas"
@@ -933,6 +987,9 @@ msgstr "Var% hoy"
 msgid "Children's Day"
 msgstr "Día del Niño"
 
+msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
+msgstr "Elige los niveles de un Fib con Niveles en su barra y guarda el estilo de cualquier dibujo como plantilla."
+
 msgid "Choose a scripts folder"
 msgstr "Elige una carpeta de scripts"
 
@@ -1001,6 +1058,9 @@ msgstr "Vaciando…"
 
 msgid "Click a bar to start from it"
 msgstr "Haz clic en una barra para empezar ahí"
+
+msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
+msgstr "Pulsa el + junto a la escala de precios para añadir una alerta o una línea horizontal en ese precio."
 
 msgid "Close"
 msgstr "Cerrar"
@@ -1115,6 +1175,9 @@ msgstr "Línea de conversión"
 msgid "Conversion Line Length"
 msgstr "Longitud de la línea de conversión"
 
+msgid "Coordinates"
+msgstr ""
+
 #, message
 msgid "Copied to {name}."
 msgstr "Copiado en {name}."
@@ -1128,8 +1191,14 @@ msgstr "Copiar"
 msgid "Copy image"
 msgstr "Copiar imagen"
 
+msgid "Copy price {0}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "Corpus Christi"
+
+msgid "Correlation Coefficient"
+msgstr "Coeficiente de correlación"
 
 msgid "Costs"
 msgstr "Costes"
@@ -1399,6 +1468,9 @@ msgstr "Retraso de {min} min"
 msgid "Delete"
 msgstr "Eliminar"
 
+msgid "Delete all alerts"
+msgstr ""
+
 msgid "Delete folder (if empty)"
 msgstr "Eliminar carpeta (si está vacía)"
 
@@ -1407,6 +1479,12 @@ msgstr "Eliminar definitivamente"
 
 msgid "Delete list"
 msgstr "Eliminar lista"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "¿Eliminar la plantilla «{0}»? Esta acción no se puede deshacer."
+
+msgid "Delete template?"
+msgstr "¿Eliminar la plantilla?"
 
 msgid "Delete the selected drawing"
 msgstr "Eliminar el dibujo seleccionado"
@@ -1489,6 +1567,9 @@ msgstr ""
 msgid "Diwali Laxmi Pujan"
 msgstr ""
 
+msgid "Don't extend"
+msgstr ""
+
 msgid "Donchian Channels"
 msgstr "Canales de Donchian"
 
@@ -1538,11 +1619,20 @@ msgstr "Resaltador de tendencia bajista"
 msgid "Dr. Baba Saheb Ambedkar Jayanti"
 msgstr ""
 
+msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
+msgstr "Arrastra sobre el gráfico de capital del Informe de estrategia para ver el beneficio, el drawdown y las operaciones de un tramo. También porcentaje, escala logarítmica y tus propios colores."
+
+msgid "Drag to move"
+msgstr ""
+
 msgid "Drag to scale · double-click to fit · right-click for options"
 msgstr "Arrastra para escalar · doble clic para ajustar · clic derecho para opciones"
 
-msgid "Draw again without picking again"
-msgstr "Dibuja otra vez sin volver a elegir"
+msgid "Draw horizontal line at {0}"
+msgstr "Dibujar línea horizontal en {0}"
+
+msgid "Draw horizontal ray at {0}"
+msgstr ""
 
 msgid "Draw with replacement"
 msgstr "Extracción con reemplazo"
@@ -1603,9 +1693,6 @@ msgstr ""
 
 msgid "EV/EBITDA"
 msgstr ""
-
-msgid "EXPLORER"
-msgstr "EXPLORADOR"
 
 msgid "EXT"
 msgstr ""
@@ -1706,6 +1793,9 @@ msgstr "Introduce este código en tu otro dispositivo"
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "Valor de empresa entre el EBITDA de los últimos doce meses. Para el índice: EV total entre EBITDA total"
 
+msgid "Entry price"
+msgstr ""
+
 msgid "Entry {side}"
 msgstr "Entrada {side}"
 
@@ -1773,6 +1863,9 @@ msgstr "Caducada"
 msgid "Expires"
 msgstr "Caduca"
 
+msgid "Explorer"
+msgstr "Explorador"
+
 msgid "Exponential"
 msgstr "Exponencial"
 
@@ -1791,8 +1884,17 @@ msgstr "Exportado {when} · Opentern {0}"
 msgid "Exporting"
 msgstr "Exportando"
 
+msgid "Extend"
+msgstr ""
+
+msgid "Extend both"
+msgstr ""
+
 msgid "Extend left"
 msgstr "Extender a la izquierda"
+
+msgid "Extend lines"
+msgstr ""
 
 msgid "Extend lines left"
 msgstr "Extender líneas a la izquierda"
@@ -2046,6 +2148,9 @@ msgstr "Oculto"
 msgid "Hide"
 msgstr "Ocultar"
 
+msgid "Hide / show"
+msgstr ""
+
 msgid "Hide VWAP on 1D or Above"
 msgstr "Ocultar VWAP en 1D o superior"
 
@@ -2130,6 +2235,16 @@ msgstr "A qué distancia está el precio de su media de 50 días"
 msgid "Hull Moving Average"
 msgstr "Media móvil de Hull"
 
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
+
+#, message
+msgid "Hyperliquid has no {0} bars"
+msgstr "Hyperliquid no tiene barras de {0}"
+
+msgid "Hyperliquid's perpetuals, and its gold, oil, forex, index and stock markets. Type HYPERLIQUID: in the symbol search to see them all."
+msgstr "Los perpetuos de Hyperliquid y sus mercados de oro, petróleo, divisas, índices y acciones. Escribe HYPERLIQUID: en la búsqueda de símbolos para verlos todos."
+
 #, message
 msgid "IBKR doesn't know {0}."
 msgstr "IBKR no conoce {0}."
@@ -2204,6 +2319,9 @@ msgstr "Mercados indios"
 msgid "Indian large caps"
 msgstr "Grandes empresas indias"
 
+msgid "Indicator"
+msgstr "Indicador"
+
 msgid "Indicator inputs"
 msgstr "Parámetros del indicador"
 
@@ -2236,6 +2354,9 @@ msgstr "Entrada"
 
 msgid "Inputs"
 msgstr "Parámetros"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Install {0}"
 msgstr "Instalar {0}"
@@ -2337,6 +2458,9 @@ msgstr "Día de la Fundación de Corea"
 #, message
 msgid "Kraken has no {0} bars"
 msgstr "Kraken no tiene barras de {0}"
+
+msgid "LEVELS"
+msgstr ""
 
 msgid "Labels on price scale"
 msgstr "Etiquetas en la escala de precios"
@@ -2452,6 +2576,9 @@ msgstr "Ruptura de línea"
 msgid "Line color"
 msgstr "Color de línea"
 
+msgid "Line style"
+msgstr ""
+
 msgid "Line width"
 msgstr "Grosor de línea"
 
@@ -2520,6 +2647,9 @@ msgstr "Cargando…"
 msgid "Local"
 msgstr "Local"
 
+msgid "Lock / unlock"
+msgstr ""
+
 msgid "Lock all drawings"
 msgstr "Bloquear todos los dibujos"
 
@@ -2528,6 +2658,9 @@ msgstr "Log"
 
 msgid "Log scale"
 msgstr "Escala logarítmica"
+
+msgid "Log scale needs equity above zero"
+msgstr "La escala logarítmica necesita capital por encima de cero"
 
 msgid "London"
 msgstr "Londres"
@@ -2605,6 +2738,9 @@ msgstr "Racha perdedora, peor 5 %"
 
 msgid "Losing trades"
 msgstr "Operaciones perdedoras"
+
+msgid "Lot size"
+msgstr ""
 
 msgid "Low"
 msgstr "Bajo"
@@ -2888,6 +3024,12 @@ msgstr "RCI medio"
 msgid "Middle RCI Length"
 msgstr "Longitud del RCI medio"
 
+msgid "Middle line"
+msgstr ""
+
+msgid "Middle line style"
+msgstr ""
+
 msgid "Millions, billions"
 msgstr "Millones, miles de millones"
 
@@ -3012,6 +3154,9 @@ msgstr "Elecciones municipales (Maharashtra)"
 
 msgid "My plan includes SIP"
 msgstr "Mi plan incluye SIP"
+
+msgid "My scripts"
+msgstr "Mis scripts"
 
 msgid "NEW SCRIPT HERE"
 msgstr "NUEVO SCRIPT AQUÍ"
@@ -3215,6 +3360,9 @@ msgstr "Ninguna prueba cumplió las condiciones (pocas operaciones o falló el s
 msgid "No script"
 msgstr "Sin script"
 
+msgid "No scripts yet"
+msgstr "Aún no hay scripts"
+
 msgid "No scripts yet. Press + to start one."
 msgstr "Aún no hay scripts. Pulsa + para empezar uno."
 
@@ -3337,11 +3485,11 @@ msgstr "El libro de órdenes de los perpetuos de OKX cuenta contratos, así que 
 msgid "OPEN LAYOUT"
 msgstr "ABRIR DISEÑO"
 
-msgid "OUTLINE"
-msgstr "ESQUEMA"
-
 msgid "OUTPUT"
 msgstr "SALIDA"
+
+msgid "Object tree"
+msgstr ""
 
 msgid "Object tree and data window"
 msgstr "Árbol de objetos y ventana de datos"
@@ -3391,11 +3539,17 @@ msgstr "Solo una vez"
 msgid "Opacity"
 msgstr "Opacidad"
 
+msgid "Open"
+msgstr "Abierto"
+
 msgid "Open Local Network settings"
 msgstr "Abrir ajustes de red local"
 
 msgid "Open P&L"
 msgstr "PyG abierta"
+
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "P&L abierto: {pnl}, Cantidad: {qty}\nRelación riesgo/recompensa: {rr}"
 
 msgid "Open chart"
 msgstr "Abrir gráfico"
@@ -3443,6 +3597,9 @@ msgstr "Abrió {0}"
 msgid "Opened {0} in the editor"
 msgstr "Abrió {0} en el editor"
 
+msgid "Opens in {span}"
+msgstr "Abre en {span}"
+
 msgid "Opentern couldn't start"
 msgstr "Opentern no pudo iniciarse"
 
@@ -3451,6 +3608,9 @@ msgstr "Exportación de Opentern"
 
 msgid "Opentern in your language"
 msgstr "Opentern en tu idioma"
+
+msgid "Opentern is already open."
+msgstr "Opentern ya está abierto."
 
 msgid "Opentern is open in another window. Close it, then import."
 msgstr "Opentern está abierto en otra ventana. Ciérrala e importa después."
@@ -3527,6 +3687,9 @@ msgstr "PyG fuera de muestra"
 msgid "Out-of-sample bars"
 msgstr "Barras fuera de muestra"
 
+msgid "Outline"
+msgstr "Esquema"
+
 msgid "Output"
 msgstr "Salida"
 
@@ -3559,6 +3722,9 @@ msgstr ""
 
 msgid "PROBLEMS"
 msgstr "PROBLEMAS"
+
+msgid "PROFIT LEVEL"
+msgstr ""
 
 msgid "PVT"
 msgstr ""
@@ -3674,9 +3840,6 @@ msgstr "Rendimiento"
 msgid "Periods"
 msgstr "Periodos"
 
-msgid "Pick a new starting bar"
-msgstr "Elige otra barra inicial"
-
 #, message
 msgid "Pick at least one input to optimize."
 msgstr "Elige al menos un parámetro para optimizar."
@@ -3759,9 +3922,6 @@ msgstr "Línea de precio pre/posmercado"
 msgid "Precision"
 msgstr "Precisión"
 
-msgid "Press Enter for {0}"
-msgstr "Pulsa Intro para {0}"
-
 msgid "Press keys"
 msgstr "Pulsa las teclas"
 
@@ -3837,6 +3997,9 @@ msgstr "Ventanas rentables"
 msgid "Properties"
 msgstr "Propiedades"
 
+msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
+msgstr "Publicada por la Fed de Nueva York hacia las 9:00 hora de Nueva York, para el día hábil anterior."
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "Llevar los mejores parámetros a la estrategia del gráfico"
 
@@ -3860,6 +4023,9 @@ msgstr "Cant."
 
 msgid "Quantity"
 msgstr "Cantidad"
+
+msgid "Quantity precision"
+msgstr ""
 
 msgid "Quarter"
 msgstr "Trimestre"
@@ -3931,6 +4097,9 @@ msgstr "Aleatoria"
 msgid "Range"
 msgstr "Rango"
 
+msgid "Ranges"
+msgstr "Rangos"
+
 msgid "Rank Correlation Index"
 msgstr "Índice de correlación de rangos"
 
@@ -3964,9 +4133,6 @@ msgstr "Leer la estacionalidad"
 #, message
 msgid "Read {0}"
 msgstr "Leer {0}"
-
-msgid "Real time"
-msgstr "Tiempo real"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Precios indios en tiempo real con una cuenta de Upstox. Crea una app en upstox.com/developer y pega su token de acceso (dura hasta la mañana siguiente)."
@@ -4002,6 +4168,9 @@ msgstr "Rehacer"
 
 msgid "Refresh"
 msgstr "Actualizar"
+
+msgid "Regular"
+msgstr "Normal"
 
 msgid "Rel volume"
 msgstr "Volumen rel."
@@ -4090,6 +4259,9 @@ msgstr "Reemplazar"
 msgid "Replace and restart"
 msgstr "Reemplazar y reiniciar"
 
+msgid "Replace template?"
+msgstr "¿Reemplazar la plantilla?"
+
 msgid "Replay"
 msgstr "Repetición"
 
@@ -4109,6 +4281,12 @@ msgstr "Restablecer"
 msgid "Reset account"
 msgstr "Restablecer cuenta"
 
+msgid "Reset chart view"
+msgstr ""
+
+msgid "Reset levels"
+msgstr "Restablecer niveles"
+
 msgid "Reset settings"
 msgstr "Restablecer ajustes"
 
@@ -4117,6 +4295,9 @@ msgstr "Restablece la cuenta para cambiar su divisa"
 
 msgid "Reset the chart view"
 msgstr "Restablecer la vista del gráfico"
+
+msgid "Reset to default"
+msgstr "Restablecer valores predeterminados"
 
 msgid "Respect for the Aged Day"
 msgstr "Día del Respeto a los Mayores"
@@ -4175,11 +4356,11 @@ msgstr "Barras a la derecha"
 msgid "Rises and falls"
 msgstr "Subidas y bajadas"
 
+msgid "Risk"
+msgstr ""
+
 msgid "Risk/performance ratios"
 msgstr "Ratios de riesgo/rendimiento"
-
-msgid "Risk/reward ratio: {rr}"
-msgstr "Ratio riesgo/beneficio: {rr}"
 
 msgid "Ruin at drawdown"
 msgstr "Ruina con drawdown"
@@ -4220,9 +4401,6 @@ msgstr "GUARDADO"
 msgid "SCALE"
 msgstr "ESCALA"
 
-msgid "SCRIPTS"
-msgstr "SCRIPTS"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: precios de todas las bolsas de EE. UU., no solo IEX"
 
@@ -4262,6 +4440,9 @@ msgstr ""
 msgid "SMTP server"
 msgstr "Servidor SMTP"
 
+msgid "STOP LEVEL"
+msgstr ""
+
 msgid "Same % scale"
 msgstr "Misma escala %"
 
@@ -4273,6 +4454,9 @@ msgstr "sábado"
 
 msgid "Save"
 msgstr "Guardar"
+
+msgid "Save Drawing Template As..."
+msgstr ""
 
 msgid "Save a snapshot"
 msgstr "Guardar una captura"
@@ -4292,11 +4476,17 @@ msgstr "Guardar como predeterminado"
 msgid "Save chart template"
 msgstr "Guardar plantilla de gráfico"
 
+msgid "Save drawing template"
+msgstr "Guardar plantilla de dibujo"
+
 msgid "Save indicator template"
 msgstr "Guardar plantilla de indicadores"
 
 msgid "Save layout"
 msgstr "Guardar diseño"
+
+msgid "Save template as"
+msgstr "Guardar plantilla como"
 
 msgid "Save the results as CSV"
 msgstr "Guardar los resultados como CSV"
@@ -4326,9 +4516,6 @@ msgstr "Escalas"
 
 msgid "Scales and lines"
 msgstr "Escalas y líneas"
-
-msgid "Scales text"
-msgstr "Texto de las escalas"
 
 msgid "Screener"
 msgstr "Filtro de valores"
@@ -4459,6 +4646,9 @@ msgstr "Ajustes"
 msgid "Settings → Export and import → Import → Receive"
 msgstr "Ajustes → Exportar e importar → Importar → Recibir"
 
+msgid "Settings..."
+msgstr ""
+
 msgid "Shanghai"
 msgstr "Shanghái"
 
@@ -4507,6 +4697,9 @@ msgstr "Mostrar POC"
 msgid "Show Pearson's R"
 msgstr "Mostrar R de Pearson"
 
+msgid "Show all (double-click)"
+msgstr "Mostrar todo (doble clic)"
+
 msgid "Show favorite drawings toolbar"
 msgstr "Mostrar barra de herramientas favoritas"
 
@@ -4521,6 +4714,9 @@ msgstr "Mostrar en la barra superior"
 
 msgid "Show labels"
 msgstr "Mostrar etiquetas"
+
+msgid "Show on chart"
+msgstr ""
 
 msgid "Show on intervals"
 msgstr "Mostrar en intervalos"
@@ -4729,8 +4925,8 @@ msgstr "Estado"
 msgid "Status line"
 msgstr "Línea de estado"
 
-msgid "Stay in drawing mode"
-msgstr "Seguir en modo dibujo"
+msgid "Status line and scale text"
+msgstr "Texto de la línea de estado y de la escala"
 
 msgid "StdDev"
 msgstr "Desv. est."
@@ -4774,6 +4970,9 @@ msgstr "Stop largo"
 msgid "Stop Short"
 msgstr "Stop corto"
 
+msgid "Stop color"
+msgstr ""
+
 msgid "Stop limit"
 msgstr "Stop límite"
 
@@ -4786,9 +4985,6 @@ msgstr "Precio de stop"
 msgid "Stop using as default"
 msgstr "Dejar de usar como predeterminado"
 
-msgid "Stop: {0} ({1})"
-msgstr "Stop: {0} ({1})"
-
 msgid "Stopped"
 msgstr "Detenida"
 
@@ -4797,6 +4993,9 @@ msgstr "Detenido."
 
 msgid "Stop|order"
 msgstr "Stop"
+
+msgid "Strategy"
+msgstr "Estrategia"
 
 msgid "Strategy Lab"
 msgstr "Laboratorio de estrategias"
@@ -4923,8 +5122,14 @@ msgstr "Quita sus scripts del gráfico antes de cambiarle el nombre."
 msgid "Take profit"
 msgstr "Toma de beneficios"
 
-msgid "Target: {0} ({1})"
-msgstr "Objetivo: {0} ({1})"
+msgid "Target color"
+msgstr ""
+
+msgid "Target {lo}%"
+msgstr "Objetivo {lo}%"
+
+msgid "Target {lo}–{hi}%"
+msgstr "Objetivo {lo}–{hi}%"
 
 msgid "Teachers' Day"
 msgstr "Día del Maestro"
@@ -4950,6 +5155,9 @@ msgstr "Token del bot de Telegram"
 msgid "Telegram chat id"
 msgstr "ID de chat de Telegram"
 
+msgid "Template"
+msgstr "Plantilla"
+
 msgid "Template  {0}"
 msgstr "Plantilla  {0}"
 
@@ -4958,6 +5166,15 @@ msgstr "Plantillas"
 
 msgid "Text"
 msgstr "Texto"
+
+msgid "Text alignment"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Text style"
+msgstr ""
 
 msgid "Thanksgiving"
 msgstr "Acción de Gracias"
@@ -4994,6 +5211,18 @@ msgstr "Son {0} combinaciones por ventana, más que las {1} de la cuadrícula. R
 #, message
 msgid "That's {combos} combinations, more than the grid's {MAX_GRID}. Narrow the ranges or use Random or Bayesian."
 msgstr "Son {combos} combinaciones, más que las {MAX_GRID} de la cuadrícula. Reduce los rangos o usa Aleatoria o Bayesiana."
+
+#, message
+msgid "The Fed funds rate is published once a day. Pick 1D or longer."
+msgstr "La tasa de fondos federales se publica una vez al día. Elige 1D o más."
+
+#, message
+msgid "The New York Fed sent no rates."
+msgstr "La Fed de Nueva York no envió tasas."
+
+#, message
+msgid "The New York Fed's rates didn't load."
+msgstr "No se cargaron las tasas de la Fed de Nueva York."
 
 msgid "The account was reset."
 msgstr "La cuenta se restableció."
@@ -5084,11 +5313,17 @@ msgstr "No hay libro de órdenes gratuito para este mercado. La profundidad func
 msgid "There's no image or file on the clipboard."
 msgstr "No hay imagen ni archivo en el portapapeles."
 
+msgid "Thickness"
+msgstr ""
+
 msgid "Thinking"
 msgstr "Pensando"
 
 msgid "This device"
 msgstr "Este dispositivo"
+
+msgid "This drawing and new ones go back to the standard style"
+msgstr "Este dibujo y los nuevos vuelven al estilo estándar"
 
 msgid "This file has a Python script"
 msgstr "Este archivo tiene un script de Python"
@@ -5102,6 +5337,10 @@ msgstr "Este archivo tiene {0} scripts de Python"
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
 msgstr "Este archivo es de una versión más reciente de Opentern. Actualiza Opentern para importarlo."
+
+#, message
+msgid "This is a development copy: it doesn't update itself."
+msgstr "Esta es una copia de desarrollo: no se actualiza sola."
 
 msgid "This is a library: import it from another script."
 msgstr "Es una biblioteca: impórtala desde otro script."
@@ -5128,6 +5367,9 @@ msgstr "Marca los parámetros a variar."
 #, message
 msgid "Ticked members of {0}"
 msgstr "Marcó miembros de {0}"
+
+msgid "Ticks"
+msgstr ""
 
 msgid "Tiles show the regular session. Hover one for its extended-hours price."
 msgstr "Los bloques muestran la sesión normal. Pasa el cursor por uno para ver su precio fuera de horario."
@@ -5171,6 +5413,9 @@ msgstr "Demasiados códigos incorrectos. Empieza de nuevo."
 msgid "Took a picture of the chart"
 msgstr "Hizo una captura del gráfico"
 
+msgid "Top"
+msgstr ""
+
 msgid "Top 150"
 msgstr "Top 150"
 
@@ -5194,6 +5439,9 @@ msgstr "Total de operaciones"
 
 msgid "Trade #"
 msgstr "Operación n.º"
+
+msgid "Trade {0} · {1}"
+msgstr "Operación {0} · {1}"
 
 msgid "Trades"
 msgstr "Operaciones"
@@ -5275,6 +5523,9 @@ msgstr "Escribe un número"
 
 msgid "Type anywhere"
 msgstr "Escribe en cualquier sitio"
+
+msgid "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
+msgstr ""
 
 msgid "UO"
 msgstr ""
@@ -5738,6 +5989,9 @@ msgstr "Anual"
 msgid "Yes, reset"
 msgstr "Sí, restablecer"
 
+msgid "Your Fib levels and drawing templates"
+msgstr "Tus niveles de Fib y plantillas de dibujo"
+
 msgid "Your address"
 msgstr "Tu dirección"
 
@@ -5856,6 +6110,9 @@ msgstr ""
 msgid "open"
 msgstr "apertura"
 
+msgid "price, bar"
+msgstr ""
+
 msgid "sell"
 msgstr "venta"
 
@@ -5881,9 +6138,6 @@ msgstr "vs. SMA 50 %"
 msgid "your other device"
 msgstr "tu otro dispositivo"
 
-msgid "{0}\nEquity  {1}\nBuy & hold  {2}\nDrawdown  {3}"
-msgstr "{0}\nCapital  {1}\nComprar y mantener  {2}\nDrawdown  {3}"
-
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\nSin precio nuevo desde hace {1}"
 
@@ -5908,14 +6162,14 @@ msgstr "{0}  No está en el gráfico"
 msgid "{0}  On the chart"
 msgstr "{0}  En el gráfico"
 
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  Al guardar se reemplaza la plantilla con este nombre."
-
 msgid "{0}  Search symbols to add"
 msgstr "{0}  Buscar símbolos para añadir"
 
 msgid "{0}  insert"
 msgstr "{0}  insertar"
+
+msgid "{0} ({1}% opacity)"
+msgstr ""
 
 msgid "{0} ({1})\n{bars} bars, {time}"
 msgstr "{0} ({1})\n{bars} barras, {time}"
@@ -5947,6 +6201,12 @@ msgstr "{0} copia"
 msgid "{0} days"
 msgstr "{0} días"
 
+msgid "{0} decimals"
+msgstr ""
+
+msgid "{0} drawings selected"
+msgstr ""
+
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
 
@@ -5963,6 +6223,9 @@ msgstr "{0} no está instalado"
 
 msgid "{0} min"
 msgstr "{0} min"
+
+msgid "{0} more trades"
+msgstr "{0} operaciones más"
 
 msgid "{0} per contract"
 msgstr "{0} por contrato"
@@ -6162,6 +6425,9 @@ msgstr "{p} pruebas de {combos} combinaciones en las {n} barras del gráfico."
 
 msgid "{sign}{0} ({1}) {sign}{2}\n{nb} bars, {time}"
 msgstr "{sign}{0} ({1}) {sign}{2}\n{nb} barras, {time}"
+
+msgid "{sign}{n} bp"
+msgstr "{sign}{n} pb"
 
 msgid "{state} · {0} · fired {1}×"
 msgstr "{state} · {0} · saltó {1}×"

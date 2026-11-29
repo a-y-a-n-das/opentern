@@ -89,6 +89,9 @@ msgstr "1 मिनट"
 msgid "1 month"
 msgstr "1 महीना"
 
+msgid "1 more trade"
+msgstr "1 और ट्रेड"
+
 msgid "1 script has unsaved changes. Save it to include them."
 msgstr "1 स्क्रिप्ट में बिना सहेजे बदलाव हैं। शामिल करने के लिए सहेजें।"
 
@@ -137,8 +140,8 @@ msgstr "6 माह रिटर्न"
 msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
 msgstr "Python स्क्रिप्ट आपके सिस्टम के Python में चलती है। कोड के अनुसार यह आपकी फ़ाइलें पढ़ और बदल सकती है और इंटरनेट पर जा सकती है; एजेंट का लिखा कोड भी। केवल भरोसेमंद स्क्रिप्ट चलाएँ।"
 
-msgid "A drawing tool stays picked after each drawing. Esc puts it down."
-msgstr "हर ड्रॉइंग के बाद ड्रॉइंग टूल चुना रहता है। Esc से उसे हटाएँ।"
+msgid "A deeper equity chart"
+msgstr "गहरा इक्विटी चार्ट"
 
 msgid "A fast, local-first market analysis terminal."
 msgstr "तेज़, लोकल-फ़र्स्ट मार्केट विश्लेषण टर्मिनल।"
@@ -164,6 +167,9 @@ msgstr "विशेष सत्र"
 
 msgid "A steadier install line"
 msgstr "ज़्यादा भरोसेमंद इंस्टॉल कमांड"
+
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "\"{0}\" नाम का टेम्पलेट पहले से मौजूद है। क्या इसे बदलें?"
 
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
@@ -241,6 +247,9 @@ msgstr "खाता आईडी"
 msgid "Account settings"
 msgstr "खाता सेटिंग्स"
 
+msgid "Account size"
+msgstr ""
+
 msgid "Account size required"
 msgstr "आवश्यक खाता आकार"
 
@@ -256,11 +265,23 @@ msgstr "सक्रिय"
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "पहले चार्ट पर स्ट्रैटेजी जोड़ें। स्ट्रैटेजी वह स्क्रिप्ट है जो strategy(…) से शुरू होती है।"
 
+msgid "Add alert on {0} at {1}..."
+msgstr ""
+
+msgid "Add alert on {ticker} at {0}"
+msgstr "{ticker} पर {0} का अलर्ट बनाएँ"
+
 msgid "Add filter"
 msgstr "फ़िल्टर जोड़ें"
 
+msgid "Add level"
+msgstr "स्तर जोड़ें"
+
 msgid "Add section"
 msgstr "सेक्शन जोड़ें"
+
+msgid "Add text"
+msgstr ""
 
 msgid "Add to chart"
 msgstr "चार्ट पर जोड़ें"
@@ -321,6 +342,12 @@ msgstr "एजेंट पैनल"
 msgid "Alert"
 msgstr "अलर्ट"
 
+msgid "Alert created"
+msgstr ""
+
+msgid "Alert or line from the price scale"
+msgstr "प्राइस स्केल से अलर्ट या रेखा"
+
 msgid "Alerts"
 msgstr "अलर्ट"
 
@@ -374,6 +401,9 @@ msgstr "Alpaca · अमेरिकी शेयर"
 msgid "Also used by {0}"
 msgstr "{0} भी इसका उपयोग करता है"
 
+msgid "Always show stats"
+msgstr ""
+
 msgid "Americas"
 msgstr "अमेरिका"
 
@@ -418,6 +448,9 @@ msgstr "लैब का परिणाम लागू किया"
 
 msgid "Applied to the chart."
 msgstr "चार्ट पर लागू किया गया।"
+
+msgid "Apply Default Drawing Template"
+msgstr ""
 
 msgid "Apply a lab result"
 msgstr "लैब का परिणाम लागू करें"
@@ -557,11 +590,11 @@ msgstr ""
 msgid "BOP"
 msgstr ""
 
-msgid "BUILT-IN INDICATORS"
-msgstr "अंतर्निहित इंडिकेटर"
-
 msgid "Background"
 msgstr "पृष्ठभूमि"
+
+msgid "Background color"
+msgstr ""
 
 msgid "Backtest's max drawdown"
 msgstr "बैकटेस्ट का अधिकतम ड्रॉडाउन"
@@ -678,8 +711,17 @@ msgstr "बोलिंजर बैंड"
 msgid "Bollinger Bands %B"
 msgstr "बोलिंजर बैंड %B"
 
+msgid "Border"
+msgstr ""
+
+msgid "Border / line style"
+msgstr ""
+
 msgid "Borders"
 msgstr "किनारे"
+
+msgid "Bottom"
+msgstr ""
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -696,6 +738,9 @@ msgstr "ब्रश"
 
 msgid "Buddha's Birthday"
 msgstr "बुद्ध जयंती"
+
+msgid "Built-in indicators"
+msgstr "अंतर्निहित इंडिकेटर"
 
 msgid "Built-in source, read-only. Make a copy to change and run it."
 msgstr "अंतर्निहित स्रोत, केवल पढ़ने योग्य। बदलने और चलाने के लिए प्रति बनाएँ।"
@@ -752,6 +797,9 @@ msgstr ""
 msgid "CSV"
 msgstr ""
 
+msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
+msgstr "1 मार्च 2016 से सौदों के व्यापक समूह से गणना; पहले के मान उस समय प्रकाशित रूप में।"
+
 msgid "Calendar"
 msgstr "कैलेंडर"
 
@@ -789,6 +837,9 @@ msgstr "नकद"
 msgid "Categories"
 msgstr "श्रेणियाँ"
 
+msgid "Center"
+msgstr ""
+
 msgid "Centered"
 msgstr "केंद्रित"
 
@@ -824,6 +875,9 @@ msgstr "सेटिंग्स → कीबोर्ड शॉर्टकट
 
 msgid "Change interval"
 msgstr "अंतराल बदलें"
+
+msgid "Change name"
+msgstr "नाम बदलें"
 
 msgid "Change over the last 24 hours"
 msgstr "पिछले 24 घंटों में बदलाव"
@@ -933,6 +987,9 @@ msgstr "बदल% आज"
 msgid "Children's Day"
 msgstr "बाल दिवस"
 
+msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
+msgstr "Fib की पट्टी पर स्तर से उसके स्तर चुनें, और किसी भी ड्रॉइंग की शैली को टेम्पलेट के रूप में सहेजें।"
+
 msgid "Choose a scripts folder"
 msgstr "स्क्रिप्ट फ़ोल्डर चुनें"
 
@@ -1001,6 +1058,9 @@ msgstr "साफ़ हो रहा है…"
 
 msgid "Click a bar to start from it"
 msgstr "जहाँ से शुरू करना हो उस बार पर क्लिक करें"
+
+msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
+msgstr "उस कीमत पर अलर्ट या क्षैतिज रेखा जोड़ने के लिए प्राइस स्केल के पास + पर क्लिक करें।"
 
 msgid "Close"
 msgstr "बंद करें"
@@ -1115,6 +1175,9 @@ msgstr "कन्वर्ज़न लाइन"
 msgid "Conversion Line Length"
 msgstr "कन्वर्ज़न लाइन लंबाई"
 
+msgid "Coordinates"
+msgstr ""
+
 #, message
 msgid "Copied to {name}."
 msgstr "{name} में कॉपी हुआ।"
@@ -1128,8 +1191,14 @@ msgstr "कॉपी करें"
 msgid "Copy image"
 msgstr "चित्र कॉपी करें"
 
+msgid "Copy price {0}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "कॉर्पस क्रिस्टी"
+
+msgid "Correlation Coefficient"
+msgstr "सहसंबंध गुणांक"
 
 msgid "Costs"
 msgstr "लागत"
@@ -1399,6 +1468,9 @@ msgstr "{min} मिनट की देरी"
 msgid "Delete"
 msgstr "हटाएँ"
 
+msgid "Delete all alerts"
+msgstr ""
+
 msgid "Delete folder (if empty)"
 msgstr "फ़ोल्डर हटाएँ (अगर खाली हो)"
 
@@ -1407,6 +1479,12 @@ msgstr "हमेशा के लिए हटाएँ"
 
 msgid "Delete list"
 msgstr "सूची हटाएँ"
+
+msgid "Delete template \"{0}\"? This can't be undone."
+msgstr "टेम्पलेट \"{0}\" हटाएं? इसे वापस नहीं किया जा सकता।"
+
+msgid "Delete template?"
+msgstr "टेम्पलेट हटाएं?"
 
 msgid "Delete the selected drawing"
 msgstr "चुनी ड्रॉइंग हटाएँ"
@@ -1489,6 +1567,9 @@ msgstr "दिवाली बलिप्रतिपदा"
 msgid "Diwali Laxmi Pujan"
 msgstr "दिवाली लक्ष्मी पूजन"
 
+msgid "Don't extend"
+msgstr ""
+
 msgid "Donchian Channels"
 msgstr "डोनचियन चैनल"
 
@@ -1538,11 +1619,20 @@ msgstr "डाउनट्रेंड हाइलाइटर"
 msgid "Dr. Baba Saheb Ambedkar Jayanti"
 msgstr "डॉ. बाबासाहेब आंबेडकर जयंती"
 
+msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
+msgstr "किसी अवधि का मुनाफ़ा, ड्रॉडाउन और ट्रेड देखने के लिए स्ट्रैटेजी रिपोर्ट के इक्विटी चार्ट पर खींचें। प्रतिशत, लॉग स्केल और आपके अपने रंग भी।"
+
+msgid "Drag to move"
+msgstr ""
+
 msgid "Drag to scale · double-click to fit · right-click for options"
 msgstr "स्केल के लिए खींचें · फ़िट के लिए डबल-क्लिक · विकल्पों के लिए राइट-क्लिक"
 
-msgid "Draw again without picking again"
-msgstr "दोबारा चुने बिना फिर से ड्रॉ करें"
+msgid "Draw horizontal line at {0}"
+msgstr "{0} पर क्षैतिज रेखा खींचें"
+
+msgid "Draw horizontal ray at {0}"
+msgstr ""
 
 msgid "Draw with replacement"
 msgstr "वापसी के साथ चयन"
@@ -1603,9 +1693,6 @@ msgstr ""
 
 msgid "EV/EBITDA"
 msgstr ""
-
-msgid "EXPLORER"
-msgstr "एक्सप्लोरर"
 
 msgid "EXT"
 msgstr ""
@@ -1706,6 +1793,9 @@ msgstr "यह कोड दूसरे डिवाइस पर डाले�
 msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
 msgstr "पिछले बारह महीनों के EBITDA पर उद्यम मूल्य। सूचकांक के लिए: कुल EV बटा कुल EBITDA"
 
+msgid "Entry price"
+msgstr ""
+
 msgid "Entry {side}"
 msgstr "प्रवेश {side}"
 
@@ -1773,6 +1863,9 @@ msgstr "समाप्त"
 msgid "Expires"
 msgstr "समाप्ति"
 
+msgid "Explorer"
+msgstr "एक्सप्लोरर"
+
 msgid "Exponential"
 msgstr "एक्सपोनेंशियल"
 
@@ -1791,8 +1884,17 @@ msgstr "{when} को निर्यात · Opentern {0}"
 msgid "Exporting"
 msgstr "निर्यात हो रहा है"
 
+msgid "Extend"
+msgstr ""
+
+msgid "Extend both"
+msgstr ""
+
 msgid "Extend left"
 msgstr "बाएँ बढ़ाएँ"
+
+msgid "Extend lines"
+msgstr ""
 
 msgid "Extend lines left"
 msgstr "रेखाएँ बाएँ बढ़ाएँ"
@@ -2046,6 +2148,9 @@ msgstr "छिपा हुआ"
 msgid "Hide"
 msgstr "छिपाएँ"
 
+msgid "Hide / show"
+msgstr ""
+
 msgid "Hide VWAP on 1D or Above"
 msgstr "1D या ऊपर VWAP छिपाएँ"
 
@@ -2130,6 +2235,16 @@ msgstr "भाव अपने 50-दिन औसत से कितना ऊ
 msgid "Hull Moving Average"
 msgstr "हल मूविंग एवरेज"
 
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
+
+#, message
+msgid "Hyperliquid has no {0} bars"
+msgstr "Hyperliquid के पास {0} बार नहीं हैं"
+
+msgid "Hyperliquid's perpetuals, and its gold, oil, forex, index and stock markets. Type HYPERLIQUID: in the symbol search to see them all."
+msgstr "Hyperliquid के परपेचुअल, और उसके सोना, तेल, फ़ॉरेक्स, इंडेक्स और शेयर बाज़ार। सभी देखने के लिए सिंबल खोज में HYPERLIQUID: लिखें।"
+
 #, message
 msgid "IBKR doesn't know {0}."
 msgstr "IBKR को {0} नहीं मिला।"
@@ -2204,6 +2319,9 @@ msgstr "भारतीय बाज़ार"
 msgid "Indian large caps"
 msgstr "भारतीय लार्ज कैप"
 
+msgid "Indicator"
+msgstr "संकेतक"
+
 msgid "Indicator inputs"
 msgstr "इंडिकेटर इनपुट"
 
@@ -2236,6 +2354,9 @@ msgstr "इनपुट"
 
 msgid "Inputs"
 msgstr "इनपुट"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Install {0}"
 msgstr "{0} इंस्टॉल करें"
@@ -2337,6 +2458,9 @@ msgstr "कोरिया स्थापना दिवस"
 #, message
 msgid "Kraken has no {0} bars"
 msgstr "Kraken के पास {0} बार नहीं हैं"
+
+msgid "LEVELS"
+msgstr ""
 
 msgid "Labels on price scale"
 msgstr "भाव स्केल पर लेबल"
@@ -2452,6 +2576,9 @@ msgstr "लाइन ब्रेक"
 msgid "Line color"
 msgstr "रेखा का रंग"
 
+msgid "Line style"
+msgstr ""
+
 msgid "Line width"
 msgstr "रेखा की मोटाई"
 
@@ -2520,6 +2647,9 @@ msgstr "लोड हो रहा है…"
 msgid "Local"
 msgstr "स्थानीय"
 
+msgid "Lock / unlock"
+msgstr ""
+
 msgid "Lock all drawings"
 msgstr "सभी ड्रॉइंग लॉक करें"
 
@@ -2528,6 +2658,9 @@ msgstr "लॉग"
 
 msgid "Log scale"
 msgstr "लॉग स्केल"
+
+msgid "Log scale needs equity above zero"
+msgstr "लॉग स्केल के लिए इक्विटी शून्य से ऊपर होनी चाहिए"
 
 msgid "London"
 msgstr "लंदन"
@@ -2605,6 +2738,9 @@ msgstr "लगातार हानि, सबसे खराब 5%"
 
 msgid "Losing trades"
 msgstr "हानि वाले ट्रेड"
+
+msgid "Lot size"
+msgstr ""
 
 msgid "Low"
 msgstr "कम"
@@ -2888,6 +3024,12 @@ msgstr "मध्य RCI"
 msgid "Middle RCI Length"
 msgstr "मध्य RCI लंबाई"
 
+msgid "Middle line"
+msgstr ""
+
+msgid "Middle line style"
+msgstr ""
+
 msgid "Millions, billions"
 msgstr "मिलियन, बिलियन"
 
@@ -3012,6 +3154,9 @@ msgstr "नगर निगम चुनाव (महाराष्ट्र)"
 
 msgid "My plan includes SIP"
 msgstr "मेरे प्लान में SIP है"
+
+msgid "My scripts"
+msgstr "मेरी स्क्रिप्ट"
 
 msgid "NEW SCRIPT HERE"
 msgstr "यहाँ नई स्क्रिप्ट"
@@ -3215,6 +3360,9 @@ msgstr "कोई रन शर्तें पूरी नहीं कर स
 msgid "No script"
 msgstr "कोई स्क्रिप्ट नहीं"
 
+msgid "No scripts yet"
+msgstr "अभी कोई स्क्रिप्ट नहीं"
+
 msgid "No scripts yet. Press + to start one."
 msgstr "अभी कोई स्क्रिप्ट नहीं। शुरू करने के लिए + दबाएँ।"
 
@@ -3337,11 +3485,11 @@ msgstr "OKX की परपेचुअल ऑर्डर बुक कॉन�
 msgid "OPEN LAYOUT"
 msgstr "लेआउट खोलें"
 
-msgid "OUTLINE"
-msgstr "रूपरेखा"
-
 msgid "OUTPUT"
 msgstr "आउटपुट"
+
+msgid "Object tree"
+msgstr ""
 
 msgid "Object tree and data window"
 msgstr "ऑब्जेक्ट ट्री और डेटा विंडो"
@@ -3391,11 +3539,17 @@ msgstr "केवल एक बार"
 msgid "Opacity"
 msgstr "अपारदर्शिता"
 
+msgid "Open"
+msgstr "खुला"
+
 msgid "Open Local Network settings"
 msgstr "स्थानीय नेटवर्क सेटिंग्स खोलें"
 
 msgid "Open P&L"
 msgstr "खुला लाभ-हानि"
+
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "खुला लाभ-हानि: {pnl}, मात्रा: {qty}\nजोखिम/लाभ अनुपात: {rr}"
 
 msgid "Open chart"
 msgstr "चार्ट खोलें"
@@ -3443,6 +3597,9 @@ msgstr "{0} खोला"
 msgid "Opened {0} in the editor"
 msgstr "{0} एडिटर में खोला"
 
+msgid "Opens in {span}"
+msgstr "{span} में खुलेगा"
+
 msgid "Opentern couldn't start"
 msgstr "Opentern शुरू नहीं हो सका"
 
@@ -3451,6 +3608,9 @@ msgstr "Opentern निर्यात"
 
 msgid "Opentern in your language"
 msgstr "Opentern आपकी भाषा में"
+
+msgid "Opentern is already open."
+msgstr "Opentern पहले से खुला है।"
 
 msgid "Opentern is open in another window. Close it, then import."
 msgstr "Opentern दूसरी विंडो में खुला है। उसे बंद करके आयात करें।"
@@ -3527,6 +3687,9 @@ msgstr "आउट-ऑफ़-सैंपल लाभ-हानि"
 msgid "Out-of-sample bars"
 msgstr "आउट-ऑफ़-सैंपल बार"
 
+msgid "Outline"
+msgstr "रूपरेखा"
+
 msgid "Output"
 msgstr "आउटपुट"
 
@@ -3559,6 +3722,9 @@ msgstr ""
 
 msgid "PROBLEMS"
 msgstr "समस्याएँ"
+
+msgid "PROFIT LEVEL"
+msgstr ""
 
 msgid "PVT"
 msgstr ""
@@ -3674,9 +3840,6 @@ msgstr "प्रदर्शन"
 msgid "Periods"
 msgstr "अवधियाँ"
 
-msgid "Pick a new starting bar"
-msgstr "नया प्रारंभिक बार चुनें"
-
 #, message
 msgid "Pick at least one input to optimize."
 msgstr "ऑप्टिमाइज़ के लिए कम से कम एक इनपुट चुनें।"
@@ -3759,9 +3922,6 @@ msgstr "बाज़ार से पहले/बाद भाव रेखा"
 msgid "Precision"
 msgstr "परिशुद्धता"
 
-msgid "Press Enter for {0}"
-msgstr "{0} के लिए Enter दबाएँ"
-
 msgid "Press keys"
 msgstr "कुंजियाँ दबाएँ"
 
@@ -3837,6 +3997,9 @@ msgstr "लाभप्रद विंडो"
 msgid "Properties"
 msgstr "गुण"
 
+msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
+msgstr "न्यूयॉर्क फ़ेड द्वारा न्यूयॉर्क समय के अनुसार लगभग सुबह 9:00 बजे, पिछले कारोबारी दिन के लिए प्रकाशित।"
+
 msgid "Put the best inputs on the chart's strategy"
 msgstr "सर्वोत्तम इनपुट चार्ट की स्ट्रैटेजी पर लगाएँ"
 
@@ -3860,6 +4023,9 @@ msgstr "मात्रा"
 
 msgid "Quantity"
 msgstr "मात्रा"
+
+msgid "Quantity precision"
+msgstr ""
 
 msgid "Quarter"
 msgstr "तिमाही"
@@ -3931,6 +4097,9 @@ msgstr "यादृच्छिक"
 msgid "Range"
 msgstr "रेंज"
 
+msgid "Ranges"
+msgstr "सीमाएँ"
+
 msgid "Rank Correlation Index"
 msgstr "रैंक सहसंबंध सूचकांक"
 
@@ -3964,9 +4133,6 @@ msgstr "मौसमी रुझान पढ़ें"
 #, message
 msgid "Read {0}"
 msgstr "{0} पढ़ें"
-
-msgid "Real time"
-msgstr "रियल टाइम"
 
 msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
 msgstr "Upstox खाते से भारतीय रियल-टाइम भाव। upstox.com/developer पर ऐप बनाकर उसका एक्सेस टोकन पेस्ट करें (अगली सुबह तक चलता है)।"
@@ -4002,6 +4168,9 @@ msgstr "फिर करें"
 
 msgid "Refresh"
 msgstr "ताज़ा करें"
+
+msgid "Regular"
+msgstr "सामान्य"
 
 msgid "Rel volume"
 msgstr "सापेक्ष वॉल्यूम"
@@ -4090,6 +4259,9 @@ msgstr "बदलें"
 msgid "Replace and restart"
 msgstr "बदलकर फिर शुरू करें"
 
+msgid "Replace template?"
+msgstr "टेम्पलेट बदलें?"
+
 msgid "Replay"
 msgstr "रीप्ले"
 
@@ -4109,6 +4281,12 @@ msgstr "रीसेट"
 msgid "Reset account"
 msgstr "खाता रीसेट करें"
 
+msgid "Reset chart view"
+msgstr ""
+
+msgid "Reset levels"
+msgstr "स्तर रीसेट करें"
+
 msgid "Reset settings"
 msgstr "सेटिंग्स रीसेट करें"
 
@@ -4117,6 +4295,9 @@ msgstr "मुद्रा बदलने के लिए खाता री�
 
 msgid "Reset the chart view"
 msgstr "चार्ट दृश्य रीसेट करें"
+
+msgid "Reset to default"
+msgstr "डिफ़ॉल्ट पर रीसेट करें"
 
 msgid "Respect for the Aged Day"
 msgstr "वृद्ध सम्मान दिवस"
@@ -4175,11 +4356,11 @@ msgstr "दाएँ बार"
 msgid "Rises and falls"
 msgstr "उतार-चढ़ाव"
 
+msgid "Risk"
+msgstr ""
+
 msgid "Risk/performance ratios"
 msgstr "जोखिम/प्रदर्शन अनुपात"
-
-msgid "Risk/reward ratio: {rr}"
-msgstr "जोखिम/लाभ अनुपात: {rr}"
 
 msgid "Ruin at drawdown"
 msgstr "इस ड्रॉडाउन पर बर्बादी"
@@ -4220,9 +4401,6 @@ msgstr "सहेजे हुए"
 msgid "SCALE"
 msgstr "स्केल"
 
-msgid "SCRIPTS"
-msgstr "स्क्रिप्ट"
-
 msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: केवल IEX नहीं, सभी अमेरिकी एक्सचेंजों के भाव"
 
@@ -4262,6 +4440,9 @@ msgstr ""
 msgid "SMTP server"
 msgstr "SMTP सर्वर"
 
+msgid "STOP LEVEL"
+msgstr ""
+
 msgid "Same % scale"
 msgstr "समान % स्केल"
 
@@ -4273,6 +4454,9 @@ msgstr "शनिवार"
 
 msgid "Save"
 msgstr "सहेजें"
+
+msgid "Save Drawing Template As..."
+msgstr ""
 
 msgid "Save a snapshot"
 msgstr "स्नैपशॉट सहेजें"
@@ -4292,11 +4476,17 @@ msgstr "डिफ़ॉल्ट के रूप में सहेजें"
 msgid "Save chart template"
 msgstr "चार्ट टेम्पलेट सहेजें"
 
+msgid "Save drawing template"
+msgstr "ड्रॉइंग टेम्पलेट सहेजें"
+
 msgid "Save indicator template"
 msgstr "इंडिकेटर टेम्पलेट सहेजें"
 
 msgid "Save layout"
 msgstr "लेआउट सहेजें"
+
+msgid "Save template as"
+msgstr "टेम्पलेट इस नाम से सहेजें"
 
 msgid "Save the results as CSV"
 msgstr "परिणाम CSV में सहेजें"
@@ -4326,9 +4516,6 @@ msgstr "स्केल"
 
 msgid "Scales and lines"
 msgstr "स्केल और रेखाएँ"
-
-msgid "Scales text"
-msgstr "स्केल टेक्स्ट"
 
 msgid "Screener"
 msgstr "स्क्रीनर"
@@ -4459,6 +4646,9 @@ msgstr "सेटिंग्स"
 msgid "Settings → Export and import → Import → Receive"
 msgstr "सेटिंग्स → निर्यात और आयात → आयात → प्राप्त करें"
 
+msgid "Settings..."
+msgstr ""
+
 msgid "Shanghai"
 msgstr "शंघाई"
 
@@ -4507,6 +4697,9 @@ msgstr "POC दिखाएँ"
 msgid "Show Pearson's R"
 msgstr "पियर्सन R दिखाएँ"
 
+msgid "Show all (double-click)"
+msgstr "सब दिखाएँ (डबल-क्लिक)"
+
 msgid "Show favorite drawings toolbar"
 msgstr "पसंदीदा ड्रॉइंग टूलबार दिखाएँ"
 
@@ -4521,6 +4714,9 @@ msgstr "ऊपरी बार में दिखाएँ"
 
 msgid "Show labels"
 msgstr "लेबल दिखाएँ"
+
+msgid "Show on chart"
+msgstr ""
 
 msgid "Show on intervals"
 msgstr "इन अंतरालों पर दिखाएँ"
@@ -4729,8 +4925,8 @@ msgstr "स्थिति"
 msgid "Status line"
 msgstr "स्टेटस लाइन"
 
-msgid "Stay in drawing mode"
-msgstr "ड्रॉइंग मोड में रहें"
+msgid "Status line and scale text"
+msgstr "स्टेटस लाइन और स्केल टेक्स्ट"
 
 msgid "StdDev"
 msgstr "मानक विचलन"
@@ -4774,6 +4970,9 @@ msgstr "लॉन्ग स्टॉप"
 msgid "Stop Short"
 msgstr "शॉर्ट स्टॉप"
 
+msgid "Stop color"
+msgstr ""
+
 msgid "Stop limit"
 msgstr "स्टॉप लिमिट"
 
@@ -4786,9 +4985,6 @@ msgstr "स्टॉप भाव"
 msgid "Stop using as default"
 msgstr "डिफ़ॉल्ट से हटाएँ"
 
-msgid "Stop: {0} ({1})"
-msgstr "स्टॉप: {0} ({1})"
-
 msgid "Stopped"
 msgstr "रुका हुआ"
 
@@ -4797,6 +4993,9 @@ msgstr "रुका।"
 
 msgid "Stop|order"
 msgstr "स्टॉप"
+
+msgid "Strategy"
+msgstr "रणनीति"
 
 msgid "Strategy Lab"
 msgstr "स्ट्रैटेजी लैब"
@@ -4923,8 +5122,14 @@ msgstr "नाम बदलने से पहले इसकी स्क्�
 msgid "Take profit"
 msgstr "टेक प्रॉफ़िट"
 
-msgid "Target: {0} ({1})"
-msgstr "लक्ष्य: {0} ({1})"
+msgid "Target color"
+msgstr ""
+
+msgid "Target {lo}%"
+msgstr "लक्ष्य {lo}%"
+
+msgid "Target {lo}–{hi}%"
+msgstr "लक्ष्य {lo}–{hi}%"
 
 msgid "Teachers' Day"
 msgstr "शिक्षक दिवस"
@@ -4950,6 +5155,9 @@ msgstr "Telegram बॉट टोकन"
 msgid "Telegram chat id"
 msgstr "Telegram चैट आईडी"
 
+msgid "Template"
+msgstr "टेम्पलेट"
+
 msgid "Template  {0}"
 msgstr "टेम्पलेट  {0}"
 
@@ -4958,6 +5166,15 @@ msgstr "टेम्पलेट"
 
 msgid "Text"
 msgstr "टेक्स्ट"
+
+msgid "Text alignment"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Text style"
+msgstr ""
 
 msgid "Thanksgiving"
 msgstr "थैंक्सगिविंग"
@@ -4994,6 +5211,18 @@ msgstr "प्रति विंडो {0} संयोजन हैं, ग्
 #, message
 msgid "That's {combos} combinations, more than the grid's {MAX_GRID}. Narrow the ranges or use Random or Bayesian."
 msgstr "{combos} संयोजन हैं, ग्रिड की सीमा {MAX_GRID} से अधिक। रेंज घटाएँ या यादृच्छिक या बेज़ियन चुनें।"
+
+#, message
+msgid "The Fed funds rate is published once a day. Pick 1D or longer."
+msgstr "फ़ेड फ़ंड्स दर दिन में एक बार प्रकाशित होती है। 1D या उससे लंबा चुनें।"
+
+#, message
+msgid "The New York Fed sent no rates."
+msgstr "न्यूयॉर्क फ़ेड ने कोई दर नहीं भेजी।"
+
+#, message
+msgid "The New York Fed's rates didn't load."
+msgstr "न्यूयॉर्क फ़ेड की दरें लोड नहीं हुईं।"
 
 msgid "The account was reset."
 msgstr "खाता रीसेट हुआ।"
@@ -5084,11 +5313,17 @@ msgstr "इस बाज़ार की मुफ़्त ऑर्डर ब�
 msgid "There's no image or file on the clipboard."
 msgstr "क्लिपबोर्ड पर चित्र या फ़ाइल नहीं है।"
 
+msgid "Thickness"
+msgstr ""
+
 msgid "Thinking"
 msgstr "सोच रहा है"
 
 msgid "This device"
 msgstr "यह डिवाइस"
+
+msgid "This drawing and new ones go back to the standard style"
+msgstr "यह और नई ड्रॉइंग मानक शैली पर लौट आएँगी"
 
 msgid "This file has a Python script"
 msgstr "इस फ़ाइल में एक Python स्क्रिप्ट है"
@@ -5102,6 +5337,10 @@ msgstr "इस फ़ाइल में {0} Python स्क्रिप्ट 
 #, message
 msgid "This file was made by a newer version of Opentern. Update Opentern to import it."
 msgstr "यह फ़ाइल Opentern के नए संस्करण से बनी है। आयात के लिए Opentern अपडेट करें।"
+
+#, message
+msgid "This is a development copy: it doesn't update itself."
+msgstr "यह डेवलपमेंट कॉपी है: यह अपने आप अपडेट नहीं होती।"
 
 msgid "This is a library: import it from another script."
 msgstr "यह लाइब्रेरी है: दूसरी स्क्रिप्ट से आयात करें।"
@@ -5128,6 +5367,9 @@ msgstr "बदलने वाले इनपुट चुनें।"
 #, message
 msgid "Ticked members of {0}"
 msgstr "{0} के सदस्य चुने"
+
+msgid "Ticks"
+msgstr ""
 
 msgid "Tiles show the regular session. Hover one for its extended-hours price."
 msgstr "टाइल नियमित सत्र दिखाती हैं। विस्तारित घंटों का भाव देखने के लिए ऊपर ले जाएँ।"
@@ -5171,6 +5413,9 @@ msgstr "बहुत अधिक गलत कोड। फिर से शु
 msgid "Took a picture of the chart"
 msgstr "चार्ट का चित्र लिया"
 
+msgid "Top"
+msgstr ""
+
 msgid "Top 150"
 msgstr "शीर्ष 150"
 
@@ -5194,6 +5439,9 @@ msgstr "कुल ट्रेड"
 
 msgid "Trade #"
 msgstr "ट्रेड सं."
+
+msgid "Trade {0} · {1}"
+msgstr "ट्रेड {0} · {1}"
 
 msgid "Trades"
 msgstr "ट्रेड"
@@ -5275,6 +5523,9 @@ msgstr "संख्या टाइप करें"
 
 msgid "Type anywhere"
 msgstr "कहीं भी टाइप करें"
+
+msgid "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
+msgstr ""
 
 msgid "UO"
 msgstr ""
@@ -5738,6 +5989,9 @@ msgstr "वार्षिक"
 msgid "Yes, reset"
 msgstr "हाँ, रीसेट करें"
 
+msgid "Your Fib levels and drawing templates"
+msgstr "आपके Fib स्तर और ड्रॉइंग टेम्पलेट"
+
 msgid "Your address"
 msgstr "आपका पता"
 
@@ -5856,6 +6110,9 @@ msgstr ""
 msgid "open"
 msgstr "खुला"
 
+msgid "price, bar"
+msgstr ""
+
 msgid "sell"
 msgstr "बिक्री"
 
@@ -5881,9 +6138,6 @@ msgstr "SMA 50 से %"
 msgid "your other device"
 msgstr "आपका दूसरा डिवाइस"
 
-msgid "{0}\nEquity  {1}\nBuy & hold  {2}\nDrawdown  {3}"
-msgstr "{0}\nइक्विटी  {1}\nखरीदें और रखें  {2}\nड्रॉडाउन  {3}"
-
 msgid "{0}\nNo new price for {1}"
 msgstr "{0}\n{1} से नया भाव नहीं"
 
@@ -5908,14 +6162,14 @@ msgstr "{0}  चार्ट पर नहीं"
 msgid "{0}  On the chart"
 msgstr "{0}  चार्ट पर"
 
-msgid "{0}  Saving replaces the template with this name."
-msgstr "{0}  सहेजने पर इस नाम का टेम्पलेट बदल जाएगा।"
-
 msgid "{0}  Search symbols to add"
 msgstr "{0}  जोड़ने के लिए सिंबल खोजें"
 
 msgid "{0}  insert"
 msgstr "{0}  डालें"
+
+msgid "{0} ({1}% opacity)"
+msgstr ""
 
 msgid "{0} ({1})\n{bars} bars, {time}"
 msgstr "{0} ({1})\n{bars} बार, {time}"
@@ -5947,6 +6201,12 @@ msgstr "{0} प्रति"
 msgid "{0} days"
 msgstr "{0} दिन"
 
+msgid "{0} decimals"
+msgstr ""
+
+msgid "{0} drawings selected"
+msgstr ""
+
 msgid "{0} h {1} min"
 msgstr "{0} घं {1} मि"
 
@@ -5963,6 +6223,9 @@ msgstr "{0} इंस्टॉल नहीं है"
 
 msgid "{0} min"
 msgstr "{0} मिनट"
+
+msgid "{0} more trades"
+msgstr "{0} और ट्रेड"
 
 msgid "{0} per contract"
 msgstr "{0} प्रति कॉन्ट्रैक्ट"
@@ -6162,6 +6425,9 @@ msgstr "चार्ट के {n} बार पर {combos} संयोजन�
 
 msgid "{sign}{0} ({1}) {sign}{2}\n{nb} bars, {time}"
 msgstr "{sign}{0} ({1}) {sign}{2}\n{nb} बार, {time}"
+
+msgid "{sign}{n} bp"
+msgstr "{sign}{n} bp"
 
 msgid "{state} · {0} · fired {1}×"
 msgstr "{state} · {0} · {1} बार चला"
