@@ -15,7 +15,7 @@ use opentern_core::{Settings, Store, Symbol, Timeframe};
 use opentern_data::{Event, Hub, Request};
 use opentern_series::Meta;
 use opentern_series::study::Inputs;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::time::{Duration, Instant};
 
 /// Settings key for the symbols picked in symbol search.
@@ -142,6 +142,7 @@ pub struct App {
     pub(crate) python_notice: Option<crate::pywatch::PyWatch>,
     /// Per-tool default drawing styles ("Save as default" on the drawing bar).
     pub(crate) draw_styles: HashMap<Tool, DrawStyle>,
+    pending_draw_styles: HashSet<Tool>,
     /// The other charts of a multi-chart layout (`None` at the active
     /// chart's place; see `multi.rs`).
     pub slots: Vec<Option<crate::multi::Slot>>,
@@ -310,6 +311,7 @@ impl App {
             python_notice: None,
             egui_ctx: ctx.clone(),
             draw_styles: HashMap::new(),
+            pending_draw_styles: HashSet::new(),
             slots: vec![None],
             active: 0,
             multi: Default::default(),
@@ -843,10 +845,35 @@ impl App {
     // --------------------------------------------------------- drawings
 
     pub fn save_drawing_default(&mut self, tool: Tool, style: &DrawStyle) {
-        if let Ok(j) = serde_json::to_string(style)
-            && self.store.save_template("drawing", &tool.key(), &j).is_ok()
-        {
-            self.draw_styles.insert(tool, style.clone());
+        self.pending_draw_styles.remove(&tool);
+        let json = match serde_json::to_string(style) {
+            Ok(json) => json,
+            Err(e) => {
+                crate::diag::crumb(format!("couldn't encode drawing style: {e}"));
+                return;
+            }
+        };
+        if let Err(e) = self.store.save_template("drawing", &tool.key(), &json) {
+            crate::diag::crumb(format!("couldn't save drawing style: {e}"));
+            return;
+        }
+        self.draw_styles.insert(tool, style.clone());
+    }
+
+    pub(crate) fn update_drawing_default(&mut self, tool: Tool, style: &DrawStyle, persist_now: bool) {
+        self.draw_styles.insert(tool, style.clone());
+        if persist_now {
+            self.save_drawing_default(tool, style);
+        } else {
+            self.pending_draw_styles.insert(tool);
+        }
+    }
+
+    pub(crate) fn flush_pending_drawing_defaults(&mut self) {
+        for tool in std::mem::take(&mut self.pending_draw_styles) {
+            if let Some(style) = self.draw_styles.get(&tool).cloned() {
+                self.save_drawing_default(tool, &style);
+            }
         }
     }
 
@@ -1728,7 +1755,13 @@ impl App {
     /// TradingView's keys: start typing for symbol search, `/` for
     /// indicators, Alt+R to reset the chart.
     fn shortcuts(&mut self, ctx: &egui::Context) {
-        if self.modal.is_some() || ctx.egui_wants_keyboard_input() || self.editor.tree_has_keys(ctx) {
+        if self
+            .modal
+            .as_ref()
+            .is_some_and(|modal| !matches!(modal, crate::dialogs::Modal::Drawing(_)))
+            || ctx.egui_wants_keyboard_input()
+            || self.editor.tree_has_keys(ctx)
+        {
             return;
         }
         // Settings has the chart's place: Esc closes it, nothing else
@@ -2121,6 +2154,7 @@ impl App {
 impl App {
     /// What closing the window does, for tests (they can't build a Frame).
     pub(crate) fn on_exit_for_tests(&mut self) {
+        self.flush_pending_drawing_defaults();
         self.autosave(true);
         self.each_chart(|a| a.save_drawings(true));
     }
@@ -2180,6 +2214,7 @@ impl eframe::App for App {
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         // Stops any Claude Code sessions.
         self.claude.clients.clear();
+        self.flush_pending_drawing_defaults();
         self.autosave(true);
         self.each_chart(|a| a.save_drawings(true));
         self.updater.on_exit();

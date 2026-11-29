@@ -1121,9 +1121,6 @@ msgstr ""
 msgid "Commodity Channel Index"
 msgstr ""
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr ""
 
@@ -3536,6 +3533,9 @@ msgstr ""
 msgid "Open P&L"
 msgstr ""
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr ""
+
 msgid "Open chart"
 msgstr ""
 
@@ -4077,6 +4077,9 @@ msgid "Random"
 msgstr ""
 
 msgid "Range"
+msgstr ""
+
+msgid "Ranges"
 msgstr ""
 
 msgid "Rank Correlation Index"

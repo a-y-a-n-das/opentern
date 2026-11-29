@@ -1121,9 +1121,6 @@ msgstr "कमोडिटी"
 msgid "Commodity Channel Index"
 msgstr "कमोडिटी चैनल इंडेक्स (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "तुलना"
 
@@ -3536,6 +3533,9 @@ msgstr "स्थानीय नेटवर्क सेटिंग्स ख
 msgid "Open P&L"
 msgstr "खुला लाभ-हानि"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "खुला लाभ-हानि: {pnl}, मात्रा: {qty}\nजोखिम/लाभ अनुपात: {rr}"
+
 msgid "Open chart"
 msgstr "चार्ट खोलें"
 
@@ -4078,6 +4078,9 @@ msgstr "यादृच्छिक"
 
 msgid "Range"
 msgstr "रेंज"
+
+msgid "Ranges"
+msgstr "सीमाएँ"
 
 msgid "Rank Correlation Index"
 msgstr "रैंक सहसंबंध सूचकांक"

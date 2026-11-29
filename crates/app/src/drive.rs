@@ -358,6 +358,37 @@ mod tests {
     }
 
     #[test]
+    fn double_click_opens_non_modal_drawing_settings() {
+        let mut d = Driver::new("drawing-settings");
+        let first_anchor = d.at(0.35, 0.35);
+        let second_anchor = d.at(0.35, 0.65);
+        let first = d.at(0.6, 0.35);
+        let second = d.at(0.2, 0.65);
+        d.pick(Tool::HorizontalLine);
+        d.click(first_anchor);
+        d.pick(Tool::HorizontalLine);
+        d.click(second_anchor);
+        let ids: Vec<_> = d.app.chart.drawings.iter().map(|drawing| drawing.id).collect();
+        assert_eq!(ids.len(), 2);
+
+        d.pick(Tool::Cross);
+        d.click(first);
+        assert_eq!(
+            d.app.chart_ui.draw.selected,
+            Some(ids[0]),
+            "first click selects the drawing"
+        );
+        d.click(first);
+        assert!(matches!(d.app.modal, Some(crate::dialogs::Modal::Drawing(_))));
+        assert_eq!(d.app.chart_ui.draw.selected, Some(ids[0]));
+
+        d.click(second);
+        assert_eq!(d.app.chart_ui.draw.selected, Some(ids[1]), "chart remains interactive");
+        assert!(matches!(d.app.modal, Some(crate::dialogs::Modal::Drawing(_))));
+        assert_eq!(d.app.panics, 0);
+    }
+
+    #[test]
     fn the_plus_by_the_price_scale_adds_a_line_or_an_alert() {
         let mut d = Driver::new("price-plus");
         let main = d.app.chart_ui.main_rect;

@@ -1121,9 +1121,6 @@ msgstr "Matières premières"
 msgid "Commodity Channel Index"
 msgstr "Commodity Channel Index"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "Comparer"
 
@@ -3536,6 +3533,9 @@ msgstr "Ouvrir les réglages du réseau local"
 msgid "Open P&L"
 msgstr "P&L latent"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "P&L latent : {pnl}, Qté : {qty}\nRatio risque/rendement : {rr}"
+
 msgid "Open chart"
 msgstr "Ouvrir le graphique"
 
@@ -4078,6 +4078,9 @@ msgstr "Aléatoire"
 
 msgid "Range"
 msgstr "Plage"
+
+msgid "Ranges"
+msgstr "Plages"
 
 msgid "Rank Correlation Index"
 msgstr "Indice de corrélation des rangs"

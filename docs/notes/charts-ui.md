@@ -17,7 +17,19 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
 - **Drawing templates** (the bar's Template menu): named `DrawStyle`s per tool in
   `templates`, kind `drawing:<Tool::key()>` (`TemplateKind::Drawing`), apart from the
   starred style (kind `drawing`). Reset to default sets `DrawStyle::for_tool` and drops
-  the starred style; named ones stay. Export and import carry them with no extra code.
+  the starred style; named ones stay. The Template button is first after the bar's drag
+  handle. Applying a named template or changing a drawing's style also makes that style
+  the persisted default for the next drawing of that tool. Export and import carry them
+  with no extra code.
+- **Drawing settings** (`DrawingSettings`): double-click a visible drawing or use its
+  gear button to open a compact, draggable foreground panel. It is not a modal, so chart
+  interaction continues outside it; live edits preview on the chart and Cancel restores
+  settings while retaining canvas moves made with the panel open. Visibility ranges apply
+  to painting and hit-testing for seconds through months. Tick and range toggles are stored
+  for compatibility, but the chart has no tick- or range-based timeframe yet.
+- **Long/Short labels**: target and stop labels are each one centered line; the center
+  shows Open P&L and quantity above the risk/reward ratio. Open P&L uses the latest bar's
+  close and scales the position quantity by lot size and direction.
 - **The "+" by the price scale** (`plus_rect` in `chart/ui.rs`): at the pointer's height,
   inside the main pane against the scale; it takes the press like the paper tags (no
   drawing, no pan) and is hidden while a drawing tool is picked, a drawing is being
@@ -173,8 +185,9 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   rail button beside the theme switch opens it. Alt A / Alt S ignore Shift. Alt W puts the chart symbol at the end of the open list's top section (Ctrl W closes editor tabs, Cmd W windows on macOS).
 - Watchlists (`watchlists.rs`): `Item::{Section, Symbol}` (untagged JSON, so
   old symbol arrays load), `Watchlist::symbols()`; title button with a menu
-  (rename, add section, new list, delete), switcher circles, drag
-  to reorder, sections fold. Still `watch-sections` splits the starter list.
+  (rename, add section, new list, delete), switcher circles, drag to reorder
+  or move symbols between vertical sections in the active list, sections fold.
+  Horizontal list tabs remain. Still `watch-sections` splits the starter list.
 - Hotlists: `HotMarket::India` = NIFTY 50 via Yahoo spark (20 symbols a
   request), gainers and losers only (no volume), fetched only while open.
 - Update button: a ring fills with the download, then a restart icon. Still

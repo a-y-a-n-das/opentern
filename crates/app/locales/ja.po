@@ -1121,9 +1121,6 @@ msgstr "商品"
 msgid "Commodity Channel Index"
 msgstr "商品チャネル指数 (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "比較"
 
@@ -3536,6 +3533,9 @@ msgstr "ローカルネットワーク設定を開く"
 msgid "Open P&L"
 msgstr "評価損益"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "含み損益: {pnl}, 数量: {qty}\nリスクリワード比: {rr}"
+
 msgid "Open chart"
 msgstr "チャートを開く"
 
@@ -4077,6 +4077,9 @@ msgid "Random"
 msgstr "ランダム"
 
 msgid "Range"
+msgstr "範囲"
+
+msgid "Ranges"
 msgstr "範囲"
 
 msgid "Rank Correlation Index"

@@ -5,15 +5,19 @@
 ### New
 - **Resizable multi-chart layouts.** Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts.
 - **Upgraded drawing tools and Settings dialogs.** Drawing tools now match TradingView's feature depth:
-  - **Drawing Settings modal**: Double-clicking any drawing or clicking the gear icon on the floating toolbar opens a full settings dialog with Style, Text, Coordinates, Inputs, and Visibility tabs, live chart preview, and template presets.
+  - **Drawing Settings panel**: Double-clicking any drawing or clicking the gear icon on the floating toolbar opens a compact, draggable panel with Style, Text, Coordinates, Inputs, and Visibility tabs. The chart remains interactive while it is open.
   - **Trendline, Ray, and Extended lines**: Added inline text labels with custom text color, font sizes, and exact coordinate editing.
   - **Rectangle / Box**: 8 draggable handles (4 corners + 4 edge midpoints for single-dimension resizing), dashed middle line with customizable style/color, extend left/right options, and multi-line text with vertical (Inside/Top/Bottom) and horizontal (Left/Center/Right) alignments.
   - **Fibonacci Retracement**: 26 fully customizable levels with individual level checkboxes, custom ratios, colors, optional trendline, line extensions, and background opacity shading.
-  - **Long and Short Position tools**: Comprehensive position sizing engine supporting account size, currency, lot size, cash or percent risk, leverage, target/stop ticks and prices, and chart tags showing Target, Stop, Amount, Qty, and Risk/Reward ratio.
+  - **Long and Short Position tools**: Comprehensive position sizing engine supporting account size, currency, lot size, cash or percent risk, leverage, target/stop ticks and prices, and centered chart labels showing Target, Stop, Open P&L, Qty, and Risk/Reward ratio.
+  - **Drawing visibility**: Set minimum and maximum chart intervals for seconds through months, and toggle tick/range visibility for future chart interval support.
 - **Active alerts on chart**: Active alerts now render on the chart canvas as dashed amber lines with an alert badge on the price scale, draggable to adjust price levels, and an interactive hover pill displaying the alert label and a quick-delete trash button, matching TradingView.
 - **Compact Change interval popover**: Redesigned as a floating popover card over the chart with an info icon, keyboard shortcut guidance tooltip, and live interval name resolution (e.g., "1 minute", "4 hours").
 
 ### Changed
+- **Drawing templates are one click away** on the floating drawing bar, right
+  after its drag handle. Applying a template or editing a drawing's style makes
+  it the saved default for the next drawing of that tool.
 - **Drawing tools return to the cursor after each drawing.** Pick the tool again to place another.
 
 ### Fixed

@@ -1,14 +1,15 @@
-//! Drawing settings modal, matching TradingView: Style, Text, Coordinates,
-//! Inputs (for Long/Short position) and Visibility tabs, with live preview
-//! on the chart and Cancel to restore original state.
+//! Drawing settings panel: Style, Text, Coordinates, Inputs (for Long/Short
+//! position) and Visibility tabs, with live preview and Cancel to restore.
 
 use super::color::color_button;
 use super::{Done, form_row, frame};
 use crate::app::App;
-use crate::chart::draw::{DrawStyle, Drawing, PositionParams, TextHAlign, TextVAlign, Tool, default_fib_levels};
+use crate::chart::draw::{
+    DrawStyle, Drawing, PositionParams, TextHAlign, TextVAlign, Tool, VisibilityRange, default_fib_levels,
+};
 use crate::i18n::{tr, trf};
 use crate::theme::Theme;
-use egui::{Align, CornerRadius, Layout, Response, Ui, vec2};
+use egui::{Align, Color32, CornerRadius, Layout, Rect, Response, Sense, Stroke, Ui, pos2, vec2};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
@@ -25,6 +26,7 @@ pub struct DrawingSettings {
     pub orig: Drawing,
     pub drawing: Drawing,
     saved: bool,
+    remember_style: bool,
 }
 
 impl DrawingSettings {
@@ -41,6 +43,7 @@ impl DrawingSettings {
             orig: d.clone(),
             drawing: d,
             saved: false,
+            remember_style: false,
         })
     }
 
@@ -54,10 +57,18 @@ impl DrawingSettings {
     }
 
     pub fn show(&mut self, ui: &mut Ui, app: &mut App, t: &Theme) -> Done {
+        let was_saved = self.saved;
+        if let Some(current) = app.chart.drawings.iter().find(|drawing| drawing.id == self.id) {
+            if current.pts != self.drawing.pts {
+                self.orig.pts.clone_from(&current.pts);
+            }
+            self.drawing = current.clone();
+        }
         let title = tr(self.drawing.tool.name());
-        let width = 460.0;
+        let width = 420.0;
         let mut done = Done::Keep;
         let mut changed = false;
+        let mut cancelled = false;
 
         let closed = frame(ui, t, title, width, |ui| {
             // Build available tabs for this tool.
@@ -82,6 +93,7 @@ impl DrawingSettings {
                 .auto_shrink([false, false])
                 .show(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 6.0;
+                    let before_style = self.drawing.style.clone();
                     match self.tab {
                         Tab::Inputs => {
                             changed |= show_inputs_tab(ui, t, &mut self.drawing, app);
@@ -99,6 +111,7 @@ impl DrawingSettings {
                             changed |= show_visibility_tab(ui, t, &mut self.drawing);
                         }
                     }
+                    self.remember_style |= self.drawing.style != before_style;
                 });
 
             ui.add_space(8.0);
@@ -123,6 +136,7 @@ impl DrawingSettings {
                         if ui.button(tr("Apply Default Drawing Template")).clicked() {
                             self.drawing.style = DrawStyle::for_tool(self.drawing.tool);
                             changed = true;
+                            self.remember_style = true;
                             ui.close();
                         }
                         if !tpl_list.is_empty() {
@@ -132,6 +146,7 @@ impl DrawingSettings {
                                     if let Ok(st) = serde_json::from_str::<DrawStyle>(&tpl.json) {
                                         self.drawing.style = st;
                                         changed = true;
+                                        self.remember_style = true;
                                     }
                                     ui.close();
                                 }
@@ -147,6 +162,7 @@ impl DrawingSettings {
                     }
                     if ui.button(tr("Cancel")).clicked() {
                         self.cancel(app);
+                        cancelled = true;
                         done = Done::Close;
                     }
                 });
@@ -160,9 +176,15 @@ impl DrawingSettings {
         }
 
         // Live preview on chart as settings are changed.
-        if changed && let Some(d) = app.chart.drawings.iter_mut().find(|d| d.id == self.id) {
+        if changed
+            && !cancelled
+            && let Some(d) = app.chart.drawings.iter_mut().find(|d| d.id == self.id)
+        {
             *d = self.drawing.clone();
             app.chart.drawings_changed += 1;
+        }
+        if self.saved && self.remember_style && !was_saved {
+            app.save_drawing_default(self.drawing.tool, &self.drawing.style);
         }
 
         done
@@ -587,10 +609,6 @@ fn show_style_tab(ui: &mut Ui, t: &Theme, d: &mut Drawing) -> bool {
             changed |= crate::widgets::checkbox(ui, &mut params.show_price_labels, "").changed();
         });
 
-        form_row(ui, t, tr("Compact stats"), |ui| {
-            changed |= crate::widgets::checkbox(ui, &mut params.compact_stats, "").changed();
-        });
-
         form_row(ui, t, tr("Always show stats"), |ui| {
             changed |= crate::widgets::checkbox(ui, &mut params.always_show_stats, "").changed();
         });
@@ -737,6 +755,155 @@ fn show_visibility_tab(ui: &mut Ui, t: &Theme, d: &mut Drawing) -> bool {
             changed = true;
         }
     });
+    form_row(ui, t, tr("Ticks"), |ui| {
+        changed |= crate::widgets::checkbox(ui, &mut d.style.visibility.ticks, "").changed();
+    });
+
+    let visibility = &mut d.style.visibility;
+    changed |= visibility_range_row(ui, t, tr("Seconds"), &mut visibility.seconds, 59, "seconds");
+    changed |= visibility_range_row(ui, t, tr("Minutes"), &mut visibility.minutes, 59, "minutes");
+    changed |= visibility_range_row(ui, t, tr("Hours"), &mut visibility.hours, 24, "hours");
+    changed |= visibility_range_row(ui, t, tr("Days"), &mut visibility.days, 366, "days");
+    changed |= visibility_range_row(ui, t, tr("Weeks"), &mut visibility.weeks, 52, "weeks");
+    changed |= visibility_range_row(ui, t, tr("Months"), &mut visibility.months, 12, "months");
+    form_row(ui, t, tr("Ranges"), |ui| {
+        changed |= crate::widgets::checkbox(ui, &mut visibility.ranges, "").changed();
+    });
+    changed
+}
+
+fn visibility_range_row(
+    ui: &mut Ui,
+    t: &Theme,
+    label: &str,
+    range: &mut VisibilityRange,
+    limit: u32,
+    id: &str,
+) -> bool {
+    let mut changed = false;
+    form_row(ui, t, label, |ui| {
+        changed |= crate::widgets::checkbox(ui, &mut range.enabled, "").changed();
+        let old_min = range.min;
+        let old_max = range.max.min(limit);
+        let mut min = old_min.min(limit);
+        let mut max = old_max;
+        let field_width = 38.0;
+        changed |= ui
+            .add_sized(
+                vec2(field_width, 24.0),
+                egui::DragValue::new(&mut min).range(1..=limit).speed(1.0),
+            )
+            .changed();
+        if min != old_min {
+            range.min = min;
+            changed = true;
+        }
+        let slider_changed = visibility_range_slider(ui, t, id, &mut min, &mut max, limit);
+        if slider_changed {
+            if min != old_min {
+                range.min = min;
+            }
+            if max != old_max {
+                range.max = max;
+            }
+            changed = true;
+        }
+        changed |= ui
+            .add_sized(
+                vec2(field_width, 24.0),
+                egui::DragValue::new(&mut max).range(1..=limit).speed(1.0),
+            )
+            .changed();
+        if max != old_max {
+            range.max = max;
+            changed = true;
+        }
+        if range.min > range.max {
+            range.min = range.max;
+            changed = true;
+        }
+    });
+    changed
+}
+
+fn visibility_range_slider(ui: &mut Ui, t: &Theme, id: &str, min: &mut u32, max: &mut u32, limit: u32) -> bool {
+    let (rect, mut response) = ui.allocate_exact_size(vec2(76.0, 24.0), Sense::click_and_drag());
+    let track = Rect::from_min_max(
+        pos2(rect.left() + 6.0, rect.center().y - 2.0),
+        pos2(rect.right() - 6.0, rect.center().y + 2.0),
+    );
+    let x_for = |value: u32| track.left() + (value.saturating_sub(1) as f32 / (limit - 1) as f32) * track.width();
+    let value_for =
+        |x: f32| (1.0 + ((x - track.left()) / track.width()).clamp(0.0, 1.0) * (limit - 1) as f32).round() as u32;
+    let key = ui.id().with(("drawing-visibility-range", id));
+    let mut changed = false;
+    let mut selected = ui.data(|data| data.get_temp::<bool>(key));
+
+    if let Some(pointer) = response.interact_pointer_pos()
+        && (response.drag_started() || response.clicked())
+    {
+        let min_x = x_for(*min);
+        let max_x = x_for(*max);
+        let choose_max = if (min_x - max_x).abs() < 0.1 {
+            pointer.x >= rect.center().x
+        } else {
+            (pointer.x - max_x).abs() < (pointer.x - min_x).abs()
+        };
+        selected = Some(choose_max);
+        if response.drag_started() {
+            ui.data_mut(|data| data.insert_temp(key, choose_max));
+        }
+    }
+
+    if response.dragged()
+        && let (Some(is_max), Some(pointer)) = (selected, response.interact_pointer_pos())
+    {
+        let value = value_for(pointer.x);
+        if is_max {
+            let value = value.max(*min);
+            changed = value != *max;
+            *max = value;
+        } else {
+            let value = value.min(*max);
+            changed = value != *min;
+            *min = value;
+        }
+    }
+    if response.clicked()
+        && !response.dragged()
+        && let (Some(is_max), Some(pointer)) = (selected, response.interact_pointer_pos())
+    {
+        let value = value_for(pointer.x);
+        if is_max {
+            let value = value.max(*min);
+            changed = value != *max;
+            *max = value;
+        } else {
+            let value = value.min(*max);
+            changed = value != *min;
+            *min = value;
+        }
+    }
+    if response.drag_stopped() {
+        ui.data_mut(|data| data.remove::<bool>(key));
+    }
+    if changed {
+        response.mark_changed();
+    }
+
+    let painter = ui.painter();
+    painter.rect_filled(track, 2.0, t.border);
+    painter.rect_filled(
+        Rect::from_min_max(pos2(x_for(*min), track.top()), pos2(x_for(*max), track.bottom())),
+        2.0,
+        t.accent,
+    );
+    for value in [*min, *max] {
+        let center = pos2(x_for(value), track.center().y);
+        painter.circle_filled(center, 4.5, Color32::WHITE);
+        painter.circle_stroke(center, 4.5, Stroke::new(1.0, t.accent));
+    }
+    response.on_hover_cursor(egui::CursorIcon::ResizeHorizontal);
     changed
 }
 

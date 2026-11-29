@@ -1121,9 +1121,6 @@ msgstr "Commodities"
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de commodities (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "Comparar"
 
@@ -3536,6 +3533,9 @@ msgstr "Abrir ajustes de rede local"
 msgid "Open P&L"
 msgstr "L&P em aberto"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "P&L em aberto: {pnl}, Qtd.: {qty}\nRelação risco/retorno: {rr}"
+
 msgid "Open chart"
 msgstr "Abrir gráfico"
 
@@ -4078,6 +4078,9 @@ msgstr "Aleatória"
 
 msgid "Range"
 msgstr "Faixa"
+
+msgid "Ranges"
+msgstr "Intervalos"
 
 msgid "Rank Correlation Index"
 msgstr "Índice de correlação de postos"

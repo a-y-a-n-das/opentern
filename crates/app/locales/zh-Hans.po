@@ -1121,9 +1121,6 @@ msgstr "大宗商品"
 msgid "Commodity Channel Index"
 msgstr "商品通道指数 (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "对比"
 
@@ -3536,6 +3533,9 @@ msgstr "打开本地网络设置"
 msgid "Open P&L"
 msgstr "浮动盈亏"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "未实现盈亏：{pnl}，数量：{qty}\n风险回报比：{rr}"
+
 msgid "Open chart"
 msgstr "打开图表"
 
@@ -4077,6 +4077,9 @@ msgid "Random"
 msgstr "随机"
 
 msgid "Range"
+msgstr "范围"
+
+msgid "Ranges"
 msgstr "范围"
 
 msgid "Rank Correlation Index"

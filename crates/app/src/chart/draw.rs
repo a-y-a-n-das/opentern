@@ -10,7 +10,7 @@ use crate::icons::ph;
 use crate::theme;
 use egui::epaint::{PathShape, PathStroke};
 use egui::{Align2, Color32, CornerRadius, Painter, Pos2, Rect, Shape, Stroke, pos2, vec2};
-use opentern_core::Bar;
+use opentern_core::{Bar, Timeframe, Unit};
 use opentern_series::Rgba;
 use opentern_series::study::LineStyle;
 use serde::{Deserialize, Serialize};
@@ -560,7 +560,6 @@ pub struct PositionParams {
     pub risk_is_pct: bool,
     pub leverage: f64,
     pub qty_decimals: usize,
-    pub compact_stats: bool,
     pub always_show_stats: bool,
     pub show_price_labels: bool,
     pub text_size: u8,
@@ -581,7 +580,6 @@ impl Default for PositionParams {
             risk_is_pct: false,
             leverage: 1.0,
             qty_decimals: 2,
-            compact_stats: false,
             always_show_stats: true,
             show_price_labels: true,
             text_size: 11,
@@ -590,6 +588,93 @@ impl Default for PositionParams {
             stop_color: None,
             target_color: None,
             text_color: None,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct VisibilityRange {
+    pub enabled: bool,
+    pub min: u32,
+    pub max: u32,
+}
+
+impl VisibilityRange {
+    fn new(max: u32) -> Self {
+        Self {
+            enabled: true,
+            min: 1,
+            max,
+        }
+    }
+
+    fn contains(&self, value: u32) -> bool {
+        self.enabled && (self.min..=self.max).contains(&value)
+    }
+}
+
+impl Default for VisibilityRange {
+    fn default() -> Self {
+        Self::new(u32::MAX)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct DrawingVisibility {
+    pub ticks: bool,
+    pub seconds: VisibilityRange,
+    pub minutes: VisibilityRange,
+    pub hours: VisibilityRange,
+    pub days: VisibilityRange,
+    pub weeks: VisibilityRange,
+    pub months: VisibilityRange,
+    pub ranges: bool,
+}
+
+impl DrawingVisibility {
+    pub fn visible_on(&self, timeframe: Timeframe) -> bool {
+        let Timeframe { count, unit } = match timeframe {
+            Timeframe {
+                count,
+                unit: Unit::Second,
+            } if count >= 60 && count % 60 == 0 => Timeframe::new(count / 60, Unit::Minute),
+            Timeframe {
+                count,
+                unit: Unit::Minute,
+            } if count >= 60 && count % 60 == 0 => Timeframe::new(count / 60, Unit::Hour),
+            Timeframe {
+                count,
+                unit: Unit::Hour,
+            } if count >= 24 && count % 24 == 0 => Timeframe::new(count / 24, Unit::Day),
+            Timeframe { count, unit: Unit::Day } if count >= 7 && count % 7 == 0 => {
+                Timeframe::new(count / 7, Unit::Week)
+            }
+            timeframe => timeframe,
+        };
+        match unit {
+            Unit::Second => self.seconds.contains(count),
+            Unit::Minute => self.minutes.contains(count),
+            Unit::Hour => self.hours.contains(count),
+            Unit::Day => self.days.contains(count),
+            Unit::Week => self.weeks.contains(count),
+            Unit::Month => self.months.contains(count),
+        }
+    }
+}
+
+impl Default for DrawingVisibility {
+    fn default() -> Self {
+        DrawingVisibility {
+            ticks: true,
+            seconds: VisibilityRange::default(),
+            minutes: VisibilityRange::default(),
+            hours: VisibilityRange::default(),
+            days: VisibilityRange::default(),
+            weeks: VisibilityRange::default(),
+            months: VisibilityRange::default(),
+            ranges: true,
         }
     }
 }
@@ -623,6 +708,7 @@ pub struct DrawStyle {
     pub fib_one_color: Option<Rgba>,
     pub fib_background: bool,
     pub fib_opacity: u8,
+    pub visibility: DrawingVisibility,
     pub position_params: Option<PositionParams>,
 }
 
@@ -661,6 +747,7 @@ impl Default for DrawStyle {
             fib_one_color: None,
             fib_background: true,
             fib_opacity: 88,
+            visibility: DrawingVisibility::default(),
             position_params: None,
         }
     }
@@ -944,6 +1031,11 @@ fn position_parts(d: &Drawing, g: &Geo) -> Option<(f32, f32, f64, f64, f64)> {
     let x0 = g.tm.x(e.t);
     let x1 = g.tm.x(t.t).max(x0 + 4.0);
     Some((x0, x1, e.p, t.p, s.p))
+}
+
+fn position_open_pnl(tool: Tool, entry: f64, mark: f64, qty: f64, lot_size: f64) -> f64 {
+    let direction = if tool == Tool::LongPosition { 1.0 } else { -1.0 };
+    (mark - entry) * direction * qty * lot_size
 }
 
 /// Paints a drawing. `sel` draws its handles.
@@ -1344,6 +1436,8 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 };
                 let target_ticks = (target_dist / step).round() as i64;
                 let stop_ticks = (stop_dist / step).round() as i64;
+                let mark = g.tm.bars.last().map(|bar| bar.close).unwrap_or(e);
+                let open_pnl = position_open_pnl(d.tool, e, mark, qty, params.lot_size);
                 let text_c = params.text_color.map(c32).unwrap_or(Color32::WHITE);
                 let tc = Color32::from_rgb(8, 153, 129);
                 let sc = Color32::from_rgb(242, 54, 69);
@@ -1386,11 +1480,19 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 }
 
                 if params.always_show_stats {
-                    let mid_str = if params.compact_stats {
-                        format!("R/R: {rr:.2}")
+                    let pnl = if params.currency.is_empty() {
+                        format!("{:+.*}", g.decimals, open_pnl)
                     } else {
-                        format!("Qty: {:.*}\nRisk/reward ratio: {rr:.2}", params.qty_decimals, qty)
+                        format!("{:+.*} {}", g.decimals, open_pnl, params.currency)
                     };
+                    let quantity = format!("{:.*}", params.qty_decimals, qty);
+                    let ratio = format!("{rr:.2}");
+                    let mid_str = trf!(
+                        "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}",
+                        pnl = pnl,
+                        qty = quantity,
+                        rr = ratio
+                    );
                     label(
                         p,
                         pos2(cx, ye),
@@ -2216,6 +2318,39 @@ mod tests {
         assert_eq!(p.risk_val, 15.0);
         assert_eq!(p.currency, "USD");
         assert_eq!(p.qty_decimals, 2);
+    }
+
+    #[test]
+    fn position_visibility_defaults_to_all_and_filters_ranges() {
+        let mut visibility = DrawingVisibility::default();
+        assert!(visibility.visible_on(Timeframe::parse("1m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("60m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("1D").unwrap()));
+
+        visibility.minutes.min = 5;
+        visibility.minutes.max = 15;
+        assert!(!visibility.visible_on(Timeframe::parse("3m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("5m").unwrap()));
+        assert!(visibility.visible_on(Timeframe::parse("15m").unwrap()));
+        assert!(!visibility.visible_on(Timeframe::parse("30m").unwrap()));
+        visibility.minutes.enabled = false;
+        assert!(!visibility.visible_on(Timeframe::parse("5m").unwrap()));
+    }
+
+    #[test]
+    fn old_drawing_styles_default_to_all_timeframe_visibility() {
+        let old = r#"{"id":1,"tool":"TrendLine","pts":[{"t":0,"p":1.0},{"t":60000,"p":2.0}],
+            "style":{"color":0,"width":1,"line":"Solid","fill":0,"extend_left":false,
+            "extend_right":false,"font":14,"labels":true}}"#;
+        let drawing: Drawing = serde_json::from_str(old).unwrap();
+        assert!(drawing.style.visibility.visible_on(Timeframe::parse("1m").unwrap()));
+        assert!(drawing.style.visibility.visible_on(Timeframe::parse("1D").unwrap()));
+    }
+
+    #[test]
+    fn position_open_pnl_respects_side_and_lot_size() {
+        assert_eq!(position_open_pnl(Tool::LongPosition, 100.0, 110.0, 2.0, 5.0), 100.0);
+        assert_eq!(position_open_pnl(Tool::ShortPosition, 100.0, 110.0, 2.0, 5.0), -100.0);
     }
 
     /// Drawings saved before levels were editable keep TradingView's set;

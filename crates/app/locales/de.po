@@ -1121,9 +1121,6 @@ msgstr "Rohstoffe"
 msgid "Commodity Channel Index"
 msgstr "Commodity Channel Index"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "Vergleichen"
 
@@ -3536,6 +3533,9 @@ msgstr "Einstellungen für lokales Netzwerk öffnen"
 msgid "Open P&L"
 msgstr "Offene G&V"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "Offene G&V: {pnl}, Menge: {qty}\nChance-Risiko-Verhältnis: {rr}"
+
 msgid "Open chart"
 msgstr "Chart öffnen"
 
@@ -4078,6 +4078,9 @@ msgstr "Zufällig"
 
 msgid "Range"
 msgstr "Spanne"
+
+msgid "Ranges"
+msgstr "Bereiche"
 
 msgid "Rank Correlation Index"
 msgstr "Rank Correlation Index"

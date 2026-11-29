@@ -1121,9 +1121,6 @@ msgstr "Råvaror"
 msgid "Commodity Channel Index"
 msgstr "Råvarukanalindex (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "Jämför"
 
@@ -3536,6 +3533,9 @@ msgstr "Öppna inställningar för lokalt nätverk"
 msgid "Open P&L"
 msgstr "Öppet resultat"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "Öppet resultat: {pnl}, antal: {qty}\nRisk/reward-förhållande: {rr}"
+
 msgid "Open chart"
 msgstr "Öppna diagram"
 
@@ -4077,6 +4077,9 @@ msgid "Random"
 msgstr "Slumpmässig"
 
 msgid "Range"
+msgstr "Intervall"
+
+msgid "Ranges"
 msgstr "Intervall"
 
 msgid "Rank Correlation Index"

@@ -1121,9 +1121,6 @@ msgstr "Сырьё"
 msgid "Commodity Channel Index"
 msgstr "Индекс товарного канала (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "Сравнить"
 
@@ -3536,6 +3533,9 @@ msgstr "Открыть настройки локальной сети"
 msgid "Open P&L"
 msgstr "Открытая P&L"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "Открытый P&L: {pnl}, Кол-во: {qty}\nСоотношение риска и прибыли: {rr}"
+
 msgid "Open chart"
 msgstr "Открыть график"
 
@@ -4078,6 +4078,9 @@ msgstr "Случайный"
 
 msgid "Range"
 msgstr "Диапазон"
+
+msgid "Ranges"
+msgstr "Диапазоны"
 
 msgid "Rank Correlation Index"
 msgstr "Индекс ранговой корреляции"

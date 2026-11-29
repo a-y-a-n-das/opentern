@@ -24,6 +24,7 @@ pub struct DrawUi {
     pub box_select: Option<(Pos2, Pos2)>,
     pub hovered: Option<u64>,
     pub open_settings: Option<u64>,
+    last_click: Option<(f64, Pos2, u64)>,
     placing: Option<Drawing>,
     clicks: usize,
     drag: Option<(u64, Part, Anchor)>,
@@ -113,6 +114,9 @@ pub fn handle(
         a
     };
     let span = (y.hi - y.lo).abs();
+    if tools.tool != Tool::Cross {
+        du.last_click = None;
+    }
 
     // ---- the quick measure: the Measure tool, or Shift with the cross.
     // Click, then click (or drag); the next click clears it.
@@ -278,12 +282,40 @@ pub fn handle(
         if tools.hide_all {
             return None;
         }
-        chart
-            .drawings
-            .iter()
-            .rev()
-            .find_map(|d| draw::hit(d, &g, p).map(|part| (d.id, part, d.locked)))
+        chart.drawings.iter().rev().find_map(|d| {
+            (d.style.visibility.visible_on(chart.tf))
+                .then(|| draw::hit(d, &g, p).map(|part| (d.id, part, d.locked)))
+                .flatten()
+        })
     };
+    if tools.tool == Tool::Cross
+        && resp.clicked()
+        && let Some(pointer) = press.or(pointer)
+    {
+        let hit = hit_at(pointer);
+        if let Some((id, _, _)) = hit {
+            let now = ui.input(|input| input.time);
+            let (delay, distance) = ui.ctx().options(|options| {
+                (
+                    options.input_options.max_double_click_delay,
+                    options.input_options.max_click_dist,
+                )
+            });
+            let double_click = du.last_click.is_some_and(|(time, pos, prior_id)| {
+                prior_id == id && now - time <= delay && pos.distance(pointer) <= distance
+            });
+            if double_click {
+                du.selected = Some(id);
+                du.multi_selected.clear();
+                du.open_settings = Some(id);
+                du.last_click = None;
+                return true;
+            }
+            du.last_click = Some((now, pointer, id));
+        } else {
+            du.last_click = None;
+        }
+    }
     let hover = pointer.and_then(hit_at);
     du.hovered = hover.map(|h| h.0);
     if let Some((_, part, locked)) = hover {
@@ -438,6 +470,9 @@ pub fn paint(
     let p = painter.with_clip_rect(rect);
     if !tools.hide_all {
         for d in &chart.drawings {
+            if !d.style.visibility.visible_on(chart.tf) {
+                continue;
+            }
             let sel = du.selected == Some(d.id) || du.multi_selected.contains(&d.id) || du.hovered == Some(d.id);
             draw::paint(&p, d, &g, sel, bg);
         }

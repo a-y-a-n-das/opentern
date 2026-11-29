@@ -1121,9 +1121,6 @@ msgstr "Materias primas"
 msgid "Commodity Channel Index"
 msgstr "Índice de canal de materias primas (CCI)"
 
-msgid "Compact stats"
-msgstr ""
-
 msgid "Compare"
 msgstr "Comparar"
 
@@ -3536,6 +3533,9 @@ msgstr "Abrir ajustes de red local"
 msgid "Open P&L"
 msgstr "PyG abierta"
 
+msgid "Open P&L: {pnl}, Qty: {qty}\nRisk/reward ratio: {rr}"
+msgstr "P&L abierto: {pnl}, Cantidad: {qty}\nRelación riesgo/recompensa: {rr}"
+
 msgid "Open chart"
 msgstr "Abrir gráfico"
 
@@ -4078,6 +4078,9 @@ msgstr "Aleatoria"
 
 msgid "Range"
 msgstr "Rango"
+
+msgid "Ranges"
+msgstr "Rangos"
 
 msgid "Rank Correlation Index"
 msgstr "Índice de correlación de rangos"

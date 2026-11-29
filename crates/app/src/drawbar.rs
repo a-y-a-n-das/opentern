@@ -17,6 +17,9 @@ use opentern_series::study::LineStyle;
 
 impl App {
     pub(crate) fn drawing_bar(&mut self, ctx: &egui::Context) {
+        if !ctx.input(|i| i.pointer.any_down()) {
+            self.flush_pending_drawing_defaults();
+        }
         if self.modal.is_some() {
             return;
         }
@@ -192,6 +195,21 @@ impl App {
                                 pos_changed = true;
                             }
 
+                            let r = w::tool_button(ui, &t, ph::PALETTE, tr("Template"), false, BTN);
+                            self.still_open(ui, &r, "drawing-template");
+                            if r.clicked() {
+                                // The menu would sit over the levels panel.
+                                levels_open = false;
+                            }
+                            egui::Popup::menu(&r)
+                                .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                                .show(|ui| {
+                                    templates_menu(ui, &t, &templates, &mut template);
+                                    if template.is_some() {
+                                        ui.close();
+                                    }
+                                });
+
                             ui.label(
                                 egui::RichText::new(tr(d.tool.name()))
                                     .font(theme::medium(12.5))
@@ -320,20 +338,6 @@ impl App {
                                 ph::LOCK_SIMPLE_OPEN
                             };
                             toggle(ui, &mut edit.locked, lock, "");
-                            let r = w::tool_button(ui, &t, ph::PALETTE, tr("Template"), false, BTN);
-                            self.still_open(ui, &r, "drawing-template");
-                            if r.clicked() {
-                                // The menu would sit over the levels panel.
-                                levels_open = false;
-                            }
-                            egui::Popup::menu(&r)
-                                .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
-                                .show(|ui| {
-                                    templates_menu(ui, &t, &templates, &mut template);
-                                    if template.is_some() {
-                                        ui.close();
-                                    }
-                                });
                             if w::tool_button(
                                 ui,
                                 &t,
@@ -373,10 +377,14 @@ impl App {
         if save_default {
             self.save_drawing_default(d.tool, &edit.style);
         }
+        let mut reset_default = false;
         match template {
             Some(Pick::Save) => {
                 // Saved from this drawing as it now stands.
                 if edit != d {
+                    if edit.style != d.style {
+                        self.update_drawing_default(d.tool, &edit.style, !ctx.input(|i| i.pointer.any_down()));
+                    }
                     self.edit_drawing(id, |x| *x = edit.clone());
                 }
                 self.modal = Some(crate::dialogs::Modal::SaveTemplate {
@@ -387,17 +395,22 @@ impl App {
             }
             Some(Pick::Apply(name)) => {
                 if let Some(style) = self.drawing_template(d.tool, &name) {
-                    edit.style = style;
+                    edit.style = style.clone();
+                    self.save_drawing_default(d.tool, &style);
                 }
             }
             Some(Pick::Delete(name)) => self.delete_template(TemplateKind::Drawing(d.tool), &name),
             Some(Pick::Reset) => {
                 edit.style = DrawStyle::for_tool(d.tool);
                 self.reset_drawing_default(d.tool);
+                reset_default = true;
             }
             None => {}
         }
         if edit != d {
+            if edit.style != d.style && !reset_default {
+                self.update_drawing_default(d.tool, &edit.style, !ctx.input(|i| i.pointer.any_down()));
+            }
             self.edit_drawing(id, |x| *x = edit);
         }
     }
@@ -599,6 +612,35 @@ mod tests {
         d.app.chart.drawings.iter().find(|x| x.id == id).unwrap().style.clone()
     }
 
+    #[test]
+    fn editing_a_drawing_sets_the_next_one_as_default() {
+        let mut d = Driver::new("drawing-style-default");
+        d.pick(Tool::TrendLine);
+        d.click(d.at(0.3, 0.3));
+        d.click(d.at(0.6, 0.7));
+        let id = d.app.chart.drawings.last().expect("drawn").id;
+        d.app.chart_ui.draw.selected = Some(id);
+        d.frame(vec![]);
+
+        let width = d.text_rect("2px").expect("line width").center();
+        d.click(width);
+        let three = d.text_rect("3px").expect("3px option").center();
+        d.click(three);
+        assert_eq!(style(&d, id).width, 3);
+        assert_eq!(d.app.draw_styles.get(&Tool::TrendLine).unwrap().width, 3);
+
+        let dir = d.dir.clone();
+        d.app.on_exit_for_tests();
+        std::mem::forget(d);
+        let mut d = Driver::open(dir);
+        assert_eq!(d.app.draw_styles.get(&Tool::TrendLine).unwrap().width, 3);
+
+        d.pick(Tool::TrendLine);
+        d.click(d.at(0.25, 0.4));
+        d.click(d.at(0.55, 0.6));
+        assert_eq!(d.app.chart.drawings.last().unwrap().style.width, 3);
+    }
+
     /// Two styles saved for one Fib, applied back by name, kept across a
     /// restart; Reset to default brings back the standard style, also for
     /// new drawings.
@@ -646,13 +688,29 @@ mod tests {
         let item = d.text_rect("Swing").expect("listed").center();
         d.click(item);
         assert_eq!(style(&d, id), swing);
+        assert_eq!(d.app.draw_styles.get(&Tool::FibRetracement), Some(&swing));
+
+        d.pick(Tool::FibRetracement);
+        d.click(d.at(0.25, 0.35));
+        d.click(d.at(0.55, 0.65));
+        let next = d.app.chart.drawings.last().expect("next drawing");
+        let next_id = next.id;
+        assert_eq!(next.style, swing);
+
+        let dir = d.dir.clone();
+        d.app.on_exit_for_tests();
+        std::mem::forget(d);
+        let mut d = Driver::open(dir);
+        assert_eq!(d.app.draw_styles.get(&Tool::FibRetracement), Some(&swing));
+        d.app.chart_ui.draw.selected = Some(next_id);
+        d.frame(vec![]);
 
         // The star, then Reset to default: this one and new ones are standard.
         d.app.save_drawing_default(Tool::FibRetracement, &swing);
         open_templates(&mut d);
         let reset = d.text_rect(tr("Reset to default")).expect("Reset to default").center();
         d.click(reset);
-        assert_eq!(style(&d, id), DrawStyle::for_tool(Tool::FibRetracement));
+        assert_eq!(style(&d, next_id), DrawStyle::for_tool(Tool::FibRetracement));
         assert!(!d.app.draw_styles.contains_key(&Tool::FibRetracement));
         assert!(d.app.store.templates("drawing").is_empty());
 
