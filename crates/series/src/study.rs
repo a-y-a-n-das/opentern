@@ -536,6 +536,8 @@ pub struct Out {
     pub fills: Vec<u8>,
     /// A colour computed by a script (0xRRGGBBAA; 0 = use the palette).
     pub raw: Vec<u32>,
+    /// Optional per-bar text colour for shape plots.
+    pub text_colors: Vec<Option<u32>>,
     pub fill_raw: Vec<u32>,
     /// Background colour for this bar (`bgcolor`), 0 for none.
     pub bg: u32,
@@ -553,6 +555,7 @@ impl Out {
             colors: vec![0; plots],
             fills: vec![0; fills],
             raw: vec![0; plots],
+            text_colors: vec![None; plots],
             fill_raw: vec![0; fills],
             bg: 0,
             bar: 0,
@@ -565,6 +568,7 @@ impl Out {
         self.colors.fill(0);
         self.fills.fill(0);
         self.raw.fill(0);
+        self.text_colors.fill(None);
         self.fill_raw.fill(0);
         self.bg = 0;
         self.bar = 0;
@@ -614,6 +618,8 @@ pub struct Output {
     pub colors: Vec<Vec<u8>>,
     pub fills: Vec<Vec<u8>>,
     pub raw: Vec<Vec<u32>>,
+    /// Optional per-bar text colours for shape plots; other plots have no row.
+    pub text_colors: Vec<Option<Vec<Option<u32>>>>,
     pub fill_raw: Vec<Vec<u32>>,
     pub bg: Vec<u32>,
     pub bar: Vec<u32>,
@@ -623,6 +629,9 @@ impl Output {
     pub fn resize(&mut self, n: usize) {
         for r in &mut self.raw {
             r.resize(n, 0);
+        }
+        for r in self.text_colors.iter_mut().flatten() {
+            r.resize(n, None);
         }
         for r in &mut self.fill_raw {
             r.resize(n, 0);
@@ -663,6 +672,11 @@ impl Output {
         }
         for (p, v) in self.raw.iter_mut().zip(&o.raw) {
             p[i] = *v;
+        }
+        for (p, v) in self.text_colors.iter_mut().zip(&o.text_colors) {
+            if let Some(p) = p {
+                p[i] = *v;
+            }
         }
         for (p, v) in self.fill_raw.iter_mut().zip(&o.fill_raw) {
             p[i] = *v;
@@ -743,6 +757,11 @@ impl Instance {
                 colors: vec![Vec::new(); meta.plots.len()],
                 fills: vec![Vec::new(); meta.fills.len()],
                 raw: vec![Vec::new(); meta.plots.len()],
+                text_colors: meta
+                    .plots
+                    .iter()
+                    .map(|p| p.shape.as_ref().map(|_| Vec::new()))
+                    .collect(),
                 fill_raw: vec![Vec::new(); meta.fills.len()],
                 bg: Vec::new(),
                 bar: Vec::new(),
@@ -825,6 +844,7 @@ impl Instance {
         out.colors.resize(self.meta.plots.len(), Vec::new());
         out.fills.resize(self.meta.fills.len(), Vec::new());
         out.raw.resize(self.meta.plots.len(), Vec::new());
+        out.text_colors.resize(self.meta.plots.len(), None);
         out.fill_raw.resize(self.meta.fills.len(), Vec::new());
         self.out = out;
         self.out.resize(n);
@@ -850,6 +870,9 @@ impl Instance {
             v.clear();
         }
         for v in &mut self.out.raw {
+            v.clear();
+        }
+        for v in self.out.text_colors.iter_mut().flatten() {
             v.clear();
         }
         for v in &mut self.out.fill_raw {

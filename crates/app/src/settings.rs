@@ -538,7 +538,7 @@ impl App {
                             col,
                         );
                     }
-                    p.circle_filled(pos2(side.center().x, r.top() + 16.0), 5.0, th.accent);
+                    p.circle_filled(pos2(side.center().x, r.top() + 16.0), 5.0, t.accent);
                     p.text(
                         pos2(r.left() + 34.0, r.bottom() - 16.0),
                         Align2::LEFT_CENTER,
@@ -552,7 +552,7 @@ impl App {
                             Align2::CENTER_CENTER,
                             ph::CHECK_CIRCLE,
                             theme::regular(15.0),
-                            th.accent,
+                            t.accent,
                         );
                     }
                     let edge = if on {
@@ -571,6 +571,17 @@ impl App {
         if let Some(name) = pick {
             self.set_theme(ui.ctx(), name);
         }
+        ui.add_space(12.0);
+        crate::dialogs::section(ui, t, tr("Accent color"));
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
+            let mut accent = crate::chart::style::rgba(t.accent);
+            if crate::dialogs::color::color_button(ui, t, &mut accent) {
+                accent.0 = (accent.0 & 0xFFFF_FF00) | 0xFF;
+                self.set_accent(ui.ctx(), crate::chart::style::c32(accent));
+            }
+            ui.label(egui::RichText::new(format!("#{}", theme::accent_hex(t.accent))).color(t.text2));
+        });
         ui.add_space(12.0);
         crate::dialogs::section(ui, t, tr("Font"));
         ui.add_space(4.0);

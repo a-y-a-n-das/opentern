@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "प्राइस स्केल से अलर्ट या रेखा"
 
+msgid "Accent color"
+msgstr "एक्सेंट रंग"
+
 msgid "Alerts"
 msgstr "अलर्ट"
 
@@ -1099,6 +1102,27 @@ msgstr "टूलबार समेटें"
 
 msgid "Color"
 msgstr "रंग"
+
+msgid "Red"
+msgstr "लाल"
+
+msgid "Blue"
+msgstr "नीला"
+
+msgid "Green"
+msgstr "हरा"
+
+msgid "Yellow"
+msgstr "पीला"
+
+msgid "Orange"
+msgstr "नारंगी"
+
+msgid "Cyan"
+msgstr "सियान"
+
+msgid "Pink"
+msgstr "गुलाबी"
 
 msgid "Color bars based on previous close"
 msgstr "पिछले बंद भाव से बार रंगें"

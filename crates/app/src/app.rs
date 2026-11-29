@@ -43,6 +43,8 @@ pub struct App {
     pub last_tab: Tab,
     pub watchlists: Vec<crate::watchlists::Watchlist>,
     pub active_list: usize,
+    pub(crate) watchlist_tags: HashMap<String, crate::watchlists::TagColor>,
+    pub(crate) watchlist_tag_filter: Option<crate::watchlists::TagColor>,
     /// Last price and previous close per symbol id.
     pub quotes: HashMap<String, (f64, f64)>,
     /// When each symbol's quote last arrived (`watchlists::stale_quote`).
@@ -194,7 +196,14 @@ impl App {
             crate::sysfonts::start(move || wake.request_repaint());
         }
         crate::popups::install(ctx);
-        let theme = ThemeState::new(ctx, &store.settings().theme);
+        let accent = match store.value(theme::ACCENT_KEY) {
+            Some(value) => theme::parse_accent(&value).unwrap_or_else(|| {
+                crate::diag::crumb("couldn't read the saved accent color");
+                theme::DEFAULT_ACCENT
+            }),
+            None => theme::DEFAULT_ACCENT,
+        };
+        let theme = ThemeState::new_with_accent(ctx, &store.settings().theme, accent);
         let wake_ctx = ctx.clone();
         let hub = Hub::start(
             store.dir().join("cache"),
@@ -238,6 +247,7 @@ impl App {
             c
         };
         let (watchlists, active_list) = App::load_watchlists(&store);
+        let watchlist_tags = crate::watchlists::load_tags(&store);
         let paper = crate::paper::Paper::load(&store);
         let alerts = crate::alerts::Alerts::load(
             &store,
@@ -256,6 +266,8 @@ impl App {
             layout,
             watchlists,
             active_list,
+            watchlist_tags,
+            watchlist_tag_filter: None,
             quotes: HashMap::new(),
             quote_at: HashMap::new(),
             replaced_told: Default::default(),
@@ -364,7 +376,7 @@ impl App {
                 p => p.strip_prefix("theme:"),
             });
             if let Some(name) = name {
-                app.theme = crate::theme::ThemeState::new(ctx, name);
+                app.theme = crate::theme::ThemeState::new_with_accent(ctx, name, app.theme.current.accent);
             }
         }
         app
@@ -787,6 +799,14 @@ impl App {
         };
         if let Err(e) = self.store.set_settings(s) {
             crate::diag::crumb(format!("couldn't save theme: {e}"));
+        }
+    }
+
+    pub fn set_accent(&mut self, ctx: &egui::Context, accent: egui::Color32) {
+        self.theme.set_accent(ctx, accent);
+        let value = theme::accent_hex(accent);
+        if let Err(e) = self.store.set_value(theme::ACCENT_KEY, &value) {
+            crate::diag::crumb(format!("couldn't save accent color: {e}"));
         }
     }
 

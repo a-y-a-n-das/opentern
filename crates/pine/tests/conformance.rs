@@ -347,6 +347,7 @@ fn timing_step_overhead() {
                 colors: vec![0; n],
                 fills: vec![],
                 raw: vec![0; n],
+                text_colors: vec![None; n],
                 fill_raw: vec![],
                 bg: 0,
                 bar: 0,

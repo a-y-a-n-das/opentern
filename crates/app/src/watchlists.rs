@@ -5,7 +5,7 @@
 //! headers (older lists, plain symbol arrays, still load).
 
 use crate::app::App;
-use crate::i18n::{msg, tr, trf};
+use crate::i18n::{msg, nt, tr, trf};
 use crate::icons::ph;
 use crate::motion;
 use crate::theme::{self, Theme};
@@ -13,6 +13,68 @@ use egui::{Align, Align2, CornerRadius, Layout, Rect, Sense, Stroke, Ui, pos2, v
 use opentern_core::Symbol;
 use opentern_data::Request;
 use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, HashSet};
+
+const TAGS_KEY: &str = "watchlist_tags";
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum TagColor {
+    Red,
+    Blue,
+    Green,
+    Yellow,
+    Orange,
+    Cyan,
+    Pink,
+}
+
+impl TagColor {
+    const ALL: [TagColor; 7] = [
+        TagColor::Red,
+        TagColor::Blue,
+        TagColor::Green,
+        TagColor::Yellow,
+        TagColor::Orange,
+        TagColor::Cyan,
+        TagColor::Pink,
+    ];
+
+    fn name(self) -> &'static str {
+        match self {
+            TagColor::Red => nt!("Red"),
+            TagColor::Blue => nt!("Blue"),
+            TagColor::Green => nt!("Green"),
+            TagColor::Yellow => nt!("Yellow"),
+            TagColor::Orange => nt!("Orange"),
+            TagColor::Cyan => nt!("Cyan"),
+            TagColor::Pink => nt!("Pink"),
+        }
+    }
+
+    fn color(self) -> egui::Color32 {
+        let hex = match self {
+            TagColor::Red => 0xF23645,
+            TagColor::Blue => 0x2962FF,
+            TagColor::Green => 0x4CAF50,
+            TagColor::Yellow => 0xFFEB3B,
+            TagColor::Orange => 0xFF9800,
+            TagColor::Cyan => 0x00BCD4,
+            TagColor::Pink => 0xE91E63,
+        };
+        egui::Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8)
+    }
+}
+
+pub(crate) fn load_tags(store: &opentern_core::Store) -> HashMap<String, TagColor> {
+    match store.value(TAGS_KEY) {
+        Some(json) => serde_json::from_str(&json).unwrap_or_else(|e| {
+            crate::diag::crumb(format!("couldn't read watchlist tags: {e}"));
+            HashMap::new()
+        }),
+        None => HashMap::new(),
+    }
+}
 
 /// One row of a list: a section header or a symbol.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -68,6 +130,7 @@ enum SortBy {
 enum Act {
     Pick(Symbol),
     Remove(usize),
+    SetTag(String, Option<TagColor>),
     ToTop(usize),
     /// Move item `from` to just after the section header at `to` (or the
     /// top when `None`).
@@ -140,6 +203,36 @@ impl App {
         self.subscribe_quotes();
     }
 
+    fn save_watchlist_tags(&mut self) {
+        match serde_json::to_string(&self.watchlist_tags) {
+            Ok(json) => {
+                if let Err(e) = self.store.set_value(TAGS_KEY, &json) {
+                    crate::diag::crumb(format!("couldn't save watchlist tags: {e}"));
+                }
+            }
+            Err(e) => crate::diag::crumb(format!("couldn't encode watchlist tags: {e}")),
+        }
+    }
+
+    fn tagged_symbols(&self, color: TagColor) -> Vec<Symbol> {
+        let mut seen = HashSet::new();
+        self.watchlists
+            .iter()
+            .flat_map(Watchlist::symbols)
+            .filter(|s| self.watchlist_tags.get(&s.id) == Some(&color) && seen.insert(s.id.clone()))
+            .collect()
+    }
+
+    fn tag_colors(&self) -> Vec<(TagColor, usize)> {
+        TagColor::ALL
+            .into_iter()
+            .filter_map(|color| {
+                let count = self.tagged_symbols(color).len();
+                (count > 0).then_some((color, count))
+            })
+            .collect()
+    }
+
     /// A crypto pair its exchange stopped trading carries on where the coin
     /// still trades (`hub::successor`): watchlists, charts and price alerts
     /// move to the new pair, and a notification says so once.
@@ -177,6 +270,15 @@ impl App {
                     lists = true;
                 }
             }
+        }
+        let tags_changed = if let Some(tag) = self.watchlist_tags.remove(&from.id) {
+            self.watchlist_tags.entry(to.id.clone()).or_insert(tag);
+            true
+        } else {
+            false
+        };
+        if tags_changed {
+            self.save_watchlist_tags();
         }
         let mut charts = false;
         let slots = self.slots.iter_mut().flatten().map(|s| &mut s.chart);
@@ -232,6 +334,7 @@ impl App {
     /// prices).
     pub(crate) fn subscribe_quotes(&mut self) {
         let mut symbols = self.watchlist();
+        symbols.extend(TagColor::ALL.into_iter().flat_map(|color| self.tagged_symbols(color)));
         let charted: Vec<Symbol> = std::iter::once(&self.chart)
             .chain(self.slots.iter().flatten().map(|s| &s.chart))
             .map(|c| c.symbol.clone())
@@ -539,17 +642,20 @@ impl App {
     }
 
     /// The lists by name on one line that scrolls sideways (the wheel
-    /// scrolls it too), the open one lit and kept in view, and a + for a new
-    /// one. Hidden while there's only one list (its + is in the menu).
+    /// scrolls it too), with color-tag filters after the list tabs.
     fn watchlist_switcher(&mut self, ui: &mut Ui, t: &Theme) {
-        let mut switch = None;
-        let mut new = false;
-        if self.watchlists.len() < 2 {
+        let colors = self.tag_colors();
+        if self.watchlists.len() < 2 && colors.is_empty() {
             return;
         }
+        let mut switch = None;
+        let mut filter = None;
+        let mut new = false;
         let seen_id = state_id("switcher-seen");
         let seen: Option<usize> = ui.data(|d| d.get_temp(seen_id));
         let reveal = seen != Some(self.active_list);
+        let seen_tag_id = state_id("switcher-seen-tag");
+        let seen_tag: Option<TagColor> = ui.data(|d| d.get_temp(seen_tag_id));
         egui::ScrollArea::horizontal()
             .id_salt("watchlist-switcher")
             .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
@@ -557,10 +663,10 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing = vec2(4.0, 0.0);
                     for (k, l) in self.watchlists.iter().enumerate() {
-                        let on = k == self.active_list;
+                        let on = self.watchlist_tag_filter.is_none() && k == self.active_list;
                         let tip = trf!("{} · {} symbols", l.name, l.symbols().len());
                         let r = list_tab(ui, t, &l.name, on).on_hover_text(tip);
-                        if on && reveal {
+                        if on && reveal && self.watchlist_tag_filter.is_none() {
                             r.scroll_to_me(Some(Align::Center));
                         }
                         if r.clicked() && !on {
@@ -570,15 +676,32 @@ impl App {
                     if list_tab(ui, t, ph::PLUS, false).clicked() {
                         new = true;
                     }
+                    for (color, count) in &colors {
+                        let on = self.watchlist_tag_filter == Some(*color);
+                        let tip = trf!("{} · {} symbols", tr(color.name()), count);
+                        let r = tag_tab(ui, t, *color, on).on_hover_text(tip);
+                        if on && seen_tag != Some(*color) {
+                            r.scroll_to_me(Some(Align::Center));
+                        }
+                        if r.clicked() && !on {
+                            filter = Some(*color);
+                        }
+                    }
                 });
             });
         ui.data_mut(|d| d.insert_temp(seen_id, self.active_list));
+        ui.data_mut(|d| d.insert_temp(seen_tag_id, self.watchlist_tag_filter));
         if let Some(k) = switch {
             self.active_list = k;
+            self.watchlist_tag_filter = None;
             ui.data_mut(|d| d.insert_temp::<Option<String>>(state_id("rename"), None));
             self.save_watchlists();
         }
+        if let Some(color) = filter {
+            self.watchlist_tag_filter = Some(color);
+        }
         if new {
+            self.watchlist_tag_filter = None;
             self.new_watchlist(ui.ctx());
         }
     }
@@ -602,6 +725,11 @@ impl App {
 
     fn watchlist_rows(&mut self, ui: &mut Ui, t: &Theme) {
         let list = self.watchlists[self.active_list].clone();
+        let tag_filter = self.watchlist_tag_filter;
+        let rows: Vec<Item> = tag_filter.map_or_else(
+            || list.items.clone(),
+            |color| self.tagged_symbols(color).into_iter().map(Item::Symbol).collect(),
+        );
         let now_ms = jiff::Timestamp::now().as_millisecond();
         if !self.demo && !self.quotes.is_empty() {
             // A stalled feed sends nothing that would repaint.
@@ -641,7 +769,13 @@ impl App {
                 .size()
                 .x
         };
-        let symbols = list.symbols();
+        let symbols: Vec<_> = rows
+            .iter()
+            .filter_map(|item| match item {
+                Item::Symbol(s) => Some(s.clone()),
+                Item::Section { .. } => None,
+            })
+            .collect();
         let chg_w = symbols
             .iter()
             .map(|s| width_of(&price(s).1, ui))
@@ -675,23 +809,30 @@ impl App {
             resp.clicked()
         };
         let mut sort = None;
-        if header(ui, cols.left() + 4.0, Align2::LEFT_CENTER, tr("Symbol"), "h-sym") {
+        let sort_symbol = header(ui, cols.left() + 4.0, Align2::LEFT_CENTER, tr("Symbol"), "h-sym");
+        if tag_filter.is_none() && sort_symbol {
             sort = Some(SortBy::Symbol);
         }
-        if header(ui, col_last, Align2::RIGHT_CENTER, tr("Last"), "h-last") {
+        let sort_last = header(ui, col_last, Align2::RIGHT_CENTER, tr("Last"), "h-last");
+        if tag_filter.is_none() && sort_last {
             sort = Some(SortBy::Last);
         }
-        if header(ui, col_chg, Align2::RIGHT_CENTER, tr("Chg%"), "h-chg") {
+        let sort_change = header(ui, col_chg, Align2::RIGHT_CENTER, tr("Chg%"), "h-chg");
+        if tag_filter.is_none() && sort_change {
             sort = Some(SortBy::Change);
         }
         if let Some(by) = sort {
             self.sort_watchlist(by);
         }
 
-        if list.items.is_empty() {
+        if rows.is_empty() {
             crate::widgets::empty_state(ui, t, ph::LIST_PLUS, tr("An empty list"));
         }
-        let sections = list.sections();
+        let sections = if tag_filter.is_some() {
+            Vec::new()
+        } else {
+            list.sections()
+        };
         let drag_id = state_id("drag");
         let section_edit_id = state_id("section-rename");
         let mut section_edit: Option<(usize, String)> = ui.data(|d| d.get_temp(section_edit_id)).flatten();
@@ -700,12 +841,16 @@ impl App {
         let mut slots: Vec<(usize, Rect)> = Vec::new();
         let mut hidden = false;
         egui::ScrollArea::vertical().id_salt("watchlist-rows").show(ui, |ui| {
-            for (k, item) in list.items.iter().enumerate() {
+            for (k, item) in rows.iter().enumerate() {
                 match item {
                     Item::Section { section, collapsed } => {
                         hidden = *collapsed;
-                        let (rect, resp) =
-                            ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click_and_drag());
+                        let sense = if tag_filter.is_some() {
+                            Sense::click()
+                        } else {
+                            Sense::click_and_drag()
+                        };
+                        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), sense);
                         slots.push((k, rect));
                         if let Some((at, text)) = section_edit.as_mut().filter(|(at, _)| *at == k) {
                             let r = ui.put(
@@ -747,7 +892,7 @@ impl App {
                         if resp.double_clicked() {
                             section_edit = Some((k, section.clone()));
                         }
-                        if resp.drag_started() {
+                        if tag_filter.is_none() && resp.drag_started() {
                             ui.data_mut(|d| d.insert_temp(drag_id, Some(k)));
                         }
                         resp.on_hover_cursor(egui::CursorIcon::PointingHand).context_menu(|ui| {
@@ -802,15 +947,19 @@ impl App {
                         ui.data_mut(|d| d.insert_temp(right_id, rect.right()));
                         let name_font = theme::medium(13.0);
                         self.logos.paint(p, t, s, pos2(rect.left() + 15.0, y), 9.0);
-                        let room = name_right - rect.left() - 30.0;
+                        let tag_color = self.watchlist_tags.get(&s.id).copied();
+                        let room = name_right - rect.left() - 30.0 - if tag_color.is_some() { 9.0 } else { 0.0 };
                         let name = crate::format::elide_to(p, s.ticker(), &name_font, room);
-                        p.text(
+                        let name_rect = p.text(
                             pos2(rect.left() + 30.0, y),
                             Align2::LEFT_CENTER,
                             name,
                             name_font,
                             if active { t.accent } else { t.text },
                         );
+                        if let Some(color) = tag_color {
+                            p.circle_filled(pos2(name_rect.right() + 5.0, y), 3.0, color.color());
+                        }
                         p.text(
                             pos2(col_last, y),
                             Align2::RIGHT_CENTER,
@@ -818,7 +967,7 @@ impl App {
                             theme::regular(13.0),
                             if stale.is_some() { t.text3 } else { t.text },
                         );
-                        if inside {
+                        if inside && tag_filter.is_none() {
                             let x = Rect::from_center_size(pos2(rect.right() - 12.0, y), vec2(20.0, 20.0));
                             let xr = ui.interact(x, resp.id.with("x"), Sense::click());
                             let c = motion::with_alpha(motion::lerp_color(t.text3, t.neg, motion::hover(&xr)), hov);
@@ -850,45 +999,64 @@ impl App {
                                 acts.push(Act::Pick(s.clone()));
                                 ui.close();
                             }
-                            if w(ui, t, Some(ph::ARROW_LINE_UP), tr("Move to top"), "", false).clicked() {
-                                acts.push(Act::ToTop(k));
-                                ui.close();
-                            }
-                            if !sections.is_empty() {
-                                ui.menu_button(
-                                    egui::RichText::new(trf!("{}   Move to section", ph::ROWS)).size(13.5),
-                                    |ui| {
-                                        ui.set_min_width(180.0);
-                                        for (at, name) in &sections {
-                                            if crate::widgets::menu_item(ui, t, None, name, "", false).clicked() {
-                                                acts.push(Act::ToSection(k, Some(*at)));
-                                                ui.close();
-                                            }
-                                        }
-                                        if crate::widgets::menu_item(ui, t, None, tr("No section"), "", false).clicked()
-                                        {
-                                            acts.push(Act::ToSection(k, None));
+                            ui.menu_button(egui::RichText::new(tr("Color")).size(13.5), |ui| {
+                                ui.horizontal(|ui| {
+                                    for color in TagColor::ALL {
+                                        if tag_swatch(ui, t, color, tag_color == Some(color)).clicked() {
+                                            acts.push(Act::SetTag(s.id.clone(), Some(color)));
                                             ui.close();
                                         }
-                                    },
-                                );
-                            }
-                            if w(ui, t, Some(ph::ROWS), tr("Add section"), "", false).clicked() {
-                                acts.push(Act::AddSection);
-                                ui.close();
-                            }
-                            if crate::widgets::menu_danger(ui, t, Some(ph::TRASH), tr("Remove from watchlist"))
-                                .clicked()
-                            {
-                                acts.push(Act::Remove(k));
-                                ui.close();
+                                    }
+                                });
+                                if tag_color.is_some() && w(ui, t, Some(ph::X), tr("Remove"), "", false).clicked() {
+                                    acts.push(Act::SetTag(s.id.clone(), None));
+                                    ui.close();
+                                }
+                            });
+                            if tag_filter.is_none() {
+                                if w(ui, t, Some(ph::ARROW_LINE_UP), tr("Move to top"), "", false).clicked() {
+                                    acts.push(Act::ToTop(k));
+                                    ui.close();
+                                }
+                                if !sections.is_empty() {
+                                    ui.menu_button(
+                                        egui::RichText::new(trf!("{}   Move to section", ph::ROWS)).size(13.5),
+                                        |ui| {
+                                            ui.set_min_width(180.0);
+                                            for (at, name) in &sections {
+                                                if crate::widgets::menu_item(ui, t, None, name, "", false).clicked() {
+                                                    acts.push(Act::ToSection(k, Some(*at)));
+                                                    ui.close();
+                                                }
+                                            }
+                                            if crate::widgets::menu_item(ui, t, None, tr("No section"), "", false)
+                                                .clicked()
+                                            {
+                                                acts.push(Act::ToSection(k, None));
+                                                ui.close();
+                                            }
+                                        },
+                                    );
+                                }
+                                if w(ui, t, Some(ph::ROWS), tr("Add section"), "", false).clicked() {
+                                    acts.push(Act::AddSection);
+                                    ui.close();
+                                }
+                                if crate::widgets::menu_danger(ui, t, Some(ph::TRASH), tr("Remove from watchlist"))
+                                    .clicked()
+                                {
+                                    acts.push(Act::Remove(k));
+                                    ui.close();
+                                }
                             }
                         });
                     }
                 }
             }
             // While dragging: a line where the row will land; dropping moves it.
-            if let Some(from) = dragging {
+            if tag_filter.is_none()
+                && let Some(from) = dragging
+            {
                 let y = ui.input(|i| i.pointer.interact_pos().map(|p| p.y));
                 if let Some(y) = y {
                     let slot = slots
@@ -917,6 +1085,7 @@ impl App {
         });
 
         let mut changed = false;
+        let mut tags_changed = false;
         for a in acts {
             let items = &mut self.watchlists[self.active_list].items;
             match a {
@@ -924,6 +1093,19 @@ impl App {
                 Act::Remove(k) => {
                     items.remove(k);
                     changed = true;
+                }
+                Act::SetTag(id, tag) => {
+                    if self.watchlist_tags.get(&id).copied() != tag {
+                        if let Some(color) = tag {
+                            self.watchlist_tags.insert(id, color);
+                        } else {
+                            self.watchlist_tags.remove(&id);
+                        }
+                        tags_changed = true;
+                        if tag_filter.is_some() {
+                            self.watchlist_tag_filter = tag;
+                        }
+                    }
                 }
                 Act::ToTop(k) => {
                     let it = items.remove(k);
@@ -978,7 +1160,17 @@ impl App {
                 }
             }
         }
+        if self
+            .watchlist_tag_filter
+            .is_some_and(|color| self.tagged_symbols(color).is_empty())
+        {
+            self.watchlist_tag_filter = None;
+        }
         ui.data_mut(|d| d.insert_temp(section_edit_id, section_edit));
+        if tags_changed {
+            self.save_watchlist_tags();
+            self.subscribe_quotes();
+        }
         if changed {
             self.save_watchlists();
         }
@@ -1047,6 +1239,55 @@ fn list_tab(ui: &mut Ui, t: &Theme, text: &str, on: bool) -> egui::Response {
         c,
     );
     resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
+fn tag_tab(ui: &mut Ui, t: &Theme, color: TagColor, on: bool) -> egui::Response {
+    let label = tr(color.name());
+    let galley = ui
+        .painter()
+        .layout_no_wrap(label.to_owned(), theme::medium(12.5), t.text);
+    let width = (galley.size().x + 32.0).min(100.0);
+    let (rect, resp) = ui.allocate_exact_size(vec2(width, 26.0), Sense::click());
+    let hover = motion::toggle(ui.ctx(), resp.id.with("h"), resp.hovered(), motion::MICRO);
+    let on_k = motion::toggle(ui.ctx(), resp.id.with("on"), on, motion::MICRO);
+    let p = ui.painter();
+    p.rect_filled(
+        rect,
+        CornerRadius::same(7),
+        motion::with_alpha(t.hover_wash(), hover * (1.0 - on_k)),
+    );
+    if on_k > 0.0 {
+        p.rect(
+            rect,
+            CornerRadius::same(7),
+            motion::with_alpha(color.color(), 0.12 * on_k),
+            Stroke::new(1.0, motion::with_alpha(color.color(), on_k)),
+            egui::StrokeKind::Inside,
+        );
+    }
+    p.circle_filled(pos2(rect.left() + 11.0, rect.center().y), 5.0, color.color());
+    p.text(
+        pos2(rect.left() + 21.0, rect.center().y),
+        Align2::LEFT_CENTER,
+        label,
+        theme::medium(12.5),
+        t.text,
+    );
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
+fn tag_swatch(ui: &mut Ui, t: &Theme, color: TagColor, selected: bool) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
+    let p = ui.painter();
+    let center = rect.center();
+    p.circle_filled(center, 6.5, color.color());
+    p.circle_stroke(
+        center,
+        if selected { 8.5 } else { 7.5 },
+        Stroke::new(1.0, if selected { t.text } else { t.edge() }),
+    );
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(tr(color.name()))
 }
 
 /// How many lately charted US stocks keep their quote (`App::ext_recent`).

@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Оповещение или линия от ценовой шкалы"
 
+msgid "Accent color"
+msgstr "Цвет акцента"
+
 msgid "Alerts"
 msgstr "Оповещения"
 
@@ -1099,6 +1102,27 @@ msgstr "Свернуть панель инструментов"
 
 msgid "Color"
 msgstr "Цвет"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Yellow"
+msgstr "Жёлтый"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Cyan"
+msgstr "Голубой"
+
+msgid "Pink"
+msgstr "Розовый"
 
 msgid "Color bars based on previous close"
 msgstr "Красить бары по предыдущему закрытию"

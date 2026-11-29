@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Alarm oder Linie von der Preisskala"
 
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
 msgid "Alerts"
 msgstr "Alarme"
 
@@ -1099,6 +1102,27 @@ msgstr "Symbolleiste einklappen"
 
 msgid "Color"
 msgstr "Farbe"
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Pink"
+msgstr "Pink"
 
 msgid "Color bars based on previous close"
 msgstr "Balken nach vorherigem Schluss färben"

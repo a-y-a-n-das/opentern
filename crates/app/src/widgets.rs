@@ -213,11 +213,7 @@ pub fn ink_on(fill: Color32) -> Color32 {
         }
     };
     let lum = 0.2126 * l(fill.r()) + 0.7152 * l(fill.g()) + 0.0722 * l(fill.b());
-    if lum > 0.36 {
-        Color32::from_rgb(4, 21, 13)
-    } else {
-        Color32::WHITE
-    }
+    if lum > 0.36 { Color32::BLACK } else { Color32::WHITE }
 }
 
 /// A rounded checkbox: an accent square with a drawn tick when on.

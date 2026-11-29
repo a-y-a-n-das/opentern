@@ -175,6 +175,9 @@ struct Lists {
     /// The name of the one in use.
     active: Option<String>,
     rows: Vec<Row>,
+    /// Symbol-level watchlist tags; absent in exports made before tags existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    tags: Option<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -321,7 +324,12 @@ fn lists(conn: &Connection, table: &str, active_key: &str) -> Result<Lists> {
     let active = value(conn, active_key)?
         .and_then(|v| v.parse::<i64>().ok())
         .and_then(|id| rows.iter().find(|r| r.id == id).map(|r| r.name.clone()));
-    Ok(Lists { active, rows })
+    let tags = if table == "watchlists" {
+        Some(value(conn, "watchlist_tags")?.unwrap_or_else(|| "{}".into()))
+    } else {
+        None
+    };
+    Ok(Lists { active, rows, tags })
 }
 
 /// An item's JSON and how many things it holds.
@@ -735,6 +743,19 @@ fn upsert_setting(tx: &Transaction, key: &str, value: &str) -> Result<()> {
     Ok(())
 }
 
+fn apply_watchlist_tags(tx: &Transaction, incoming: &str, mode: Mode) -> Result<()> {
+    let json = if mode == Mode::Merge
+        && let Some(existing) = value(tx, "watchlist_tags")?
+    {
+        let mut existing: BTreeMap<String, String> = serde_json::from_str(&existing)?;
+        existing.extend(serde_json::from_str::<BTreeMap<String, String>>(incoming)?);
+        serde_json::to_string(&existing)?
+    } else {
+        incoming.to_string()
+    };
+    upsert_setting(tx, "watchlist_tags", &json)
+}
+
 /// Watchlists and layouts: rows matched by name. An incoming row keeps its
 /// id when it's free, so settings that point at a list (the screener's
 /// universe) still find it.
@@ -832,7 +853,18 @@ fn merge_by(mut base: Vec<serde_json::Value>, incoming: Vec<serde_json::Value>, 
 
 fn apply_item(tx: &Transaction, item: Item, json: &str, mode: Mode) -> Result<()> {
     match item {
-        Item::Watchlists => apply_lists(tx, "watchlists", "watchlist_id", serde_json::from_str(json)?, mode)?,
+        Item::Watchlists => {
+            let lists: Lists = serde_json::from_str(json)?;
+            let tags = lists.tags.clone();
+            apply_lists(tx, "watchlists", "watchlist_id", lists, mode)?;
+            match tags {
+                Some(tags) => apply_watchlist_tags(tx, &tags, mode)?,
+                None if mode == Mode::Replace => {
+                    tx.execute("DELETE FROM settings WHERE key = 'watchlist_tags'", [])?;
+                }
+                None => {}
+            }
+        }
         Item::Layouts => apply_lists(tx, "layouts", "layout_id", serde_json::from_str(json)?, mode)?,
         Item::Drawings => {
             if mode == Mode::Replace {

@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Larm eller linje från prisskalan"
 
+msgid "Accent color"
+msgstr "Accentfärg"
+
 msgid "Alerts"
 msgstr "Larm"
 
@@ -1099,6 +1102,27 @@ msgstr "Fäll ihop verktygsfältet"
 
 msgid "Color"
 msgstr "Färg"
+
+msgid "Red"
+msgstr "Röd"
+
+msgid "Blue"
+msgstr "Blå"
+
+msgid "Green"
+msgstr "Grön"
+
+msgid "Yellow"
+msgstr "Gul"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Pink"
+msgstr "Rosa"
 
 msgid "Color bars based on previous close"
 msgstr "Färga staplar efter föregående stängning"

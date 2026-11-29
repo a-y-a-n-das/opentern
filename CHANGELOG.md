@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### New
+- **Color tags for watchlist assets.** Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists.
 - **Search OANDA forex, CFDs and CME futures by their usual tickers.** With OANDA credentials, plain searches like `EURUSD` and `NAS100USD` include the account's available instruments. CME roots such as `6E`, `6B`, `ES` and `NQ` find their front-month continuous futures, while Yahoo's dated CME contracts keep exchange and expiry labels.
 - **Per-indicator status-line controls.** Show or hide an indicator's inputs and plot values separately; both are off by default.
 - **Add watchlist sections from row menus.** Right-click a symbol or section header to add a section.
@@ -19,6 +20,7 @@
 - **Compact Change interval popover**: Redesigned as a floating popover card over the chart with an info icon, keyboard shortcut guidance tooltip, and live interval name resolution (e.g., "1 minute", "4 hours").
 
 ### Changed
+- **AMOLED dark theme and blue accent.** Tern Dark now uses black surfaces; set the app-wide accent under Settings → General → Accent color.
 - **Indicator settings stay with the chart.** Pine inputs that share an `inline` key now
   render together in compact rows, and the settings panel is draggable without dimming or
   blocking the chart. Symbol search remains modal.
@@ -40,6 +42,7 @@
 - **Drawing tools return to the cursor after each drawing.** Pick the tool again to place another.
 
 ### Fixed
+- **Pine plotshape and plotchar text colors.** Honored per-bar `textcolor` arguments and avoided blank lines when plotting whitespace characters with text labels.
 - **Hyperliquid prices keep the right decimals as they move.** Hyperliquid's price step depends on the price (five significant figures), so a coin that crosses 1, 10 or 1,000 (or BTC below 10,000) now shows and takes one decimal more or less right away, on the chart, in watchlists and in the DOM.
 
 ## 0.3.8 (2026-11-28)

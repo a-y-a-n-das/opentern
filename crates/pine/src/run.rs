@@ -235,6 +235,7 @@ pub(crate) struct OutBuf {
     pub vals: Vec<f64>,
     pub cols: Vec<u8>,
     pub raw: Vec<u32>,
+    pub text_colors: Vec<Option<u32>>,
     pub fill_cols: Vec<u8>,
     pub fill_raw: Vec<u32>,
     pub bg: u32,
@@ -247,6 +248,7 @@ impl OutBuf {
         self.vals.fill(f64::NAN);
         self.cols.fill(0);
         self.raw.fill(0);
+        self.text_colors.fill(None);
         self.fill_cols.fill(0);
         self.fill_raw.fill(0);
         self.bg = 0;
@@ -1339,7 +1341,13 @@ impl X<'_> {
             }
             S::Break => Err(Stop::Break),
             S::Continue => Err(Stop::Continue),
-            S::Plot { i, val, color, how } => {
+            S::Plot {
+                i,
+                val,
+                color,
+                text_color,
+                how,
+            } => {
                 let v = self.eval(val, f, root)?;
                 let i = *i as usize;
                 match how {
@@ -1359,6 +1367,9 @@ impl X<'_> {
                 if let Some(c) = color {
                     let c = self.eval(c, f, root)?;
                     self.plot_color(i, &c);
+                }
+                if let Some(c) = text_color {
+                    self.g.out.text_colors[i] = self.eval(c, f, root)?.color();
                 }
                 Ok(V::Na)
             }
@@ -1550,6 +1561,7 @@ impl PineStudy {
             vals: vec![f64::NAN; prog.plots.len()],
             cols: vec![0; prog.plots.len()],
             raw: vec![0; prog.plots.len()],
+            text_colors: vec![None; prog.plots.len()],
             fill_cols: vec![0; prog.fills.len()],
             fill_raw: vec![0; prog.fills.len()],
             bg: 0,
@@ -1620,6 +1632,12 @@ impl PineStudy {
             colors: vec![Vec::with_capacity(bars.len()); n_plots],
             fills: vec![Vec::with_capacity(bars.len()); n_fills],
             raw: vec![Vec::with_capacity(bars.len()); n_plots],
+            text_colors: self
+                .prog
+                .plots
+                .iter()
+                .map(|p| p.shape.as_ref().map(|_| Vec::with_capacity(bars.len())))
+                .collect(),
             fill_raw: vec![Vec::with_capacity(bars.len()); n_fills],
             bg: Vec::with_capacity(bars.len()),
             bar: Vec::with_capacity(bars.len()),
@@ -1629,6 +1647,7 @@ impl PineStudy {
             colors: vec![0; n_plots],
             fills: vec![0; n_fills],
             raw: vec![0; n_plots],
+            text_colors: vec![None; n_plots],
             fill_raw: vec![0; n_fills],
             bg: 0,
             bar: 0,
@@ -1651,6 +1670,7 @@ impl PineStudy {
             o.colors.fill(0);
             o.fills.fill(0);
             o.raw.fill(0);
+            o.text_colors.fill(None);
             o.fill_raw.fill(0);
             o.bg = 0;
             o.bar = 0;
@@ -1660,6 +1680,9 @@ impl PineStudy {
                 out.plots[k].push(o.values[k]);
                 out.colors[k].push(o.colors[k]);
                 out.raw[k].push(o.raw[k]);
+                if let Some(text_colors) = &mut out.text_colors[k] {
+                    text_colors.push(o.text_colors[k]);
+                }
             }
             for k in 0..n_fills {
                 out.fills[k].push(o.fills[k]);
@@ -1934,6 +1957,7 @@ impl Study for PineStudy {
         }
         o.colors.copy_from_slice(&out.cols);
         o.raw.copy_from_slice(&out.raw);
+        o.text_colors.copy_from_slice(&out.text_colors);
         o.fills.copy_from_slice(&out.fill_cols);
         o.fill_raw.copy_from_slice(&out.fill_raw);
         o.bg = out.bg;

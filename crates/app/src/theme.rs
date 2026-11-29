@@ -33,29 +33,41 @@ const fn hex(v: u32) -> Color32 {
     Color32::from_rgb((v >> 16) as u8, (v >> 8) as u8, v as u8)
 }
 
+pub const DEFAULT_ACCENT: Color32 = hex(0x2962FF);
+pub const ACCENT_KEY: &str = "accent_color";
+
+pub fn parse_accent(value: &str) -> Option<Color32> {
+    let value = value.strip_prefix('#').unwrap_or(value);
+    if value.len() != 6 {
+        return None;
+    }
+    u32::from_str_radix(value, 16).ok().map(hex)
+}
+
+pub fn accent_hex(color: Color32) -> String {
+    format!("{:02X}{:02X}{:02X}", color.r(), color.g(), color.b())
+}
+
 pub const fn rgb(v: u32) -> Color32 {
     hex(v)
 }
 
 pub const THEMES: &[Theme] = &[
-    // Opentern's own dark theme: deep slate like a night sea, with the
-    // logo's green for accents and selection.
+    // Opentern's own dark theme: black surfaces with a clear blue accent.
     Theme {
         name: "Tern Dark",
         dark: true,
-        // Deeper water, cleaner layers: each surface one clear step up,
-        // hairline borders, and a brighter, fresher tern green.
-        bg: hex(0x0D1016),
-        sidebar: hex(0x0A0D12),
-        card: hex(0x13171E),
-        hover: hex(0x1C222B),
-        elevated: hex(0x181D25),
-        border: hex(0x232A34),
+        bg: hex(0x000000),
+        sidebar: hex(0x000000),
+        card: hex(0x080808),
+        hover: hex(0x121212),
+        elevated: hex(0x0C0C0C),
+        border: hex(0x242424),
         text: hex(0xE9ECF1),
         text2: hex(0xA2AAB6),
         text3: hex(0x69717D),
-        accent: hex(0x2FD48A),
-        on_accent: hex(0x04150D),
+        accent: hex(0x2962FF),
+        on_accent: hex(0xFFFFFF),
         pos: hex(0x22AB94),
         neg: hex(0xF7525F),
         warn: hex(0xE8B65A),
@@ -347,6 +359,25 @@ impl Theme {
         THEMES.iter().copied().find(|t| t.name == name).unwrap_or(THEMES[0])
     }
 
+    pub fn with_accent(mut self, accent: Color32) -> Theme {
+        let linear = |c: u8| {
+            let c = c as f32 / 255.0;
+            if c <= 0.04045 {
+                c / 12.92
+            } else {
+                ((c + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        let luminance = 0.2126 * linear(accent.r()) + 0.7152 * linear(accent.g()) + 0.0722 * linear(accent.b());
+        self.accent = accent;
+        self.on_accent = if luminance > 0.42 {
+            Color32::BLACK
+        } else {
+            Color32::WHITE
+        };
+        self
+    }
+
     pub fn lerp(&self, other: &Theme, t: f32) -> Theme {
         let l = |a: Color32, b: Color32| motion::lerp_color(a, b, t);
         Theme {
@@ -387,9 +418,9 @@ impl Theme {
     }
 
     /// The fill under something selected or switched on: the accent
-    /// steeped into near-black (dark themes) or white (light), so it's a
-    /// deep, saturated green, not a grey wash. Text and icons on it use
-    /// `accent_ink`.
+    /// steeped into near-black (dark themes) or white (light), so it stays
+    /// saturated rather than turning into a grey wash. Text and icons on it
+    /// use `accent_ink`.
     pub fn accent_soft(&self) -> Color32 {
         if self.dark {
             let base = self.bg.lerp_to_gamma(Color32::BLACK, 0.3);
@@ -879,6 +910,7 @@ pub struct ThemeState {
     pub current: Theme,
     from: Theme,
     to: Theme,
+    accent: Color32,
     started: f64,
     animating: bool,
 }
@@ -887,20 +919,25 @@ const FADE: f64 = 0.35;
 
 impl ThemeState {
     pub fn new(ctx: &egui::Context, name: &str) -> ThemeState {
-        let t = Theme::by_name(name);
+        Self::new_with_accent(ctx, name, DEFAULT_ACCENT)
+    }
+
+    pub fn new_with_accent(ctx: &egui::Context, name: &str, accent: Color32) -> ThemeState {
+        let t = Theme::by_name(name).with_accent(accent);
         ctx.set_theme(if t.dark { egui::Theme::Dark } else { egui::Theme::Light });
         apply(ctx, &t);
         ThemeState {
             current: t,
             from: t,
             to: t,
+            accent,
             started: 0.0,
             animating: false,
         }
     }
 
     pub fn switch(&mut self, ctx: &egui::Context, name: &str) {
-        let target = Theme::by_name(name);
+        let target = Theme::by_name(name).with_accent(self.accent);
         if target.name == self.to.name && !self.animating {
             return;
         }
@@ -908,6 +945,15 @@ impl ThemeState {
         self.to = target;
         self.started = ctx.input(|i| i.time);
         self.animating = true;
+        ctx.request_repaint();
+    }
+
+    pub fn set_accent(&mut self, ctx: &egui::Context, accent: Color32) {
+        self.accent = accent;
+        self.current = self.current.with_accent(accent);
+        self.from = self.from.with_accent(accent);
+        self.to = self.to.with_accent(accent);
+        apply(ctx, &self.current);
         ctx.request_repaint();
     }
 

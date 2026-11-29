@@ -268,6 +268,7 @@ pub(crate) enum S {
         i: u16,
         val: E,
         color: Option<E>,
+        text_color: Option<E>,
         how: PlotHow,
     },
     /// `plotcandle`/`plotbar`: four values in plots `i..i+4`.
@@ -3774,6 +3775,7 @@ impl Cx {
             i: (self.plots.len() - 1) as u16,
             val,
             color,
+            text_color: None,
             how: PlotHow::Value,
         })
     }
@@ -3916,10 +3918,17 @@ impl Cx {
             None => Offset::Fixed(0),
         };
         let text = self.const_str(b[6])?.unwrap_or_default();
+        let text_color = b[7].map(|e| self.expr(e)).transpose()?;
         let size = Self::shape_size(self.const_str(b[9])?.as_deref());
         let visible = !self.display_none(args)?;
         let label = if kind == ShapeKind::Char {
-            if text.is_empty() { ch } else { format!("{ch}\n{text}") }
+            if text.is_empty() {
+                ch
+            } else if ch.trim().is_empty() {
+                text
+            } else {
+                format!("{ch}\n{text}")
+            }
         } else {
             text
         };
@@ -3937,6 +3946,7 @@ impl Cx {
             i: (self.plots.len() - 1) as u16,
             val,
             color,
+            text_color,
             how: if location == Location::Absolute {
                 PlotHow::Value
             } else {
@@ -3997,6 +4007,7 @@ impl Cx {
             i: (self.plots.len() - 2) as u16,
             val,
             color: None,
+            text_color: None,
             how: PlotHow::Arrow,
         })
     }

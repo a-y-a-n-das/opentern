@@ -132,10 +132,11 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   outline, deeper popup shadow, 32 px menu rows.
 
 ## UI pass 6 (24 Nov 2026)
-- **Look:** Tern Dark is deeper (bg #0D1016, card #13171E, elevated
-  #181D25, hairline border #232A34) with a brighter green (#2FD48A, dark
-  text on it); Opentern Light is white on cool grey (#F3F5F7) with
-  #0A9A5C. T3 Code was the structural reference only (layers, hairlines,
+- **Look:** Tern Dark uses black AMOLED surfaces (bg/sidebar #000000,
+  card #080808, elevated #0C0C0C, border #242424) and a blue accent
+  (#2962FF by default). Settings → General → Accent color changes the
+  app-wide accent. Opentern Light is white on cool grey (#F3F5F7).
+  T3 Code was the structural reference only (layers, hairlines,
   roomy dialogs), not its colours (the maintainer: stay with Opentern's
   palette). `Theme::edge()` (popup/field hairline) and `Theme::field()`
   (field fill; dropdowns share it) live in theme.rs. `widgets::accent`
@@ -155,7 +156,7 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
 - **Calendar:** every `Venue` by region, folded by default (remembered
   as `+<name>` in the folded set when opened).
 - **Selected/on fill** (`Theme::accent_soft`): the accent steeped into
-  near-black (white in light themes): a deep, rich green, with
+  near-black (white in light themes): a deep, rich tint, with
   `accent_ink` text and `accent_edge` borders. A grey "lift" and a plain
   green wash both read cheap to the maintainer.
 - **Popups:** `Theme::popup()` (deeper than `elevated`) for menus and
@@ -205,7 +206,9 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   (rename, add section, new list, delete), a dedicated header button to add a
   section even when there is only one list, switcher circles, drag to reorder
   or move symbols between vertical sections in the active list, sections fold.
-  Horizontal list tabs remain. Still `watch-sections` splits the starter list.
+  Symbol-level color tags are saved with the workspace, travel with watchlists
+  on export/import, and add color-named tabs that filter tagged assets across
+  all lists. Still `watch-sections` splits the starter list.
 - Hotlists: `HotMarket::India` = NIFTY 50 via Yahoo spark (20 symbols a
   request), gainers and losers only (no volume), fetched only while open.
 - Update button: a ring fills with the download, then a restart icon. Still

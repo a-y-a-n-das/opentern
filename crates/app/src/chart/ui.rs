@@ -2584,7 +2584,17 @@ fn draw_study(
                     let Some(b) = (src >= 0).then(|| bars.get(src as usize)).flatten() else {
                         continue;
                     };
-                    draw_shape(p, spec, pos2(x.x(j as f64), 0.0), v, b, y, rect, color(ci));
+                    let text_color = s
+                        .inst
+                        .out
+                        .text_colors
+                        .get(pi)
+                        .and_then(|row| row.as_ref())
+                        .and_then(|colors| colors.get(src as usize))
+                        .copied()
+                        .flatten()
+                        .map(|c| c32(opentern_series::Rgba(c)));
+                    draw_shape(p, spec, pos2(x.x(j as f64), 0.0), v, b, y, rect, color(ci), text_color);
                 }
             }
         }
@@ -2979,10 +2989,13 @@ fn draw_shape(
     y: &YMap,
     rect: Rect,
     c: Color32,
+    text_color: Option<Color32>,
 ) {
     use opentern_series::study::{Location, ShapeKind};
     let sz = spec.size;
     let gap = 4.0;
+    let label_text_color = text_color.unwrap_or_else(|| paint::text_on(c));
+    let text_color = text_color.unwrap_or(c);
     let (cy, below) = match spec.location {
         Location::AboveBar => (y.y(b.high) - gap - sz / 2.0, false),
         Location::BelowBar => (y.y(b.low) + gap + sz / 2.0, true),
@@ -3043,25 +3056,35 @@ fn draw_shape(
         }
         ShapeKind::LabelUp | ShapeKind::LabelDown => {
             let text = if spec.text.is_empty() { " " } else { spec.text };
-            let g = p.layout_no_wrap(text.to_string(), theme::medium(11.0), paint::text_on(c));
+            let g = p.layout_no_wrap(text.to_string(), theme::medium(11.0), label_text_color);
             let r = Rect::from_center_size(c0, g.size() + vec2(10.0, 6.0));
             p.rect_filled(r, CornerRadius::same(3), c);
-            p.galley(r.min + vec2(5.0, 3.0), g, paint::text_on(c));
+            p.galley(r.min + vec2(5.0, 3.0), g, label_text_color);
             return;
         }
         ShapeKind::Char => {
-            p.text(c0, Align2::CENTER_CENTER, spec.text, theme::medium(sz), c);
+            p.text(c0, Align2::CENTER_CENTER, spec.text, theme::medium(sz), text_color);
             return;
         }
     }
     if !spec.text.is_empty() {
-        let ty = if below { c0.y + h + 8.0 } else { c0.y - h - 8.0 };
+        let ty = match spec.location {
+            Location::Top => c0.y + h + 8.0,
+            Location::Bottom => c0.y - h - 8.0,
+            _ => {
+                if below {
+                    c0.y + h + 8.0
+                } else {
+                    c0.y - h - 8.0
+                }
+            }
+        };
         p.text(
             pos2(c0.x, ty),
             Align2::CENTER_CENTER,
             spec.text,
             theme::regular(11.0),
-            c,
+            text_color,
         );
     }
 }

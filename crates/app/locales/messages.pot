@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr ""
 
+msgid "Accent color"
+msgstr ""
+
 msgid "Alerts"
 msgstr ""
 
@@ -1098,6 +1101,27 @@ msgid "Collapse toolbar"
 msgstr ""
 
 msgid "Color"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Yellow"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Cyan"
+msgstr ""
+
+msgid "Pink"
 msgstr ""
 
 msgid "Color bars based on previous close"

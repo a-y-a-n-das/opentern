@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "価格スケールからアラートや水平線"
 
+msgid "Accent color"
+msgstr "アクセントカラー"
+
 msgid "Alerts"
 msgstr "アラート"
 
@@ -1099,6 +1102,27 @@ msgstr "ツールバーをたたむ"
 
 msgid "Color"
 msgstr "色"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Yellow"
+msgstr "黄"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Cyan"
+msgstr "シアン"
+
+msgid "Pink"
+msgstr "ピンク"
 
 msgid "Color bars based on previous close"
 msgstr "前の終値で足を色分け"

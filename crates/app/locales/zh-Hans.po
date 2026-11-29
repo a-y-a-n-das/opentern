@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "从价格刻度添加警报或水平线"
 
+msgid "Accent color"
+msgstr "强调色"
+
 msgid "Alerts"
 msgstr "警报"
 
@@ -1099,6 +1102,27 @@ msgstr "收起工具栏"
 
 msgid "Color"
 msgstr "颜色"
+
+msgid "Red"
+msgstr "红色"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Cyan"
+msgstr "青绿色"
+
+msgid "Pink"
+msgstr "粉色"
 
 msgid "Color bars based on previous close"
 msgstr "按前收盘价给 K 线着色"

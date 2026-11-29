@@ -337,6 +337,23 @@ fn shapes_and_candles() {
 }
 
 #[test]
+fn plotchar_text_and_textcolor() {
+    let src = "//@version=5\nindicator(\"DOW\", overlay=true)\n\
+               c = color.new(#787b86, 0)\n\
+               plotchar(bar_index == 1, char=\"\u{00a0}\", text=\"M O N\", color=color.new(c, 100), location=location.bottom, textcolor=c)";
+    let s = compile(src, "dow.pine", Env::default()).unwrap();
+    let m = s.meta();
+    let shape = m.plots[0].shape.as_ref().unwrap();
+    assert_eq!(shape.text, "M O N");
+    assert_eq!(shape.location, opentern_series::study::Location::Bottom);
+    let b = bars(3);
+    let out = s.study(&Inputs::default()).run(&b, H1);
+    assert_eq!(out.plots[0][1], 1.0);
+    assert!(out.plots[0][0].is_nan());
+    assert_eq!(out.text_colors[0].as_ref().unwrap()[1], Some(0x787B86FF));
+}
+
+#[test]
 fn comma_declarations_and_continuations() {
     let v = plot("a = 1, b = 2\nc = a +\n  b\nplot(c)", 1);
     assert_eq!(v[0], 3.0);

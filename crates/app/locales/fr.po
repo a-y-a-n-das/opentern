@@ -348,6 +348,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Alerte ou ligne depuis l'échelle de prix"
 
+msgid "Accent color"
+msgstr "Couleur d’accent"
+
 msgid "Alerts"
 msgstr "Alertes"
 
@@ -1099,6 +1102,27 @@ msgstr "Réduire la barre d'outils"
 
 msgid "Color"
 msgstr "Couleur"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Yellow"
+msgstr "Jaune"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Pink"
+msgstr "Rose"
 
 msgid "Color bars based on previous close"
 msgstr "Colorer les barres selon la clôture précédente"

@@ -777,13 +777,13 @@ pub fn show(
             body.y_range(),
             Stroke::new(1.0, crate::motion::with_alpha(t.text3, 0.5)),
         );
-        for s in 0..3 {
+        for (s, &color) in colors.iter().enumerate() {
             if !view.shown[s] {
                 continue;
             }
             let a = if s == 2 { dd_axis.as_ref() } else { axis.as_ref() };
             if let (Some(a), Some(v)) = (a, value(c, s, i, scale)) {
-                pc.circle_filled(pos2(x, a.y(v)), 3.0, colors[s]);
+                pc.circle_filled(pos2(x, a.y(v)), 3.0, color);
             }
         }
         tooltip(ui, t, broker, c, view, colors, f, i, x, body);
