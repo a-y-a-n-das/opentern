@@ -168,12 +168,12 @@ msgstr "Eine Sondersitzung"
 msgid "A steadier install line"
 msgstr "Ein zuverlässigerer Installationsbefehl"
 
+msgid "A template named \"{0}\" already exists. Replace it?"
+msgstr "Eine Vorlage mit dem Namen „{0}“ existiert bereits. Ersetzen?"
+
 #, message
 msgid "A trailing stop follows the price; it can't be moved."
 msgstr "Ein Trailing-Stop folgt dem Preis; er lässt sich nicht verschieben."
-
-msgid "A template named \"{0}\" already exists. Replace it?"
-msgstr "Eine Vorlage mit dem Namen „{0}“ existiert bereits. Ersetzen?"
 
 msgid "A value"
 msgstr "Ein Wert"
@@ -235,6 +235,9 @@ msgstr "Über {0}"
 msgid "Absolute"
 msgstr "Absolut"
 
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
 msgid "Access token"
 msgstr "Zugriffstoken"
 
@@ -261,6 +264,9 @@ msgstr "Quer"
 
 msgid "Active"
 msgstr "Aktiv"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Füge zuerst eine Strategie zum Chart hinzu. Eine Strategie ist ein Skript, das mit strategy(…) beginnt."
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Alarm oder Linie von der Preisskala"
 
-msgid "Accent color"
-msgstr "Akzentfarbe"
-
 msgid "Alerts"
 msgstr "Alarme"
 
@@ -362,6 +365,9 @@ msgstr "Alarmprotokoll"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "Alarme lösen nur aus, solange Opentern offen ist."
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -699,6 +705,9 @@ msgstr "Binance hat keine {0}-Balken"
 msgid "Black Consciousness Day"
 msgstr "Tag des schwarzen Bewusstseins"
 
+msgid "Blue"
+msgstr "Blau"
+
 msgid "Body"
 msgstr "Körper"
 
@@ -879,11 +888,11 @@ msgstr "Ändere jedes Tastenkürzel unter Einstellungen → Tastenkürzel: erst 
 msgid "Change interval"
 msgstr "Intervall ändern"
 
-msgid "Change over the last 24 hours"
-msgstr "Änderung in den letzten 24 Stunden"
-
 msgid "Change name"
 msgstr "Name ändern"
+
+msgid "Change over the last 24 hours"
+msgstr "Änderung in den letzten 24 Stunden"
 
 msgid "Change over the last month"
 msgstr "Änderung im letzten Monat"
@@ -1103,32 +1112,14 @@ msgstr "Symbolleiste einklappen"
 msgid "Color"
 msgstr "Farbe"
 
-msgid "Red"
-msgstr "Rot"
-
-msgid "Blue"
-msgstr "Blau"
-
-msgid "Green"
-msgstr "Grün"
-
-msgid "Yellow"
-msgstr "Gelb"
-
-msgid "Orange"
-msgstr "Orange"
-
-msgid "Cyan"
-msgstr "Cyan"
-
-msgid "Pink"
-msgstr "Pink"
-
 msgid "Color bars based on previous close"
 msgstr "Balken nach vorherigem Schluss färben"
 
 msgid "Color based on previous close"
 msgstr "Farbe nach vorherigem Schluss"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "Farben"
@@ -1429,6 +1420,9 @@ msgstr "Eigene Indizes"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Eigenes: 7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "Cyan"
+
 msgid "DATA WINDOW"
 msgstr "DATENFENSTER"
 
@@ -1504,14 +1498,14 @@ msgstr "Endgültig löschen"
 msgid "Delete list"
 msgstr "Liste löschen"
 
-msgid "Delete the selected drawing"
-msgstr "Ausgewählte Zeichnung löschen"
-
 msgid "Delete template \"{0}\"? This can't be undone."
 msgstr "Vorlage „{0}“ löschen? Dies kann nicht rückgängig gemacht werden."
 
 msgid "Delete template?"
 msgstr "Vorlage löschen?"
+
+msgid "Delete the selected drawing"
+msgstr "Ausgewählte Zeichnung löschen"
 
 msgid "Delete this account"
 msgstr "Dieses Konto löschen"
@@ -1645,6 +1639,9 @@ msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Ziehe über den Kapitalchart im Strategiebericht, um Gewinn, Drawdown und Trades eines Bereichs zu sehen. Dazu Prozent, Log-Skala und eigene Farben."
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "Verlauf"
 
 msgid "Greater than"
 msgstr "Größer als"
+
+msgid "Green"
+msgstr "Grün"
 
 msgid "Greenery Day"
 msgstr "Tag des Grüns"
@@ -3674,6 +3674,9 @@ msgstr "Eröffnung"
 msgid "Optimize"
 msgstr "Optimieren"
 
+msgid "Orange"
+msgstr "Orange"
+
 msgid "Order cancelled."
 msgstr "Order storniert."
 
@@ -3879,6 +3882,9 @@ msgstr "Wähle deinen ersten Chart"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine-, Luau- und JavaScript-Skripte bleiben in Opentern abgeschottet. Sie sind sicherere Alternativen."
+
+msgid "Pink"
+msgstr "Pink"
 
 msgid "Pitchfork"
 msgstr "Pitchfork"
@@ -4187,6 +4193,9 @@ msgstr "Empfange von {peer}"
 msgid "Rectangle"
 msgstr "Rechteck"
 
+msgid "Red"
+msgstr "Rot"
+
 msgid "Redo"
 msgstr "Wiederholen"
 
@@ -4283,11 +4292,11 @@ msgstr "Ersetzen"
 msgid "Replace and restart"
 msgstr "Ersetzen und neu starten"
 
-msgid "Replay"
-msgstr "Replay"
-
 msgid "Replace template?"
 msgstr "Vorlage ersetzen?"
+
+msgid "Replay"
+msgstr "Replay"
 
 #, message
 msgid "Replay: {a}"
@@ -4322,6 +4331,9 @@ msgstr "Chartansicht zurücksetzen"
 
 msgid "Reset to default"
 msgstr "Auf Standard zurücksetzen"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "Tag der Achtung vor dem Alter"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabelle"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr "Taipeh"
 
@@ -5479,6 +5494,9 @@ msgstr "Handelssitzungen"
 msgid "Trading range"
 msgstr "Handelsspanne"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "Traditionell"
 
@@ -5620,6 +5638,9 @@ msgstr "Updates"
 
 msgid "Updates that don't get stuck"
 msgstr "Updates, die nicht hängen bleiben"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "Obere"
@@ -6009,6 +6030,9 @@ msgstr "Jahr"
 
 msgid "Yearly"
 msgstr "Jährlich"
+
+msgid "Yellow"
+msgstr "Gelb"
 
 msgid "Yes, reset"
 msgstr "Ja, zurücksetzen"

@@ -235,6 +235,9 @@ msgstr "Acerca de {0}"
 msgid "Absolute"
 msgstr "Absoluto"
 
+msgid "Accent color"
+msgstr "Color de acento"
+
 msgid "Access token"
 msgstr "Token de acceso"
 
@@ -261,6 +264,9 @@ msgstr "Horizontal"
 
 msgid "Active"
 msgstr "Activa"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Añade primero una estrategia al gráfico. Una estrategia es un script que empieza con strategy(…)."
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Alerta o línea desde la escala de precios"
 
-msgid "Accent color"
-msgstr "Color de acento"
-
 msgid "Alerts"
 msgstr "Alertas"
 
@@ -362,6 +365,9 @@ msgstr "Registro de alertas"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "Las alertas solo saltan mientras Opentern está abierto."
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -698,6 +704,9 @@ msgstr "Binance no tiene barras de {0}"
 
 msgid "Black Consciousness Day"
 msgstr "Día de la Conciencia Negra"
+
+msgid "Blue"
+msgstr "Azul"
 
 msgid "Body"
 msgstr "Cuerpo"
@@ -1103,32 +1112,14 @@ msgstr "Contraer barra de herramientas"
 msgid "Color"
 msgstr "Color"
 
-msgid "Red"
-msgstr "Rojo"
-
-msgid "Blue"
-msgstr "Azul"
-
-msgid "Green"
-msgstr "Verde"
-
-msgid "Yellow"
-msgstr "Amarillo"
-
-msgid "Orange"
-msgstr "Naranja"
-
-msgid "Cyan"
-msgstr "Cian"
-
-msgid "Pink"
-msgstr "Rosa"
-
 msgid "Color bars based on previous close"
 msgstr "Colorear barras según el cierre anterior"
 
 msgid "Color based on previous close"
 msgstr "Color según el cierre anterior"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "Colores"
@@ -1429,6 +1420,9 @@ msgstr "Índices personalizados"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Personalizado: 7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "Cian"
+
 msgid "DATA WINDOW"
 msgstr "VENTANA DE DATOS"
 
@@ -1645,6 +1639,9 @@ msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Arrastra sobre el gráfico de capital del Informe de estrategia para ver el beneficio, el drawdown y las operaciones de un tramo. También porcentaje, escala logarítmica y tus propios colores."
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "Degradado"
 
 msgid "Greater than"
 msgstr "Mayor que"
+
+msgid "Green"
+msgstr "Verde"
 
 msgid "Greenery Day"
 msgstr "Día del Verdor"
@@ -3674,6 +3674,9 @@ msgstr "Apertura"
 msgid "Optimize"
 msgstr "Optimizar"
 
+msgid "Orange"
+msgstr "Naranja"
+
 msgid "Order cancelled."
 msgstr "Orden cancelada."
 
@@ -3879,6 +3882,9 @@ msgstr "Elige tu primer gráfico"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Los scripts de Pine, Luau y JavaScript quedan aislados dentro de Opentern. Son alternativas más seguras."
+
+msgid "Pink"
+msgstr "Rosa"
 
 msgid "Pitchfork"
 msgstr "Tridente"
@@ -4187,6 +4193,9 @@ msgstr "Recibiendo de {peer}"
 msgid "Rectangle"
 msgstr "Rectángulo"
 
+msgid "Red"
+msgstr "Rojo"
+
 msgid "Redo"
 msgstr "Rehacer"
 
@@ -4322,6 +4331,9 @@ msgstr "Restablecer la vista del gráfico"
 
 msgid "Reset to default"
 msgstr "Restablecer valores predeterminados"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "Día del Respeto a los Mayores"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabla"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr "Taipéi"
 
@@ -5479,6 +5494,9 @@ msgstr "Sesiones de negociación"
 msgid "Trading range"
 msgstr "Periodo de negociación"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "Tradicional"
 
@@ -5620,6 +5638,9 @@ msgstr "Actualizaciones"
 
 msgid "Updates that don't get stuck"
 msgstr "Actualizaciones que no se atascan"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "Superior"
@@ -6009,6 +6030,9 @@ msgstr "Año"
 
 msgid "Yearly"
 msgstr "Anual"
+
+msgid "Yellow"
+msgstr "Amarillo"
 
 msgid "Yes, reset"
 msgstr "Sí, restablecer"

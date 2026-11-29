@@ -235,6 +235,9 @@ msgstr "О {0}"
 msgid "Absolute"
 msgstr "Абсолютное"
 
+msgid "Accent color"
+msgstr "Цвет акцента"
+
 msgid "Access token"
 msgstr "Токен доступа"
 
@@ -261,6 +264,9 @@ msgstr "Горизонтально"
 
 msgid "Active"
 msgstr "Активно"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Сначала добавьте стратегию на график. Стратегия — это скрипт, который начинается с strategy(…)."
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Оповещение или линия от ценовой шкалы"
 
-msgid "Accent color"
-msgstr "Цвет акцента"
-
 msgid "Alerts"
 msgstr "Оповещения"
 
@@ -362,6 +365,9 @@ msgstr "Журнал оповещений"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "Оповещения срабатывают, только пока Opentern открыт."
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -698,6 +704,9 @@ msgstr "У Binance нет баров {0}"
 
 msgid "Black Consciousness Day"
 msgstr "День чёрного самосознания"
+
+msgid "Blue"
+msgstr "Синий"
 
 msgid "Body"
 msgstr "Тело"
@@ -1103,32 +1112,14 @@ msgstr "Свернуть панель инструментов"
 msgid "Color"
 msgstr "Цвет"
 
-msgid "Red"
-msgstr "Красный"
-
-msgid "Blue"
-msgstr "Синий"
-
-msgid "Green"
-msgstr "Зелёный"
-
-msgid "Yellow"
-msgstr "Жёлтый"
-
-msgid "Orange"
-msgstr "Оранжевый"
-
-msgid "Cyan"
-msgstr "Голубой"
-
-msgid "Pink"
-msgstr "Розовый"
-
 msgid "Color bars based on previous close"
 msgstr "Красить бары по предыдущему закрытию"
 
 msgid "Color based on previous close"
 msgstr "Цвет по предыдущему закрытию"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "Цвета"
@@ -1429,6 +1420,9 @@ msgstr "Свои индексы"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Свой: 7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "Голубой"
+
 msgid "DATA WINDOW"
 msgstr "ОКНО ДАННЫХ"
 
@@ -1645,6 +1639,9 @@ msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Проведите по графику капитала в отчёте о стратегии, чтобы увидеть прибыль, просадку и сделки за отрезок. А также проценты, логарифмическая шкала и свои цвета."
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "Градиент"
 
 msgid "Greater than"
 msgstr "Больше чем"
+
+msgid "Green"
+msgstr "Зелёный"
 
 msgid "Greenery Day"
 msgstr "День зелени"
@@ -3674,6 +3674,9 @@ msgstr "Открытие"
 msgid "Optimize"
 msgstr "Оптимизация"
 
+msgid "Orange"
+msgstr "Оранжевый"
+
 msgid "Order cancelled."
 msgstr "Заявка отменена."
 
@@ -3879,6 +3882,9 @@ msgstr "Выберите первый график"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Скрипты Pine, Luau и JavaScript изолированы внутри Opentern. Это более безопасный вариант."
+
+msgid "Pink"
+msgstr "Розовый"
 
 msgid "Pitchfork"
 msgstr "Вилы"
@@ -4187,6 +4193,9 @@ msgstr "Получение от {peer}"
 msgid "Rectangle"
 msgstr "Прямоугольник"
 
+msgid "Red"
+msgstr "Красный"
+
 msgid "Redo"
 msgstr "Повторить"
 
@@ -4322,6 +4331,9 @@ msgstr "Сбросить вид графика"
 
 msgid "Reset to default"
 msgstr "Сбросить по умолчанию"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "День почитания пожилых"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "Таблица"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr "Тайбэй"
 
@@ -5479,6 +5494,9 @@ msgstr "Торговые сессии"
 msgid "Trading range"
 msgstr "Период торговли"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "Традиционный"
 
@@ -5620,6 +5638,9 @@ msgstr "Обновления"
 
 msgid "Updates that don't get stuck"
 msgstr "Обновления, которые не зависают"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "Верхняя"
@@ -6009,6 +6030,9 @@ msgstr "Год"
 
 msgid "Yearly"
 msgstr "Годовой"
+
+msgid "Yellow"
+msgstr "Жёлтый"
 
 msgid "Yes, reset"
 msgstr "Да, сбросить"

@@ -235,6 +235,9 @@ msgstr "关于 {0}"
 msgid "Absolute"
 msgstr "绝对值"
 
+msgid "Accent color"
+msgstr "强调色"
+
 msgid "Access token"
 msgstr "访问令牌"
 
@@ -261,6 +264,9 @@ msgstr "横轴"
 
 msgid "Active"
 msgstr "启用"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "请先向图表添加策略。策略是以 strategy(…) 开头的脚本。"
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "从价格刻度添加警报或水平线"
 
-msgid "Accent color"
-msgstr "强调色"
-
 msgid "Alerts"
 msgstr "警报"
 
@@ -362,6 +365,9 @@ msgstr "警报日志"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "只有 Opentern 打开时警报才会触发。"
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -698,6 +704,9 @@ msgstr "Binance 没有 {0} K 线"
 
 msgid "Black Consciousness Day"
 msgstr "黑人觉醒日"
+
+msgid "Blue"
+msgstr "蓝色"
 
 msgid "Body"
 msgstr "实体"
@@ -1103,32 +1112,14 @@ msgstr "收起工具栏"
 msgid "Color"
 msgstr "颜色"
 
-msgid "Red"
-msgstr "红色"
-
-msgid "Blue"
-msgstr "蓝色"
-
-msgid "Green"
-msgstr "绿色"
-
-msgid "Yellow"
-msgstr "黄色"
-
-msgid "Orange"
-msgstr "橙色"
-
-msgid "Cyan"
-msgstr "青绿色"
-
-msgid "Pink"
-msgstr "粉色"
-
 msgid "Color bars based on previous close"
 msgstr "按前收盘价给 K 线着色"
 
 msgid "Color based on previous close"
 msgstr "按前收盘价着色"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "颜色"
@@ -1429,6 +1420,9 @@ msgstr "自定义指数"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "自定义：7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "青绿色"
+
 msgid "DATA WINDOW"
 msgstr "数据窗口"
 
@@ -1645,6 +1639,9 @@ msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "在策略报告的权益图上拖动，查看一段区间的盈亏、回撤和交易。还支持百分比、对数刻度和自定义颜色。"
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "渐变"
 
 msgid "Greater than"
 msgstr "大于"
+
+msgid "Green"
+msgstr "绿色"
 
 msgid "Greenery Day"
 msgstr "绿之日"
@@ -3674,6 +3674,9 @@ msgstr "开盘"
 msgid "Optimize"
 msgstr "优化"
 
+msgid "Orange"
+msgstr "橙色"
+
 msgid "Order cancelled."
 msgstr "订单已取消。"
 
@@ -3879,6 +3882,9 @@ msgstr "选择你的第一张图表"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine、Luau 和 JavaScript 脚本被隔离在 Opentern 内，是更安全的选择。"
+
+msgid "Pink"
+msgstr "粉色"
 
 msgid "Pitchfork"
 msgstr "音叉线"
@@ -4187,6 +4193,9 @@ msgstr "正在从 {peer} 接收"
 msgid "Rectangle"
 msgstr "矩形"
 
+msgid "Red"
+msgstr "红色"
+
 msgid "Redo"
 msgstr "重做"
 
@@ -4322,6 +4331,9 @@ msgstr "重置图表视图"
 
 msgid "Reset to default"
 msgstr "恢复默认"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "敬老日"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "表格"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr "台北"
 
@@ -5479,6 +5494,9 @@ msgstr "交易时段"
 msgid "Trading range"
 msgstr "交易区间"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "传统"
 
@@ -5620,6 +5638,9 @@ msgstr "更新"
 
 msgid "Updates that don't get stuck"
 msgstr "不会卡住的更新"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "上轨"
@@ -6009,6 +6030,9 @@ msgstr "年"
 
 msgid "Yearly"
 msgstr "每年"
+
+msgid "Yellow"
+msgstr "黄色"
 
 msgid "Yes, reset"
 msgstr "是，重置"

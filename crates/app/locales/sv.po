@@ -235,6 +235,9 @@ msgstr "Om {0}"
 msgid "Absolute"
 msgstr "Absolut"
 
+msgid "Accent color"
+msgstr "Accentfärg"
+
 msgid "Access token"
 msgstr "Åtkomsttoken"
 
@@ -261,6 +264,9 @@ msgstr "Tvärs över"
 
 msgid "Active"
 msgstr "Aktivt"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Lägg först till en strategi i diagrammet. En strategi är ett skript som börjar med strategy(…)."
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Larm eller linje från prisskalan"
 
-msgid "Accent color"
-msgstr "Accentfärg"
-
 msgid "Alerts"
 msgstr "Larm"
 
@@ -362,6 +365,9 @@ msgstr "Larmlogg"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "Larm utlöses bara när Opentern är öppet."
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -698,6 +704,9 @@ msgstr "Binance har inga {0}-staplar"
 
 msgid "Black Consciousness Day"
 msgstr "Svarta medvetandets dag"
+
+msgid "Blue"
+msgstr "Blå"
 
 msgid "Body"
 msgstr "Kropp"
@@ -1103,32 +1112,14 @@ msgstr "Fäll ihop verktygsfältet"
 msgid "Color"
 msgstr "Färg"
 
-msgid "Red"
-msgstr "Röd"
-
-msgid "Blue"
-msgstr "Blå"
-
-msgid "Green"
-msgstr "Grön"
-
-msgid "Yellow"
-msgstr "Gul"
-
-msgid "Orange"
-msgstr "Orange"
-
-msgid "Cyan"
-msgstr "Cyan"
-
-msgid "Pink"
-msgstr "Rosa"
-
 msgid "Color bars based on previous close"
 msgstr "Färga staplar efter föregående stängning"
 
 msgid "Color based on previous close"
 msgstr "Färg efter föregående stängning"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "Färger"
@@ -1429,6 +1420,9 @@ msgstr "Egna index"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Eget: 7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "Cyan"
+
 msgid "DATA WINDOW"
 msgstr "DATAFÖNSTER"
 
@@ -1645,6 +1639,9 @@ msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Dra över kapitaldiagrammet i Strategirapporten för att se ett intervalls vinst, nedgång och affärer. Även procent, logskala och dina egna färger."
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "Toning"
 
 msgid "Greater than"
 msgstr "Större än"
+
+msgid "Green"
+msgstr "Grön"
 
 msgid "Greenery Day"
 msgstr "Grönskans dag"
@@ -3674,6 +3674,9 @@ msgstr "Öppning"
 msgid "Optimize"
 msgstr "Optimera"
 
+msgid "Orange"
+msgstr "Orange"
+
 msgid "Order cancelled."
 msgstr "Ordern avbröts."
 
@@ -3879,6 +3882,9 @@ msgstr "Välj ditt första diagram"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine-, Luau- och JavaScript-skript hålls inneslutna i Opentern. De är säkrare alternativ."
+
+msgid "Pink"
+msgstr "Rosa"
 
 msgid "Pitchfork"
 msgstr "Högaffel"
@@ -4187,6 +4193,9 @@ msgstr "Tar emot från {peer}"
 msgid "Rectangle"
 msgstr "Rektangel"
 
+msgid "Red"
+msgstr "Röd"
+
 msgid "Redo"
 msgstr "Gör om"
 
@@ -4322,6 +4331,9 @@ msgstr "Återställ diagramvyn"
 
 msgid "Reset to default"
 msgstr "Återställ till standard"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "De äldres dag"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabell"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr ""
 
@@ -5479,6 +5494,9 @@ msgstr "Handelssessioner"
 msgid "Trading range"
 msgstr "Handelsperiod"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "Traditionell"
 
@@ -5620,6 +5638,9 @@ msgstr "Uppdateringar"
 
 msgid "Updates that don't get stuck"
 msgstr "Uppdateringar som inte fastnar"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "Övre"
@@ -6009,6 +6030,9 @@ msgstr "År"
 
 msgid "Yearly"
 msgstr "Årsvis"
+
+msgid "Yellow"
+msgstr "Gul"
 
 msgid "Yes, reset"
 msgstr "Ja, återställ"

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-11-29)
+
+Watchlist color tags, customizable accent, resizable multi-chart layouts, upgraded drawing tools with TradingView-parity settings, active alerts on chart, and improved indicator status-line controls.
 
 ### New
 - **Color tags for watchlist assets.** Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists.

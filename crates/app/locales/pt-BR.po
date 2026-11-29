@@ -235,6 +235,9 @@ msgstr "Sobre {0}"
 msgid "Absolute"
 msgstr "Absoluto"
 
+msgid "Accent color"
+msgstr "Cor de destaque"
+
 msgid "Access token"
 msgstr "Token de acesso"
 
@@ -261,6 +264,9 @@ msgstr "Horizontal"
 
 msgid "Active"
 msgstr "Ativo"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Adicione primeiro uma estratégia ao gráfico. Uma estratégia é um script que começa com strategy(…)."
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Alerta ou linha a partir da escala de preços"
 
-msgid "Accent color"
-msgstr "Cor de destaque"
-
 msgid "Alerts"
 msgstr "Alertas"
 
@@ -362,6 +365,9 @@ msgstr "Registro de alertas"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "Os alertas só disparam com o Opentern aberto."
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -698,6 +704,9 @@ msgstr "Binance não tem barras de {0}"
 
 msgid "Black Consciousness Day"
 msgstr "Dia da Consciência Negra"
+
+msgid "Blue"
+msgstr "Azul"
 
 msgid "Body"
 msgstr "Corpo"
@@ -1103,32 +1112,14 @@ msgstr "Recolher barra de ferramentas"
 msgid "Color"
 msgstr "Cor"
 
-msgid "Red"
-msgstr "Vermelho"
-
-msgid "Blue"
-msgstr "Azul"
-
-msgid "Green"
-msgstr "Verde"
-
-msgid "Yellow"
-msgstr "Amarelo"
-
-msgid "Orange"
-msgstr "Laranja"
-
-msgid "Cyan"
-msgstr "Ciano"
-
-msgid "Pink"
-msgstr "Rosa"
-
 msgid "Color bars based on previous close"
 msgstr "Colorir barras pelo fechamento anterior"
 
 msgid "Color based on previous close"
 msgstr "Cor pelo fechamento anterior"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "Cores"
@@ -1429,6 +1420,9 @@ msgstr "Índices personalizados"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "Personalizado: 7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "Ciano"
+
 msgid "DATA WINDOW"
 msgstr "JANELA DE DADOS"
 
@@ -1645,6 +1639,9 @@ msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Arraste sobre o gráfico de capital do Relatório da estratégia para ver o lucro, o drawdown e as operações de um trecho. Também em porcentagem, escala logarítmica e com as suas cores."
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "Gradiente"
 
 msgid "Greater than"
 msgstr "Maior que"
+
+msgid "Green"
+msgstr "Verde"
 
 msgid "Greenery Day"
 msgstr "Dia do Verde"
@@ -3674,6 +3674,9 @@ msgstr "Abertura"
 msgid "Optimize"
 msgstr "Otimizar"
 
+msgid "Orange"
+msgstr "Laranja"
+
 msgid "Order cancelled."
 msgstr "Ordem cancelada."
 
@@ -3879,6 +3882,9 @@ msgstr "Escolha seu primeiro gráfico"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Scripts Pine, Luau e JavaScript ficam isolados dentro do Opentern. São alternativas mais seguras."
+
+msgid "Pink"
+msgstr "Rosa"
 
 msgid "Pitchfork"
 msgstr "Garfo"
@@ -4187,6 +4193,9 @@ msgstr "Recebendo de {peer}"
 msgid "Rectangle"
 msgstr "Retângulo"
 
+msgid "Red"
+msgstr "Vermelho"
+
 msgid "Redo"
 msgstr "Refazer"
 
@@ -4322,6 +4331,9 @@ msgstr "Redefinir a visão do gráfico"
 
 msgid "Reset to default"
 msgstr "Restaurar padrão"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "Dia do Respeito aos Idosos"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "Tabela"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr ""
 
@@ -5479,6 +5494,9 @@ msgstr "Sessões de negociação"
 msgid "Trading range"
 msgstr "Período de negociação"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "Tradicional"
 
@@ -5620,6 +5638,9 @@ msgstr "Atualizações"
 
 msgid "Updates that don't get stuck"
 msgstr "Atualizações que não travam"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "Superior"
@@ -6009,6 +6030,9 @@ msgstr "Ano"
 
 msgid "Yearly"
 msgstr "Anual"
+
+msgid "Yellow"
+msgstr "Amarelo"
 
 msgid "Yes, reset"
 msgstr "Sim, redefinir"

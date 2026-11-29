@@ -235,6 +235,9 @@ msgstr "{0} के बारे में"
 msgid "Absolute"
 msgstr "निरपेक्ष"
 
+msgid "Accent color"
+msgstr "एक्सेंट रंग"
+
 msgid "Access token"
 msgstr "एक्सेस टोकन"
 
@@ -261,6 +264,9 @@ msgstr "क्षैतिज अक्ष"
 
 msgid "Active"
 msgstr "सक्रिय"
+
+msgid "Active alerts on chart"
+msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "पहले चार्ट पर स्ट्रैटेजी जोड़ें। स्ट्रैटेजी वह स्क्रिप्ट है जो strategy(…) से शुरू होती है।"
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "प्राइस स्केल से अलर्ट या रेखा"
 
-msgid "Accent color"
-msgstr "एक्सेंट रंग"
-
 msgid "Alerts"
 msgstr "अलर्ट"
 
@@ -362,6 +365,9 @@ msgstr "अलर्ट लॉग"
 
 msgid "Alerts only fire while Opentern is open."
 msgstr "अलर्ट तभी चलते हैं जब Opentern खुला हो।"
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
+msgstr ""
 
 #, message
 msgid "Alerts: {0}"
@@ -698,6 +704,9 @@ msgstr "Binance के पास {0} बार नहीं हैं"
 
 msgid "Black Consciousness Day"
 msgstr "अश्वेत चेतना दिवस"
+
+msgid "Blue"
+msgstr "नीला"
 
 msgid "Body"
 msgstr "बॉडी"
@@ -1103,32 +1112,14 @@ msgstr "टूलबार समेटें"
 msgid "Color"
 msgstr "रंग"
 
-msgid "Red"
-msgstr "लाल"
-
-msgid "Blue"
-msgstr "नीला"
-
-msgid "Green"
-msgstr "हरा"
-
-msgid "Yellow"
-msgstr "पीला"
-
-msgid "Orange"
-msgstr "नारंगी"
-
-msgid "Cyan"
-msgstr "सियान"
-
-msgid "Pink"
-msgstr "गुलाबी"
-
 msgid "Color bars based on previous close"
 msgstr "पिछले बंद भाव से बार रंगें"
 
 msgid "Color based on previous close"
 msgstr "पिछले बंद भाव से रंग"
+
+msgid "Color tags for watchlists"
+msgstr ""
 
 msgid "Colours"
 msgstr "रंग"
@@ -1429,6 +1420,9 @@ msgstr "कस्टम सूचकांक"
 msgid "Custom: 7m, 3h, 2D"
 msgstr "कस्टम: 7m, 3h, 2D"
 
+msgid "Cyan"
+msgstr "सियान"
+
 msgid "DATA WINDOW"
 msgstr "डेटा विंडो"
 
@@ -1645,6 +1639,9 @@ msgstr "डॉ. बाबासाहेब आंबेडकर जयंत�
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "किसी अवधि का मुनाफ़ा, ड्रॉडाउन और ट्रेड देखने के लिए स्ट्रैटेजी रिपोर्ट के इक्विटी चार्ट पर खींचें। प्रतिशत, लॉग स्केल और आपके अपने रंग भी।"
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+msgstr ""
 
 msgid "Drag to move"
 msgstr ""
@@ -2129,6 +2126,9 @@ msgstr "ग्रेडिएंट"
 
 msgid "Greater than"
 msgstr "से अधिक"
+
+msgid "Green"
+msgstr "हरा"
 
 msgid "Greenery Day"
 msgstr "हरियाली दिवस"
@@ -3674,6 +3674,9 @@ msgstr "खुला"
 msgid "Optimize"
 msgstr "ऑप्टिमाइज़"
 
+msgid "Orange"
+msgstr "नारंगी"
+
 msgid "Order cancelled."
 msgstr "ऑर्डर रद्द हुआ।"
 
@@ -3879,6 +3882,9 @@ msgstr "अपना पहला चार्ट चुनें"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine, Luau और JavaScript स्क्रिप्ट Opentern के भीतर सीमित रहती हैं। ये ज़्यादा सुरक्षित विकल्प हैं।"
+
+msgid "Pink"
+msgstr "गुलाबी"
 
 msgid "Pitchfork"
 msgstr "पिचफ़ोर्क"
@@ -4187,6 +4193,9 @@ msgstr "{peer} से प्राप्त हो रहा है"
 msgid "Rectangle"
 msgstr "आयत"
 
+msgid "Red"
+msgstr "लाल"
+
 msgid "Redo"
 msgstr "फिर करें"
 
@@ -4322,6 +4331,9 @@ msgstr "चार्ट दृश्य रीसेट करें"
 
 msgid "Reset to default"
 msgstr "डिफ़ॉल्ट पर रीसेट करें"
+
+msgid "Resizable multi-chart layouts"
+msgstr ""
 
 msgid "Respect for the Aged Day"
 msgstr "वृद्ध सम्मान दिवस"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr "तालिका"
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr "ताइपे"
 
@@ -5479,6 +5494,9 @@ msgstr "ट्रेडिंग सत्र"
 msgid "Trading range"
 msgstr "ट्रेडिंग अवधि"
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr "पारंपरिक"
 
@@ -5620,6 +5638,9 @@ msgstr "अपडेट"
 
 msgid "Updates that don't get stuck"
 msgstr "अपडेट जो अटकते नहीं"
+
+msgid "Upgraded drawing tools"
+msgstr ""
 
 msgid "Upper"
 msgstr "ऊपरी"
@@ -6009,6 +6030,9 @@ msgstr "वर्ष"
 
 msgid "Yearly"
 msgstr "वार्षिक"
+
+msgid "Yellow"
+msgstr "पीला"
 
 msgid "Yes, reset"
 msgstr "हाँ, रीसेट करें"

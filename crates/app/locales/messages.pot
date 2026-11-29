@@ -168,11 +168,11 @@ msgstr ""
 msgid "A steadier install line"
 msgstr ""
 
-#, message
-msgid "A trailing stop follows the price; it can't be moved."
+msgid "A template named \"{0}\" already exists. Replace it?"
 msgstr ""
 
-msgid "A template named \"{0}\" already exists. Replace it?"
+#, message
+msgid "A trailing stop follows the price; it can't be moved."
 msgstr ""
 
 msgid "A value"
@@ -235,6 +235,9 @@ msgstr ""
 msgid "Absolute"
 msgstr ""
 
+msgid "Accent color"
+msgstr ""
+
 msgid "Access token"
 msgstr ""
 
@@ -260,6 +263,9 @@ msgid "Across"
 msgstr ""
 
 msgid "Active"
+msgstr ""
+
+msgid "Active alerts on chart"
 msgstr ""
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
@@ -348,9 +354,6 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr ""
 
-msgid "Accent color"
-msgstr ""
-
 msgid "Alerts"
 msgstr ""
 
@@ -361,6 +364,9 @@ msgid "Alerts log"
 msgstr ""
 
 msgid "Alerts only fire while Opentern is open."
+msgstr ""
+
+msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
 msgstr ""
 
 #, message
@@ -699,6 +705,9 @@ msgstr ""
 msgid "Black Consciousness Day"
 msgstr ""
 
+msgid "Blue"
+msgstr ""
+
 msgid "Body"
 msgstr ""
 
@@ -879,10 +888,10 @@ msgstr ""
 msgid "Change interval"
 msgstr ""
 
-msgid "Change over the last 24 hours"
+msgid "Change name"
 msgstr ""
 
-msgid "Change name"
+msgid "Change over the last 24 hours"
 msgstr ""
 
 msgid "Change over the last month"
@@ -1103,31 +1112,13 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
-msgid "Red"
-msgstr ""
-
-msgid "Blue"
-msgstr ""
-
-msgid "Green"
-msgstr ""
-
-msgid "Yellow"
-msgstr ""
-
-msgid "Orange"
-msgstr ""
-
-msgid "Cyan"
-msgstr ""
-
-msgid "Pink"
-msgstr ""
-
 msgid "Color bars based on previous close"
 msgstr ""
 
 msgid "Color based on previous close"
+msgstr ""
+
+msgid "Color tags for watchlists"
 msgstr ""
 
 msgid "Colours"
@@ -1429,6 +1420,9 @@ msgstr ""
 msgid "Custom: 7m, 3h, 2D"
 msgstr ""
 
+msgid "Cyan"
+msgstr ""
+
 msgid "DATA WINDOW"
 msgstr ""
 
@@ -1504,13 +1498,13 @@ msgstr ""
 msgid "Delete list"
 msgstr ""
 
-msgid "Delete the selected drawing"
-msgstr ""
-
 msgid "Delete template \"{0}\"? This can't be undone."
 msgstr ""
 
 msgid "Delete template?"
+msgstr ""
+
+msgid "Delete the selected drawing"
 msgstr ""
 
 msgid "Delete this account"
@@ -1644,6 +1638,9 @@ msgid "Dr. Baba Saheb Ambedkar Jayanti"
 msgstr ""
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
+msgstr ""
+
+msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
 msgstr ""
 
 msgid "Drag to move"
@@ -2128,6 +2125,9 @@ msgid "Gradient"
 msgstr ""
 
 msgid "Greater than"
+msgstr ""
+
+msgid "Green"
 msgstr ""
 
 msgid "Greenery Day"
@@ -3674,6 +3674,9 @@ msgstr ""
 msgid "Optimize"
 msgstr ""
 
+msgid "Orange"
+msgstr ""
+
 msgid "Order cancelled."
 msgstr ""
 
@@ -3878,6 +3881,9 @@ msgid "Pick your first chart"
 msgstr ""
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
+msgstr ""
+
+msgid "Pink"
 msgstr ""
 
 msgid "Pitchfork"
@@ -4187,6 +4193,9 @@ msgstr ""
 msgid "Rectangle"
 msgstr ""
 
+msgid "Red"
+msgstr ""
+
 msgid "Redo"
 msgstr ""
 
@@ -4283,10 +4292,10 @@ msgstr ""
 msgid "Replace and restart"
 msgstr ""
 
-msgid "Replay"
+msgid "Replace template?"
 msgstr ""
 
-msgid "Replace template?"
+msgid "Replay"
 msgstr ""
 
 #, message
@@ -4321,6 +4330,9 @@ msgid "Reset the chart view"
 msgstr ""
 
 msgid "Reset to default"
+msgstr ""
+
+msgid "Resizable multi-chart layouts"
 msgstr ""
 
 msgid "Respect for the Aged Day"
@@ -5122,6 +5134,9 @@ msgstr ""
 msgid "Table"
 msgstr ""
 
+msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
+msgstr ""
+
 msgid "Taipei"
 msgstr ""
 
@@ -5479,6 +5494,9 @@ msgstr ""
 msgid "Trading range"
 msgstr ""
 
+msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+msgstr ""
+
 msgid "Traditional"
 msgstr ""
 
@@ -5619,6 +5637,9 @@ msgid "Updates"
 msgstr ""
 
 msgid "Updates that don't get stuck"
+msgstr ""
+
+msgid "Upgraded drawing tools"
 msgstr ""
 
 msgid "Upper"
@@ -6008,6 +6029,9 @@ msgid "Year"
 msgstr ""
 
 msgid "Yearly"
+msgstr ""
+
+msgid "Yellow"
 msgstr ""
 
 msgid "Yes, reset"

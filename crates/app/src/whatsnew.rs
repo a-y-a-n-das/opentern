@@ -33,6 +33,47 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.0",
+        items: &[
+            Item {
+                icon: ph::TAG,
+                title: nt!("Color tags for watchlists"),
+                body: nt!(
+                    "Tag a symbol from its row menu, then use the matching color tab to see all \
+                   assets with that tag across your watchlists."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::SQUARES_FOUR,
+                title: nt!("Resizable multi-chart layouts"),
+                body: nt!(
+                    "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, \
+                   and Alt+Enter or Alt+click to maximize and restore without recreating charts."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::PENCIL_SIMPLE,
+                title: nt!("Upgraded drawing tools"),
+                body: nt!(
+                    "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, \
+                   Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::ALARM,
+                title: nt!("Active alerts on chart"),
+                body: nt!(
+                    "Alerts render as dashed amber lines with a price scale badge, draggable to adjust \
+                   price, with an interactive hover pill and quick-delete button."
+                ),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.3.8",
         items: &[
             Item {
