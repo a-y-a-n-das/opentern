@@ -2320,7 +2320,7 @@ mod link_tests {
     #[test]
     fn only_web_pages_are_handed_to_the_system() {
         for good in [
-            "https://github.com/ahaan-shah/opentern",
+            "https://github.com/a-y-a-n-das/opentern",
             "HTTPS://Example.com",
             "http://example.com/a?b=c&d=e#f",
             MACOS_LOCAL_NETWORK,

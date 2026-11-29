@@ -1,7 +1,7 @@
 #!/bin/sh
 # Opentern installer for Linux and macOS (adapted from Magpie's).
 #
-#   curl -fsSL https://raw.githubusercontent.com/ahaan-shah/opentern/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/a-y-a-n-das/opentern/main/install.sh | sh
 #
 # To uninstall (your workspace is kept): add `-s -- --uninstall` after `sh`.
 # Windows: install.ps1, or Opentern-windows-setup.exe from the releases.
@@ -12,7 +12,7 @@
 #   OPENTERN_BASE_URL     download from a mirror instead of GitHub releases
 set -eu
 
-REPO="ahaan-shah/opentern"
+REPO="a-y-a-n-das/opentern"
 VERSION="${OPENTERN_VERSION:-latest}"
 
 # A terminal gets the logo and a drawn progress bar; a pipe or a log gets plain lines.

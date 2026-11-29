@@ -1,6 +1,6 @@
 name: Website
 
-# Publishes site/ to GitHub Pages (ahaan-shah.github.io/opentern).
+# Publishes site/ to GitHub Pages (a-y-a-n-das.github.io/opentern).
 # Needs Settings → Pages → Source set to "GitHub Actions".
 on:
   push:

@@ -7,8 +7,8 @@ version = "0.3.8"
 edition = "2024"
 license = "MIT"
 authors = ["Ahaan Shah"]
-repository = "https://github.com/ahaan-shah/opentern"
-homepage = "https://github.com/ahaan-shah/opentern"
+repository = "https://github.com/a-y-a-n-das/opentern"
+homepage = "https://github.com/a-y-a-n-das/opentern"
 rust-version = "1.89"
 
 [profile.release]

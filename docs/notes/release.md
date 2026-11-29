@@ -4,7 +4,7 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
 
 ## Phase 14: repo, CI, packages, screenshots
 
-**Phase 14 (started 16 Oct 2026, the maintainer's go):** `ahaan-shah/opentern`
+**Phase 14 (started 16 Oct 2026, the maintainer's go):** `a-y-a-n-das/opentern`
    on GitHub, **public since 21 Oct 2026** (v0.1.2, the maintainer's go after a
    full history scan for secrets and personal data: clean). CI runs leaks, `cargo audit`, fmt, clippy
    and tests on Linux, plus clippy and tests on macOS 15 and Windows
@@ -81,7 +81,7 @@ plus `OPENTERN_CLAUDE` pointed at a throwaway stand-in CLI that replays one
 scripted turn (like `claude/fake_claude.py`; keep it out of the repo).
 `site/` (static: `index.html`, `style.css`, `site.js`, fonts, `media/`) in
 Spotsie's style and Opentern's theme colours, published by `pages.yml` to
-https://ahaan-shah.github.io/opentern/ on pushes touching `site/`. Install lines
+https://a-y-a-n-das.github.io/opentern/ on pushes touching `site/`. Install lines
 must match `install.sh` / `install.ps1` and the README.
 
 ## Releasing (only when asked; same as Magpie and Spotsie)

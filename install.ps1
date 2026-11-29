@@ -1,6 +1,6 @@
 # Opentern installer for Windows.
 #
-#   irm https://raw.githubusercontent.com/ahaan-shah/opentern/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/a-y-a-n-das/opentern/main/install.ps1 | iex
 #
 # Downloads the latest installer, checks its SHA-256 against the release's
 # SHA256SUMS, and installs Opentern for the current user (no admin prompt).
@@ -89,7 +89,7 @@
         [Console]::Write("`r$e[K  $green$bar$reset  $($pct.PadLeft(4))  $dim$size$reset")
     }
 
-    $repo = 'ahaan-shah/opentern'
+    $repo = 'a-y-a-n-das/opentern'
     $version = $null
     if ($env:OPENTERN_VERSION) {
         $version = $env:OPENTERN_VERSION.TrimStart('v')

@@ -656,7 +656,7 @@ pub const UPDATED_FROM_ENV: &str = "OPENTERN_UPDATED_FROM";
 const SEEN_KEY: &str = "seen_version";
 
 pub fn release_url(version: &str) -> String {
-    format!("https://github.com/ahaan-shah/opentern/releases/tag/v{version}")
+    format!("https://github.com/a-y-a-n-das/opentern/releases/tag/v{version}")
 }
 
 /// The notes to show on this launch: every release newer than the one this

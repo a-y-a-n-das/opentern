@@ -25,8 +25,8 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-const REPO: &str = "ahaan-shah/opentern";
-const LATEST: &str = "https://api.github.com/repos/ahaan-shah/opentern/releases/latest";
+const REPO: &str = "a-y-a-n-das/opentern";
+const LATEST: &str = "https://api.github.com/repos/a-y-a-n-das/opentern/releases/latest";
 const AGENT: &str = concat!("opentern/", env!("CARGO_PKG_VERSION"));
 
 #[derive(Clone, Debug, PartialEq)]
@@ -947,7 +947,7 @@ mod tests {
     #[ignore]
     fn live_release_download() {
         let base = std::env::var("RELEASE_BASE")
-            .unwrap_or_else(|_| "https://github.com/ahaan-shah/opentern/releases/latest/download".into());
+            .unwrap_or_else(|_| "https://github.com/a-y-a-n-das/opentern/releases/latest/download".into());
         let dir = tempfile::tempdir().unwrap();
         let name = "opentern-x86_64-unknown-linux-gnu.tar.gz";
         let t = std::time::Instant::now();

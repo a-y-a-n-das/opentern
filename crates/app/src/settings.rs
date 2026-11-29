@@ -849,10 +849,10 @@ impl App {
                 )));
             }
             if crate::widgets::secondary(ui, tr("Release notes")).clicked() {
-                crate::app::open_url("https://github.com/ahaan-shah/opentern/releases");
+                crate::app::open_url("https://github.com/a-y-a-n-das/opentern/releases");
             }
             if crate::widgets::secondary(ui, tr("Source code")).clicked() {
-                crate::app::open_url("https://github.com/ahaan-shah/opentern");
+                crate::app::open_url("https://github.com/a-y-a-n-das/opentern");
             }
         });
     }

@@ -12,7 +12,7 @@ TradingView's Strategy Report, alerts, paper trading and a coding agent beside
 the chart. It's for analysis: it never places real orders. A native Rust app for Linux, macOS and Windows, with no account and no
 telemetry. Your data stays on your computer.
 
-[Website](https://ahaan-shah.github.io/opentern/) · [Install](#install) · [Features](#features) · [Scripting](#scripting) · [Keyboard](#keyboard) · [Your data](#your-data) · [Building](#building-from-source)
+[Website](https://a-y-a-n-das.github.io/opentern/) · [Install](#install) · [Features](#features) · [Scripting](#scripting) · [Keyboard](#keyboard) · [Your data](#your-data) · [Building](#building-from-source)
 
 <img src="site/media/home-dark.webp" alt="Opentern's chart with Bollinger Bands, RSI, a strategy and the watchlist" width="900">
 
@@ -155,7 +155,7 @@ choose to add a paid provider.
 ### Linux & macOS (one line)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ahaan-shah/opentern/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/a-y-a-n-das/opentern/main/install.sh | sh
 ```
 
 What the script does on each platform:
@@ -175,7 +175,7 @@ right-click the app and choose **Open**, or run
 In PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/ahaan-shah/opentern/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/a-y-a-n-das/opentern/main/install.ps1 | iex
 ```
 
 This installs Opentern just for you (no admin prompt) into
@@ -183,13 +183,13 @@ This installs Opentern just for you (no admin prompt) into
 ARM64 PCs. To pin a version, run `$env:OPENTERN_VERSION = "0.2.3"` first.
 
 Prefer a regular installer? Download
-[`Opentern-windows-setup.exe`](https://github.com/ahaan-shah/opentern/releases/latest/download/Opentern-windows-setup.exe)
+[`Opentern-windows-setup.exe`](https://github.com/a-y-a-n-das/opentern/releases/latest/download/Opentern-windows-setup.exe)
 and run it. It isn't code-signed yet, so SmartScreen may say "Windows protected
 your PC". Click **More info**, then **Run anyway**.
 
 ### Other downloads
 
-The [latest release](https://github.com/ahaan-shah/opentern/releases/latest)
+The [latest release](https://github.com/a-y-a-n-das/opentern/releases/latest)
 also has portable archives (`.tar.gz` for Linux x86-64 and ARM64, `.zip` for
 Windows x64 and ARM64) and the macOS disk image.
 
@@ -283,7 +283,7 @@ made-up prices. It doesn't go online and doesn't touch your real data.
 ## Building from source
 
 ```bash
-git clone https://github.com/ahaan-shah/opentern.git
+git clone https://github.com/a-y-a-n-das/opentern.git
 cd opentern
 cargo run --release
 ```

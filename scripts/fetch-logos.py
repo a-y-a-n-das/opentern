@@ -37,7 +37,7 @@ THESVG = "@thesvg/icons@3.3.14"
 MIRRORS = ["https://unpkg.com/", "https://cdn.jsdelivr.net/npm/"]
 NIFTY500 = ROOT / "crates" / "data" / "assets" / "overview" / "nifty500.csv"
 # Wikimedia asks scripts to name themselves.
-WIKI_UA = {"User-Agent": "Opentern logo script (https://github.com/ahaan-shah/opentern)"}
+WIKI_UA = {"User-Agent": "Opentern logo script (https://github.com/a-y-a-n-das/opentern)"}
 NSE_ITEM = "Q638740"  # National Stock Exchange of India on Wikidata
 WIDEST = 2.6  # widest logo (width / height) still legible on a disc
 # Wikidata matches that show a company's old brand (Vodafone Idea is "Vi" now).
