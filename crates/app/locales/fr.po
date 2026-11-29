@@ -3527,6 +3527,9 @@ msgstr "Une seule fois"
 msgid "Opacity"
 msgstr "Opacité"
 
+msgid "Open"
+msgstr "Ouvert"
+
 msgid "Open Local Network settings"
 msgstr "Ouvrir les réglages du réseau local"
 
@@ -3581,6 +3584,9 @@ msgstr "{0} ouvert"
 #, message
 msgid "Opened {0} in the editor"
 msgstr "{0} ouvert dans l'éditeur"
+
+msgid "Opens in {span}"
+msgstr "Ouvre dans {span}"
 
 msgid "Opentern couldn't start"
 msgstr "Opentern n'a pas pu démarrer"

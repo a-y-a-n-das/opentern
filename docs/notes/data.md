@@ -86,7 +86,8 @@ every data change (scripts re-run on it).
   thread at start.
 - `opentern_core::calendar`: NYSE holidays and early closes by rule, NSE 2025 holidays
   as announced (**add 2026's when the NSE publishes them**), forex Sun 17:00–Fri 17:00 NY,
-  crypto always open. The legend shows a market open/closed dot with the next open.
+  crypto always open. The legend shows a labeled Open/Closed chip; closed markets
+  show a countdown to their next open.
 - Corporate actions: `yahoo::Corporate` (dividends, splits, from Yahoo for stocks and
   funds whatever the price source) → `Event::Corporate` → D/S markers at the bottom of
   the price pane (hover for details) and the ADJ toggle (dividend back-adjustment;

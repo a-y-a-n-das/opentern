@@ -3527,6 +3527,9 @@ msgstr "仅一次"
 msgid "Opacity"
 msgstr "不透明度"
 
+msgid "Open"
+msgstr "开市"
+
 msgid "Open Local Network settings"
 msgstr "打开本地网络设置"
 
@@ -3581,6 +3584,9 @@ msgstr "已打开 {0}"
 #, message
 msgid "Opened {0} in the editor"
 msgstr "已在编辑器中打开 {0}"
+
+msgid "Opens in {span}"
+msgstr "{span}后开市"
 
 msgid "Opentern couldn't start"
 msgstr "Opentern 无法启动"

@@ -1481,9 +1481,9 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
 
                 if params.always_show_stats {
                     let pnl = if params.currency.is_empty() {
-                        format!("{:+.*}", g.decimals, open_pnl)
+                        format!("{open_pnl:+.2}")
                     } else {
-                        format!("{:+.*} {}", g.decimals, open_pnl, params.currency)
+                        format!("{open_pnl:+.2} {}", params.currency)
                     };
                     let quantity = format!("{:.*}", params.qty_decimals, qty);
                     let ratio = format!("{rr:.2}");

@@ -4,6 +4,7 @@
 
 ### New
 - **Search OANDA forex and CME futures by their usual tickers.** With OANDA credentials, plain searches like `EURUSD` include the account's available OANDA pairs. CME roots such as `6E`, `6B`, `ES` and `NQ` find their front-month continuous futures, while Yahoo's dated CME contracts keep exchange and expiry labels.
+- **Add vertical sections directly from a watchlist's header.** This is available even when the workspace has only one watchlist; horizontal watchlist tabs remain unchanged.
 - **Resizable multi-chart layouts.** Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts.
 - **Upgraded drawing tools and Settings dialogs.** Drawing tools now match TradingView's feature depth:
   - **Drawing Settings panel**: Double-clicking any drawing or clicking the gear icon on the floating toolbar opens a compact, draggable panel with Style, Text, Coordinates, Inputs, and Visibility tabs. The chart remains interactive while it is open.
@@ -16,6 +17,7 @@
 - **Compact Change interval popover**: Redesigned as a floating popover card over the chart with an info icon, keyboard shortcut guidance tooltip, and live interval name resolution (e.g., "1 minute", "4 hours").
 
 ### Changed
+- **Clearer chart header at a glance.** The symbol title is slightly larger, OHLC values use high-contrast monochrome text, and the market chip says Open or Closed. Closed markets show a live countdown to their next open.
 - **Drawing templates are one click away** on the floating drawing bar, right
   after its drag handle. Applying a template or editing a drawing's style makes
   it the saved default for the next drawing of that tool.

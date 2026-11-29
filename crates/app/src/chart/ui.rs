@@ -3019,6 +3019,15 @@ const LEGEND_BUTTONS: f32 = 5.0 * (LEGEND_BTN + 2.0);
 const LEGEND_BTN: f32 = 24.0;
 const STUDY_ROW: f32 = 24.0;
 
+fn opens_in(next_open: Option<i64>, now: i64) -> Option<String> {
+    let remaining = next_open?.saturating_sub(now);
+    if remaining <= 0 {
+        return None;
+    }
+    let span = format::span(std::time::Duration::from_millis(remaining as u64));
+    Some(trf!("Opens in {span}"))
+}
+
 #[allow(clippy::too_many_arguments)]
 fn legend(
     ui: &mut Ui,
@@ -3034,7 +3043,7 @@ fn legend(
     let plot = geos.iter().fold(egui::Rect::NOTHING, |r, g| r.union(g.rect));
     let painter = ui.painter().with_clip_rect(plot);
     let font = theme::regular(12.5);
-    let bold = theme::semibold(13.0);
+    let symbol_title = theme::semibold(14.0);
     let n = chart.bars.len();
     let st = chart.style.clone();
     let prec = chart.precision();
@@ -3056,7 +3065,7 @@ fn legend(
                 }
                 None => pos,
             };
-            let r = painter.text(tpos, Align2::LEFT_TOP, &title, bold.clone(), pal.text);
+            let r = painter.text(tpos, Align2::LEFT_TOP, &title, symbol_title.clone(), pal.text);
             let mut xx = r.right() + 10.0;
             // Market open or closed (not for crypto, which never closes,
             // nor a rate published once a day).
@@ -3067,16 +3076,51 @@ fn legend(
             } else if market != opentern_core::calendar::Market::Crypto {
                 let now = jiff::Timestamp::now().as_millisecond();
                 let state = opentern_core::calendar::state(market, now);
-                let (col, tip) = match &state {
-                    opentern_core::calendar::State::Open => (t.pos, tr("Market open").to_string()),
+                let (label, text_col, dot_col, tip, next_open) = match &state {
+                    opentern_core::calendar::State::Open => (
+                        tr("Open").to_string(),
+                        t.pos,
+                        t.pos,
+                        tr("Market open").to_string(),
+                        None,
+                    ),
                     opentern_core::calendar::State::Closed(next) => {
                         let when = next
                             .and_then(|n| jiff::Timestamp::from_millisecond(n).ok())
                             .map(|ts| trf!(" · opens {}", date(&ts.to_zoned(chart.tz.clone()), "%a %H:%M")))
                             .unwrap_or_default();
-                        (t.text3, trf!("Market closed{when}"))
+                        (
+                            tr("Closed").to_string(),
+                            t.text2,
+                            t.text3,
+                            trf!("Market closed{when}"),
+                            *next,
+                        )
                     }
                 };
+                let status_g = painter.layout_no_wrap(label, theme::semibold(11.0), text_col);
+                let status_r = Rect::from_min_size(pos2(xx + 4.0, pos.y + 1.0), status_g.size() + vec2(18.0, 4.0));
+                painter.rect_filled(status_r, CornerRadius::same(5), dot_col.gamma_multiply(0.12));
+                painter.circle_filled(pos2(status_r.left() + 7.0, status_r.center().y), 2.5, dot_col);
+                painter.galley(status_r.min + vec2(12.0, 2.0), status_g, text_col);
+                ui.interact(status_r, ui.id().with("market-state"), Sense::hover())
+                    .on_hover_text(tip.clone());
+                xx = status_r.right() + 6.0;
+                if let Some(opens) = opens_in(next_open, now) {
+                    let r = painter.text(
+                        pos2(xx, pos.y + 2.0),
+                        Align2::LEFT_TOP,
+                        opens,
+                        theme::semibold(11.0),
+                        t.text2,
+                    );
+                    xx = r.right() + 8.0;
+                    if let Some(next) = next_open {
+                        let wait_ms = next.saturating_sub(now).clamp(1, 60_000) as u64;
+                        ui.ctx()
+                            .request_repaint_after(std::time::Duration::from_millis(wait_ms));
+                    }
+                }
                 let c = pos2(xx + 3.0, pos.y + 9.0);
                 // Pre-market or after hours: TradingView's sun or moon, with
                 // the price in the tooltip.
@@ -3104,15 +3148,14 @@ fn legend(
                         );
                         (tip, 20.0)
                     }
-                    None => {
-                        painter.circle_filled(c, 3.5, col);
-                        (tip, 14.0)
-                    }
+                    None => (String::new(), 0.0),
                 };
-                let hit = Rect::from_center_size(c + vec2((w - 14.0) / 2.0, 0.0), vec2(w, 14.0));
-                ui.interact(hit, ui.id().with("market-state"), Sense::hover())
-                    .on_hover_text(tip);
-                xx += w + 2.0;
+                if w > 0.0 {
+                    let hit = Rect::from_center_size(c + vec2((w - 14.0) / 2.0, 0.0), vec2(w, 14.0));
+                    ui.interact(hit, ui.id().with("extended-market-state"), Sense::hover())
+                        .on_hover_text(tip);
+                    xx += w + 2.0;
+                }
             }
             // Free futures prices run behind the exchange (CME's rule).
             if let Some(min) = opentern_data::hub::delayed_minutes(&chart.symbol) {
@@ -3164,6 +3207,7 @@ fn legend(
                 let b = chart.bars[i];
                 let up = bar_color(chart, i, &b);
                 let vc = c32(if up { st.up_body } else { st.down_body });
+                let ohlc_color = if t.dark { Color32::WHITE } else { Color32::BLACK };
                 // A rate's open, high and low are its close: one value.
                 let values: &[(&str, f64)] = if daily_only {
                     &[("C", b.close)]
@@ -3171,13 +3215,13 @@ fn legend(
                     &[("O", b.open), ("H", b.high), ("L", b.low), ("C", b.close)]
                 };
                 for &(l, v) in values {
-                    let r1 = painter.text(pos2(xx, pos.y + 1.0), Align2::LEFT_TOP, l, font.clone(), pal.text2);
+                    let r1 = painter.text(pos2(xx, pos.y + 1.0), Align2::LEFT_TOP, l, font.clone(), ohlc_color);
                     let r2 = painter.text(
                         pos2(r1.right() + 3.0, pos.y + 1.0),
                         Align2::LEFT_TOP,
                         format::price(v, prec),
                         font.clone(),
-                        vc,
+                        ohlc_color,
                     );
                     xx = r2.right() + 8.0;
                 }
@@ -3548,8 +3592,16 @@ fn legend_backing(
 
 #[cfg(test)]
 mod tests {
-    use super::next_second;
+    use super::{next_second, opens_in};
     use std::time::Duration;
+
+    #[test]
+    fn market_open_countdown_shows_the_remaining_time() {
+        assert_eq!(opens_in(Some(2 * 3_600_000), 0).as_deref(), Some("Opens in 2 h"));
+        assert_eq!(opens_in(Some(2 * 86_400_000), 0).as_deref(), Some("Opens in 2 days"));
+        assert_eq!(opens_in(Some(0), 0), None);
+        assert_eq!(opens_in(None, 0), None);
+    }
 
     /// The countdown wakes just after its shown second turns over, whenever
     /// the frame that asks happens to be.

@@ -2207,6 +2207,32 @@ mod formula_tests {
     }
 
     #[test]
+    fn a_single_watchlist_can_add_a_vertical_section_from_its_header() {
+        use crate::watchlists::Item;
+
+        let mut d = Driver::new("watch-section-add");
+        assert_eq!(d.app.watchlists.len(), 1);
+        d.frame(vec![]);
+
+        let title = d
+            .text_rects("Watchlist")
+            .into_iter()
+            .min_by(|a, b| a.top().total_cmp(&b.top()))
+            .expect("watchlist title");
+        let add_section = d
+            .text_rects(crate::icons::ph::ROWS)
+            .into_iter()
+            .find(|r| (r.center().y - title.center().y).abs() < 6.0 && r.left() > title.right())
+            .expect("add-section button");
+        d.click(add_section.center());
+
+        assert!(matches!(
+            d.app.watchlists[d.app.active_list].items.last(),
+            Some(Item::Section { section, .. }) if section == "New section"
+        ));
+    }
+
+    #[test]
     fn the_watchlist_and_the_chart_show_one_price() {
         let mut d = Driver::new("one-price");
         let id = d.app.chart.symbol.id.clone();

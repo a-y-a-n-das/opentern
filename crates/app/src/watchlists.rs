@@ -380,6 +380,9 @@ impl App {
                 if crate::widgets::tool_button(ui, t, ph::PLUS, "", false, 28.0).clicked() {
                     self.modal = Some(crate::dialogs::Modal::Symbol(crate::dialogs::SymbolSearch::adding()));
                 }
+                if crate::widgets::tool_button(ui, t, ph::ROWS, tr("Add section"), false, 28.0).clicked() {
+                    add_section = true;
+                }
                 let id = state_id("search");
                 let open = ui.data(|d| d.get_temp::<Option<String>>(id)).flatten().is_some();
                 if self.watchlists.len() > 1

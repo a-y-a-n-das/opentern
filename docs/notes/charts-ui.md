@@ -185,7 +185,8 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   rail button beside the theme switch opens it. Alt A / Alt S ignore Shift. Alt W puts the chart symbol at the end of the open list's top section (Ctrl W closes editor tabs, Cmd W windows on macOS).
 - Watchlists (`watchlists.rs`): `Item::{Section, Symbol}` (untagged JSON, so
   old symbol arrays load), `Watchlist::symbols()`; title button with a menu
-  (rename, add section, new list, delete), switcher circles, drag to reorder
+  (rename, add section, new list, delete), a dedicated header button to add a
+  section even when there is only one list, switcher circles, drag to reorder
   or move symbols between vertical sections in the active list, sections fold.
   Horizontal list tabs remain. Still `watch-sections` splits the starter list.
 - Hotlists: `HotMarket::India` = NIFTY 50 via Yahoo spark (20 symbols a

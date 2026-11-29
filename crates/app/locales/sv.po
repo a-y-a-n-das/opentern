@@ -3527,6 +3527,9 @@ msgstr "Bara en gång"
 msgid "Opacity"
 msgstr "Opacitet"
 
+msgid "Open"
+msgstr "Öppet"
+
 msgid "Open Local Network settings"
 msgstr "Öppna inställningar för lokalt nätverk"
 
@@ -3581,6 +3584,9 @@ msgstr "Öppnade {0}"
 #, message
 msgid "Opened {0} in the editor"
 msgstr "Öppnade {0} i redigeraren"
+
+msgid "Opens in {span}"
+msgstr "Öppnar om {span}"
 
 msgid "Opentern couldn't start"
 msgstr "Opentern kunde inte starta"
