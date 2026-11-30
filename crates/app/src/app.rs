@@ -343,6 +343,15 @@ impl App {
                 app.draw_styles.insert(*tool, style);
             }
         }
+        // Also load default templates from tool-specific template kinds.
+        for tool in crate::chart::draw::Tool::ALL {
+            let kind = crate::dialogs::TemplateKind::Drawing(tool);
+            if let Some(t) = app.store.default_template(&kind.key()) {
+                if let Ok(style) = serde_json::from_str::<DrawStyle>(&t.json) {
+                    app.draw_styles.insert(tool, style);
+                }
+            }
+        }
         app.send_credentials();
         match saved {
             Some(l) => app.install_layout(l),
@@ -929,6 +938,8 @@ impl App {
     pub(crate) fn reset_drawing_default(&mut self, tool: Tool) {
         if self.draw_styles.remove(&tool).is_some() {
             let _ = self.store.delete_template("drawing", &tool.key());
+            let kind = crate::dialogs::TemplateKind::Drawing(tool);
+            let _ = self.store.set_default_template(&kind.key(), None);
         }
     }
 
@@ -1164,14 +1175,19 @@ impl App {
             // The selected drawing's style, else what new ones would get.
             TemplateKind::Drawing(tool) => {
                 let style = self.drawing_style_now(*tool);
-                self.save_drawing_default(*tool, &style);
+                self.draw_styles.insert(*tool, style.clone());
                 serde_json::to_string(&style).ok()
             }
         };
-        if let Some(j) = json
-            && let Err(e) = self.store.save_template(&kind.key(), name, &j)
-        {
-            crate::diag::crumb(format!("couldn't save template: {e}"));
+        if let Some(j) = json {
+            if let Err(e) = self.store.save_template(&kind.key(), name, &j) {
+                crate::diag::crumb(format!("couldn't save template: {e}"));
+                return;
+            }
+            // Mark this template as the default for its kind, so it's used for new drawings/indicators.
+            if let Err(e) = self.store.set_default_template(&kind.key(), Some(name)) {
+                crate::diag::crumb(format!("couldn't set default template: {e}"));
+            }
         }
     }
 
