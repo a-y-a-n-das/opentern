@@ -745,6 +745,12 @@ msgstr "ボックスサイズ"
 msgid "Boxing Day"
 msgstr "ボクシング・デー"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "ブラシ"
 
@@ -2682,6 +2688,9 @@ msgstr "読み込み中…"
 
 msgid "Local"
 msgstr "ローカル"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "送信"
 msgid "Send a test email"
 msgstr "テストメールを送信"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "送信先"
 
 msgid "Send to another device"
 msgstr "別のデバイスに送信"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "{peer}に送信中"
@@ -5601,6 +5616,9 @@ msgstr "元に戻す"
 
 msgid "Union Budget session"
 msgstr "連邦予算セッション"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "未実現"

@@ -1538,6 +1538,16 @@ impl Chart {
         self.redo.clear();
     }
 
+    pub fn edit_drawing(&mut self, id: u64, f: impl FnOnce(&mut draw::Drawing)) {
+        if self.drawings.iter().any(|d| d.id == id) {
+            self.push_undo();
+            if let Some(d) = self.drawings.iter_mut().find(|d| d.id == id) {
+                f(d);
+                self.drawings_changed += 1;
+            }
+        }
+    }
+
     pub fn bring_drawing_front(&mut self, id: u64) {
         if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
             self.push_undo();

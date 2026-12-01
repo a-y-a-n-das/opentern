@@ -24,6 +24,7 @@ pub struct DrawUi {
     pub box_select: Option<(Pos2, Pos2)>,
     pub hovered: Option<u64>,
     pub open_settings: Option<u64>,
+    pub context_menu: Option<u64>,
     last_click: Option<(f64, Pos2, u64)>,
     placing: Option<Drawing>,
     clicks: usize,
@@ -360,10 +361,19 @@ pub fn handle(
     if let Some((_, part, locked)) = hover {
         let icon = match (part, locked || tools.lock_all) {
             (_, true) => egui::CursorIcon::Default,
-            (Part::Point(_), _) => egui::CursorIcon::Grab,
-            (Part::Body, _) => egui::CursorIcon::Move,
+            (Part::Point(_), _) => egui::CursorIcon::ResizeNwSe,
+            (Part::Body, _) => egui::CursorIcon::PointingHand,
         };
         ui.ctx().set_cursor_icon(icon);
+    }
+    if resp.secondary_clicked()
+        && let Some(p) = press.or(pointer)
+    {
+        if let Some((id, _, _)) = hit_at(p) {
+            du.selected = Some(id);
+            du.multi_selected.clear();
+            du.context_menu = Some(id);
+        }
     }
     if tools.tool == Tool::Eraser {
         if resp.clicked()

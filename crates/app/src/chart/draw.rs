@@ -1486,7 +1486,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                 let (up_t, up_s) = (yt < ye, ys < ye);
                 let place = |up: bool| if up { Align2::CENTER_BOTTOM } else { Align2::CENTER_TOP };
 
-                if params.show_price_labels {
+                if sel && params.show_price_labels {
                     let target_str = format!(
                         "Target: {} ({:+.2}%) {}, Amount: {:.0}",
                         format::price(t, g.decimals),

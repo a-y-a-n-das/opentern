@@ -745,6 +745,12 @@ msgstr "Taille de boîte"
 msgid "Boxing Day"
 msgstr "Boxing Day"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "Pinceau"
 
@@ -2682,6 +2688,9 @@ msgstr "Chargement…"
 
 msgid "Local"
 msgstr "Local"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "Envoyer"
 msgid "Send a test email"
 msgstr "Envoyer un e-mail de test"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "Envoyer à"
 
 msgid "Send to another device"
 msgstr "Envoyer à un autre appareil"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "Envoi à {peer}"
@@ -5601,6 +5616,9 @@ msgstr "Annuler"
 
 msgid "Union Budget session"
 msgstr "Séance du budget de l'Union"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "Latent"

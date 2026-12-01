@@ -745,6 +745,12 @@ msgstr "Boxstorlek"
 msgid "Boxing Day"
 msgstr "Annandag jul"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "Pensel"
 
@@ -2682,6 +2688,9 @@ msgstr "Laddar…"
 
 msgid "Local"
 msgstr "Lokal"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "Skicka"
 msgid "Send a test email"
 msgstr "Skicka ett testmejl"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "Skicka till"
 
 msgid "Send to another device"
 msgstr "Skicka till en annan enhet"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "Skickar till {peer}"
@@ -5601,6 +5616,9 @@ msgstr "Ångra"
 
 msgid "Union Budget session"
 msgstr "Budgetsession"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "Orealiserat"

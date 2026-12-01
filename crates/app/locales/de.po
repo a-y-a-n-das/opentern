@@ -745,6 +745,12 @@ msgstr "Boxgröße"
 msgid "Boxing Day"
 msgstr "Boxing Day"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "Pinsel"
 
@@ -2682,6 +2688,9 @@ msgstr "Wird geladen…"
 
 msgid "Local"
 msgstr "Lokal"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "Senden"
 msgid "Send a test email"
 msgstr "Test-E-Mail senden"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "Senden an"
 
 msgid "Send to another device"
 msgstr "An ein anderes Gerät senden"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "Sende an {peer}"
@@ -5601,6 +5616,9 @@ msgstr "Rückgängig"
 
 msgid "Union Budget session"
 msgstr "Sitzung zum Unionshaushalt"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "Unrealisiert"

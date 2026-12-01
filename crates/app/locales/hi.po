@@ -745,6 +745,12 @@ msgstr "बॉक्स आकार"
 msgid "Boxing Day"
 msgstr "बॉक्सिंग डे"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "ब्रश"
 
@@ -2682,6 +2688,9 @@ msgstr "लोड हो रहा है…"
 
 msgid "Local"
 msgstr "स्थानीय"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "भेजें"
 msgid "Send a test email"
 msgstr "परीक्षण ईमेल भेजें"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "प्राप्तकर्ता"
 
 msgid "Send to another device"
 msgstr "दूसरे डिवाइस पर भेजें"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "{peer} को भेज रहे हैं"
@@ -5601,6 +5616,9 @@ msgstr "पूर्ववत करें"
 
 msgid "Union Budget session"
 msgstr "केंद्रीय बजट सत्र"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "अप्राप्त"

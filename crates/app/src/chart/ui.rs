@@ -985,6 +985,59 @@ pub fn show(
         }
         let _ = resp.on_hover_cursor(egui::CursorIcon::ResizeVertical);
     }
+    if let Some(id) = cui.draw.context_menu {
+        let pos = ui.ctx().pointer_hover_pos().unwrap_or_else(|| full.center());
+        egui::Window::new("DrawingContext")
+            .title_bar(false)
+            .resizable(false)
+            .fixed_pos(pos)
+            .frame(egui::Frame::popup(&ui.style()).fill(t.bg))
+            .show(ui.ctx(), |ui| {
+                ui.set_width(180.0);
+                if ui.button(tr("Bring to front")).clicked() {
+                    chart.bring_drawing_front(id);
+                    cui.draw.context_menu = None;
+                }
+                if ui.button(tr("Send to back")).clicked() {
+                    chart.send_drawing_back(id);
+                    cui.draw.context_menu = None;
+                }
+                if ui.button(tr("Bring forward")).clicked() {
+                    chart.bring_drawing_forward(id);
+                    cui.draw.context_menu = None;
+                }
+                if ui.button(tr("Send backward")).clicked() {
+                    chart.send_drawing_backward(id);
+                    cui.draw.context_menu = None;
+                }
+                ui.separator();
+                let locked = chart.drawings.iter().find(|d| d.id == id).is_some_and(|d| d.locked);
+                if ui.button(if locked { tr("Unlock") } else { tr("Lock") }).clicked() {
+                    chart.edit_drawing(id, |d| d.locked = !d.locked);
+                    cui.draw.context_menu = None;
+                }
+                let hidden = chart.drawings.iter().find(|d| d.id == id).is_some_and(|d| d.hidden);
+                if ui.button(if hidden { tr("Show") } else { tr("Hide") }).clicked() {
+                    chart.edit_drawing(id, |d| d.hidden = !d.hidden);
+                    cui.draw.context_menu = None;
+                }
+                if ui.button(tr("Remove")).clicked() {
+                    chart.push_undo();
+                    chart.drawings.retain(|d| d.id != id);
+                    chart.drawings_changed += 1;
+                    cui.draw.context_menu = None;
+                }
+                ui.separator();
+                if ui.button(tr("Settings...")).clicked() {
+                    cui.draw.open_settings = Some(id);
+                    cui.draw.context_menu = None;
+                }
+            });
+        if ui.input(|i| i.pointer.any_pressed() || i.key_pressed(egui::Key::Escape)) {
+            cui.draw.context_menu = None;
+        }
+    }
+
     // Keep the view sensible: some bars always on screen.
     let visible_bars = (plot_all.width() / chart.view.bar_w) as f64;
     let max_right = chart.last_index() + visible_bars * 0.8;

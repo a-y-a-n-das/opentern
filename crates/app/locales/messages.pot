@@ -745,6 +745,12 @@ msgstr ""
 msgid "Boxing Day"
 msgstr ""
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr ""
 
@@ -2681,6 +2687,9 @@ msgid "Loading…"
 msgstr ""
 
 msgid "Local"
+msgstr ""
+
+msgid "Lock"
 msgstr ""
 
 msgid "Lock / unlock"
@@ -4655,10 +4664,16 @@ msgstr ""
 msgid "Send a test email"
 msgstr ""
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr ""
 
 msgid "Send to another device"
+msgstr ""
+
+msgid "Send to back"
 msgstr ""
 
 msgid "Sending to {peer}"
@@ -5600,6 +5615,9 @@ msgid "Undo"
 msgstr ""
 
 msgid "Union Budget session"
+msgstr ""
+
+msgid "Unlock"
 msgstr ""
 
 msgid "Unrealized"

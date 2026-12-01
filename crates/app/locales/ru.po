@@ -745,6 +745,12 @@ msgstr "Размер блока"
 msgid "Boxing Day"
 msgstr "День подарков"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "Кисть"
 
@@ -2682,6 +2688,9 @@ msgstr "Загрузка…"
 
 msgid "Local"
 msgstr "Местное"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "Отправить"
 msgid "Send a test email"
 msgstr "Отправить тестовое письмо"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "Кому"
 
 msgid "Send to another device"
 msgstr "Отправить на другое устройство"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "Отправка на {peer}"
@@ -5601,6 +5616,9 @@ msgstr "Отменить"
 
 msgid "Union Budget session"
 msgstr "Сессия бюджета Индии"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "Нереализовано"

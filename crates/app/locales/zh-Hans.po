@@ -745,6 +745,12 @@ msgstr "砖块大小"
 msgid "Boxing Day"
 msgstr "节礼日"
 
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
 msgid "Brush"
 msgstr "画笔"
 
@@ -2682,6 +2688,9 @@ msgstr "加载中…"
 
 msgid "Local"
 msgstr "本地"
+
+msgid "Lock"
+msgstr ""
 
 msgid "Lock / unlock"
 msgstr ""
@@ -4655,11 +4664,17 @@ msgstr "发送"
 msgid "Send a test email"
 msgstr "发送测试邮件"
 
+msgid "Send backward"
+msgstr ""
+
 msgid "Send to"
 msgstr "发送到"
 
 msgid "Send to another device"
 msgstr "发送到另一台设备"
+
+msgid "Send to back"
+msgstr ""
 
 msgid "Sending to {peer}"
 msgstr "正在发送到 {peer}"
@@ -5601,6 +5616,9 @@ msgstr "撤销"
 
 msgid "Union Budget session"
 msgstr "联邦预算特别时段"
+
+msgid "Unlock"
+msgstr ""
 
 msgid "Unrealized"
 msgstr "未实现"
