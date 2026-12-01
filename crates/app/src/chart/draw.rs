@@ -1520,7 +1520,7 @@ pub fn paint(p: &Painter, d: &Drawing, g: &Geo, sel: bool, bg: Color32) {
                     );
                 }
 
-                if params.always_show_stats {
+                if sel && params.always_show_stats {
                     let pnl = if params.currency.is_empty() {
                         format!("{open_pnl:+.2}")
                     } else {
