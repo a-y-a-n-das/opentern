@@ -512,6 +512,9 @@ fn finish(chart: &mut Chart, du: &mut DrawUi) {
     if let Some(d) = du.placing.take() {
         chart.push_undo();
         du.selected = Some(d.id);
+        if d.tool == Tool::Text {
+            du.open_settings = Some(d.id);
+        }
         chart.drawings.push(d);
         chart.drawings_changed += 1;
         du.finished = true;

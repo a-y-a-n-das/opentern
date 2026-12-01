@@ -32,7 +32,9 @@ pub struct DrawingSettings {
 impl DrawingSettings {
     pub fn new(app: &App, id: u64) -> Option<DrawingSettings> {
         let d = app.chart.drawings.iter().find(|d| d.id == id)?.clone();
-        let tab = if matches!(d.tool, Tool::LongPosition | Tool::ShortPosition) {
+        let tab = if d.tool == Tool::Text {
+            Tab::Text
+        } else if matches!(d.tool, Tool::LongPosition | Tool::ShortPosition) {
             Tab::Inputs
         } else {
             Tab::Style
@@ -705,14 +707,16 @@ fn show_text_tab(ui: &mut Ui, t: &Theme, d: &mut Drawing) -> bool {
 
     ui.add_space(6.0);
     form_row(ui, t, tr("Text"), |ui| {
-        changed |= ui
-            .add(
-                egui::TextEdit::multiline(&mut d.text)
-                    .desired_width(280.0)
-                    .desired_rows(4)
-                    .hint_text(tr("Add text")),
-            )
-            .changed();
+        let resp = ui.add(
+            egui::TextEdit::multiline(&mut d.text)
+                .desired_width(280.0)
+                .desired_rows(4)
+                .hint_text(tr("Add text")),
+        );
+        if !resp.has_focus() {
+            resp.request_focus();
+        }
+        changed |= resp.changed();
     });
 
     changed

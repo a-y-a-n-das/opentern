@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.1 (2026-12-01)
+
+Drawing UX parity with TradingView: text tool opens settings and focuses text input immediately on placement with newline support on Enter, right-click context menu with Visual order submenu, pointer feedback (pointing hand on drawings, direction-aware resize cursors on anchors), temporary magnet disabling via Ctrl/Cmd/Alt, and hiding unselected long/short position stats.
+
 ## 0.4.0 (2026-11-29)
 
 Watchlist color tags, customizable accent, resizable multi-chart layouts, upgraded drawing tools with TradingView-parity settings, active alerts on chart, and improved indicator status-line controls.
