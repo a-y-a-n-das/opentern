@@ -5812,6 +5812,9 @@ msgstr "Sichtbarkeit"
 msgid "Visible Average Price"
 msgstr "Sichtbarer Durchschnittspreis"
 
+msgid "Visual order"
+msgstr ""
+
 msgid "Vol {0}"
 msgstr "Vol. {0}"
 

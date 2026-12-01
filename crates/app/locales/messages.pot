@@ -5812,6 +5812,9 @@ msgstr ""
 msgid "Visible Average Price"
 msgstr ""
 
+msgid "Visual order"
+msgstr ""
+
 msgid "Vol {0}"
 msgstr ""
 

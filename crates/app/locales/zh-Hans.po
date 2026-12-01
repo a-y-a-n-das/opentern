@@ -5812,6 +5812,9 @@ msgstr "可见性"
 msgid "Visible Average Price"
 msgstr "可见平均价"
 
+msgid "Visual order"
+msgstr ""
+
 msgid "Vol {0}"
 msgstr "成交量 {0}"
 

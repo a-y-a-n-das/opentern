@@ -5812,6 +5812,9 @@ msgstr "Synlighet"
 msgid "Visible Average Price"
 msgstr "Synligt snittpris"
 
+msgid "Visual order"
+msgstr ""
+
 msgid "Vol {0}"
 msgstr "Vol {0}"
 

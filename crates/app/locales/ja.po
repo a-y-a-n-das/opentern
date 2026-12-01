@@ -5812,6 +5812,9 @@ msgstr "表示"
 msgid "Visible Average Price"
 msgstr "可視平均価格"
 
+msgid "Visual order"
+msgstr ""
+
 msgid "Vol {0}"
 msgstr "出来高 {0}"
 

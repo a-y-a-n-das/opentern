@@ -994,22 +994,24 @@ pub fn show(
             .frame(egui::Frame::popup(&ui.style()).fill(t.bg))
             .show(ui.ctx(), |ui| {
                 ui.set_width(180.0);
-                if ui.button(tr("Bring to front")).clicked() {
-                    chart.bring_drawing_front(id);
-                    cui.draw.context_menu = None;
-                }
-                if ui.button(tr("Send to back")).clicked() {
-                    chart.send_drawing_back(id);
-                    cui.draw.context_menu = None;
-                }
-                if ui.button(tr("Bring forward")).clicked() {
-                    chart.bring_drawing_forward(id);
-                    cui.draw.context_menu = None;
-                }
-                if ui.button(tr("Send backward")).clicked() {
-                    chart.send_drawing_backward(id);
-                    cui.draw.context_menu = None;
-                }
+                ui.menu_button(tr("Visual order"), |ui| {
+                    if ui.button(tr("Bring to front")).clicked() {
+                        chart.bring_drawing_front(id);
+                        cui.draw.context_menu = None;
+                    }
+                    if ui.button(tr("Send to back")).clicked() {
+                        chart.send_drawing_back(id);
+                        cui.draw.context_menu = None;
+                    }
+                    if ui.button(tr("Bring forward")).clicked() {
+                        chart.bring_drawing_forward(id);
+                        cui.draw.context_menu = None;
+                    }
+                    if ui.button(tr("Send backward")).clicked() {
+                        chart.send_drawing_backward(id);
+                        cui.draw.context_menu = None;
+                    }
+                });
                 ui.separator();
                 let locked = chart.drawings.iter().find(|d| d.id == id).is_some_and(|d| d.locked);
                 if ui.button(if locked { tr("Unlock") } else { tr("Lock") }).clicked() {

@@ -5812,6 +5812,9 @@ msgstr "दृश्यता"
 msgid "Visible Average Price"
 msgstr "दृश्य औसत भाव"
 
+msgid "Visual order"
+msgstr ""
+
 msgid "Vol {0}"
 msgstr "वॉल्यूम {0}"
 
