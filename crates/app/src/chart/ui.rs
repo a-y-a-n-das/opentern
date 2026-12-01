@@ -530,7 +530,7 @@ pub fn show(
     let hover_idx = pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
     let mut effective_pointer = pointer;
     if let (Some(p), Some(hi)) = (pointer, hover_idx) {
-        if tools.magnet && !ui.input(|i| i.modifiers.alt)
+        if tools.magnet && !ui.input(|i| i.modifiers.alt || i.modifiers.command || i.modifiers.ctrl)
             && let Some(g) = geos.first()
             && let Some(bar) = chart.bars.get(hi as usize)
         {

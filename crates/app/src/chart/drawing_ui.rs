@@ -122,7 +122,7 @@ pub fn handle(
     // A drag is recognised a few pixels after the button went down; aim it
     // where the button went down (a thin line may be out of reach by then).
     let origin = ui.input(|i| i.pointer.press_origin()).or(press);
-    let magnet = tools.magnet && !ui.input(|i| i.modifiers.alt);
+    let magnet = tools.magnet && !ui.input(|i| i.modifiers.alt || i.modifiers.command || i.modifiers.ctrl);
     let anchor_at = |chart: &Chart, p: Pos2| {
         let g = geo(chart, x, y, rect);
         let mut a = g.anchor(p);
@@ -358,10 +358,17 @@ pub fn handle(
     }
     let hover = pointer.and_then(hit_at);
     du.hovered = hover.map(|h| h.0);
-    if let Some((_, part, locked)) = hover {
+    if let Some((id, part, locked)) = hover {
         let icon = match (part, locked || tools.lock_all) {
             (_, true) => egui::CursorIcon::Default,
-            (Part::Point(_), _) => egui::CursorIcon::ResizeNwSe,
+            (Part::Point(_), _) => {
+                let tool = chart.drawings.iter().find(|d| d.id == id).map(|d| d.tool);
+                match tool {
+                    Some(Tool::HorizontalLine | Tool::HorizontalRay) => egui::CursorIcon::ResizeVertical,
+                    Some(Tool::VerticalLine) => egui::CursorIcon::ResizeHorizontal,
+                    _ => egui::CursorIcon::ResizeNwSe,
+                }
+            }
             (Part::Body, _) => egui::CursorIcon::PointingHand,
         };
         ui.ctx().set_cursor_icon(icon);
