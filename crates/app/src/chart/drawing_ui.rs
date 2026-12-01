@@ -251,8 +251,15 @@ pub fn handle(
                 *last = a;
             }
         }
-        // A click (or the start/end of a drag) places a point.
-        let place = resp.clicked() || resp.drag_started() || (resp.drag_stopped() && du.placing.is_some());
+        if resp.drag_stopped() && du.placing.is_some() {
+            du.clicks += 1;
+            if du.clicks >= tools.tool.points() {
+                finish(chart, du);
+            }
+            return true;
+        }
+        // A click (or the start of a drag) places a point.
+        let place = resp.clicked() || resp.drag_started();
         let at = if resp.drag_started() { origin } else { press.or(pointer) };
         if place && let Some(p) = at {
             let a = if shift

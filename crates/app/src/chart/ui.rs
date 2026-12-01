@@ -1333,7 +1333,14 @@ pub fn show(
                     (chart.style.countdown && chart.status == Status::Live && !chart.style.kind.time_free())
                         .then(|| chart.tf.millis())
                         .flatten()
-                        .map(|len| format::countdown(b.time + len - jiff::Timestamp::now().as_millisecond()));
+                        .map(|len| {
+                            let mut close = b.time + len;
+                            let now = jiff::Timestamp::now().as_millisecond();
+                            while close <= now {
+                                close += len;
+                            }
+                            format::countdown(close - now)
+                        });
                 tags.push((yy, text, col, countdown));
             }
             // The pre-market or after-hours price, unless those bars show.

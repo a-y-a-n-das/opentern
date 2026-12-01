@@ -346,10 +346,10 @@ impl App {
         // Also load default templates from tool-specific template kinds.
         for tool in crate::chart::draw::Tool::ALL {
             let kind = crate::dialogs::TemplateKind::Drawing(tool);
-            if let Some(t) = app.store.default_template(&kind.key()) {
-                if let Ok(style) = serde_json::from_str::<DrawStyle>(&t.json) {
-                    app.draw_styles.insert(tool, style);
-                }
+            if let Some(t) = app.store.default_template(&kind.key())
+                && let Ok(style) = serde_json::from_str::<DrawStyle>(&t.json)
+            {
+                app.draw_styles.insert(tool, style);
             }
         }
         app.send_credentials();

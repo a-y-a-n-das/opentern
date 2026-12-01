@@ -569,21 +569,59 @@ impl App {
                     }
                 }
                 w::menu_rule(ui, t);
+                let custom_favs: Vec<Timeframe> = favs
+                    .iter()
+                    .copied()
+                    .filter(|tf| !Timeframe::STANDARD.contains(tf))
+                    .collect();
+                if !custom_favs.is_empty() {
+                    w::menu_heading(ui, t, tr("CUSTOM"));
+                    for tf in custom_favs {
+                        let (pick, star) = interval_row(ui, t, tf, self.chart.tf == tf, true);
+                        if star {
+                            self.toggle_interval_favorite(tf);
+                        } else if pick {
+                            self.set_interval_synced(tf);
+                            ui.close();
+                        }
+                    }
+                    w::menu_rule(ui, t);
+                }
+
                 let id = Id::new("custom-interval");
                 let mut text: String = ui.data(|d| d.get_temp(id)).unwrap_or_default();
-                let r = ui.add(
-                    w::field(&mut text)
-                        .hint_text(tr("Custom: 7m, 3h, 2D"))
-                        .desired_width(f32::INFINITY),
-                );
-                if r.lost_focus()
-                    && ui.input(|i| i.key_pressed(egui::Key::Enter))
-                    && let Some(tf) = Timeframe::parse(&text)
-                {
-                    self.set_interval_synced(tf);
-                    text.clear();
-                    ui.close();
-                }
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 4.0;
+                    let r = ui.add(
+                        w::field(&mut text)
+                            .hint_text(tr("Custom: 7m, 3h, 2D"))
+                            .desired_width(ui.available_width() - 24.0),
+                    );
+                    if r.lost_focus()
+                        && ui.input(|i| i.key_pressed(egui::Key::Enter))
+                        && let Some(tf) = Timeframe::parse(&text)
+                    {
+                        self.set_interval_synced(tf);
+                        text.clear();
+                        ui.close();
+                    }
+                    let parsed = Timeframe::parse(&text)
+                        .or_else(|| (!Timeframe::STANDARD.contains(&self.chart.tf)).then_some(self.chart.tf));
+                    if let Some(tf) = parsed {
+                        let fav = favs.contains(&tf);
+                        let (rect, resp) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::click());
+                        let c = if fav { t.warn } else { t.text2 };
+                        if fav {
+                            w::filled_star(ui.painter(), rect.center(), 6.0, c);
+                        } else {
+                            ui.painter()
+                                .text(rect.center(), Align2::CENTER_CENTER, ph::STAR, theme::regular(14.0), c);
+                        }
+                        if resp.clicked() {
+                            self.toggle_interval_favorite(tf);
+                        }
+                    }
+                });
                 ui.data_mut(|d| d.insert_temp(id, text));
             });
     }

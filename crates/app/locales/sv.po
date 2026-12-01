@@ -809,6 +809,9 @@ msgstr ""
 msgid "CSV"
 msgstr ""
 
+msgid "CUSTOM"
+msgstr ""
+
 msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
 msgstr "Beräknas på ett bredare urval av affärer sedan 1 mars 2016; tidigare värden är som de publicerades då."
 
