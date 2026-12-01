@@ -67,6 +67,18 @@ pub(crate) fn calendar_bucket(t: i64, tf: Timeframe) -> i64 {
     }
 }
 
+fn day_start_timestamp(t: i64, tz: &TimeZone) -> i64 {
+    let Ok(ts) = jiff::Timestamp::from_millisecond(t) else {
+        return t - t.rem_euclid(DAY);
+    };
+    let zoned = ts.to_zoned(tz.clone());
+    let date = zoned.date();
+    let Ok(midnight_zoned) = date.to_zoned(tz.clone()) else {
+        return t - t.rem_euclid(DAY);
+    };
+    midnight_zoned.timestamp().as_millisecond()
+}
+
 /// Resamples `base` (oldest first) into `tf`. `tz` is the exchange
 /// timezone, used for the start of each intraday day.
 pub fn resample(base: &[Bar], tf: Timeframe, tz: &TimeZone) -> Vec<Bar> {
@@ -79,7 +91,12 @@ pub fn resample(base: &[Bar], tf: Timeframe, tz: &TimeZone) -> Vec<Bar> {
             let d = local_day(b.time, tz);
             if d != day {
                 day = d;
-                anchor = b.time;
+                let midnight = day_start_timestamp(b.time, tz);
+                if b.time - midnight < 3_600_000 {
+                    anchor = midnight;
+                } else {
+                    anchor = b.time;
+                }
             }
             let len = len.unwrap_or(60_000);
             anchor + (b.time - anchor).div_euclid(len) * len
