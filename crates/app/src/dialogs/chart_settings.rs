@@ -529,6 +529,19 @@ fn canvas_tab(ui: &mut Ui, t: &Theme, s: &mut ChartStyle) -> bool {
                 }
             });
     });
+    section(ui, t, tr("Cursor"));
+    form_row(ui, t, tr("Cursor style"), |ui| {
+        changed |= crate::widgets::segmented(
+            ui,
+            t,
+            &mut s.cursor,
+            &[
+                (crate::chart::CursorStyle::Cross, tr("Cross")),
+                (crate::chart::CursorStyle::Dot, tr("Dot")),
+                (crate::chart::CursorStyle::Arrow, tr("Arrow")),
+            ],
+        );
+    });
     changed |= crate::widgets::checkbox(ui, &mut s.watermark, tr("Symbol watermark")).changed();
     let _ = c32;
     changed

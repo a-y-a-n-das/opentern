@@ -1411,6 +1411,12 @@ msgstr "累计盈亏"
 msgid "Currency"
 msgstr "货币"
 
+msgid "Cursor"
+msgstr ""
+
+msgid "Cursor style"
+msgstr ""
+
 msgid "Cursors"
 msgstr "光标"
 
@@ -1603,6 +1609,9 @@ msgstr "完成。"
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "完成。{errors} 个无法加载（悬停可查看原因）。"
+
+msgid "Dot"
+msgstr ""
 
 msgid "Dotted"
 msgstr "点线"

@@ -1411,6 +1411,12 @@ msgstr "Lucro acum."
 msgid "Currency"
 msgstr "Moeda"
 
+msgid "Cursor"
+msgstr ""
+
+msgid "Cursor style"
+msgstr ""
+
 msgid "Cursors"
 msgstr "Cursores"
 
@@ -1603,6 +1609,9 @@ msgstr "Concluído."
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "Concluído. {errors} não carregaram (passe o mouse para ver por quê)."
+
+msgid "Dot"
+msgstr ""
 
 msgid "Dotted"
 msgstr "Pontilhada"

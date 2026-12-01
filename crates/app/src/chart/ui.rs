@@ -4,7 +4,7 @@
 
 use super::paint::{self, XMap, YMap, band_quad, polyline, rect_mesh, snap, styled_hline, styled_vline};
 use super::scale;
-use super::style::{Palette, SeriesKind, c32};
+use super::style::{CursorStyle, Palette, SeriesKind, c32};
 use super::{Chart, CompareMode, StudyView};
 use crate::format;
 use crate::i18n::{date, tr, trf, trm};
@@ -527,6 +527,22 @@ pub fn show(
 
     // ---- interaction
     let pointer = ui.ctx().pointer_hover_pos().filter(|_| interactive);
+    let hover_idx = pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
+    let mut effective_pointer = pointer;
+    if let (Some(p), Some(hi)) = (pointer, hover_idx) {
+        if tools.magnet && !ui.input(|i| i.modifiers.alt)
+            && let Some(g) = geos.first()
+            && let Some(bar) = chart.bars.get(hi as usize)
+        {
+            let magnetic_price = super::draw::magnet(Some(bar), g.y.value(p.y), &g.y, p.y);
+            let target_y = g.y.y(magnetic_price);
+            if (target_y - p.y).abs() <= 30.0 {
+                let mut p_mod = p;
+                p_mod.y = target_y;
+                effective_pointer = Some(p_mod);
+            }
+        }
+    }
     let sense = |s: Sense| if interactive { s } else { Sense::hover() };
     let plot_resp = ui.interact(
         plot_all,
@@ -1542,8 +1558,11 @@ pub fn show(
         }
     }
     // ---- crosshair
-    let hover_idx = pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
-    if let (Some(p), Some(hi)) = (pointer, hover_idx) {
+    let hover_idx = effective_pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
+    if let (Some(p), Some(hi)) = (effective_pointer, hover_idx) {
+        if chart.style.cursor == CursorStyle::Dot && plot_all.contains(p) {
+            painter.circle_filled(p, 3.5, pal.crosshair);
+        }
         let xx = snap(x.x(hi), ppp);
         let stroke = Stroke::new(1.0, pal.crosshair);
         styled_vline(

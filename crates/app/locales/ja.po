@@ -1411,6 +1411,12 @@ msgstr "累積損益"
 msgid "Currency"
 msgstr "通貨"
 
+msgid "Cursor"
+msgstr ""
+
+msgid "Cursor style"
+msgstr ""
+
 msgid "Cursors"
 msgstr "カーソル"
 
@@ -1603,6 +1609,9 @@ msgstr "完了。"
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "完了。{errors}件は読み込めませんでした(カーソルを合わせると理由を表示)。"
+
+msgid "Dot"
+msgstr ""
 
 msgid "Dotted"
 msgstr "点線"

@@ -1411,6 +1411,12 @@ msgstr "Накопл. прибыль"
 msgid "Currency"
 msgstr "Валюта"
 
+msgid "Cursor"
+msgstr ""
+
+msgid "Cursor style"
+msgstr ""
+
 msgid "Cursors"
 msgstr "Курсоры"
 
@@ -1603,6 +1609,9 @@ msgstr "Готово."
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "Готово. Не загружено: {errors} (наведите, чтобы узнать почему)."
+
+msgid "Dot"
+msgstr ""
 
 msgid "Dotted"
 msgstr "Пунктир"

@@ -1411,6 +1411,12 @@ msgstr "संचयी लाभ"
 msgid "Currency"
 msgstr "मुद्रा"
 
+msgid "Cursor"
+msgstr ""
+
+msgid "Cursor style"
+msgstr ""
+
 msgid "Cursors"
 msgstr "कर्सर"
 
@@ -1603,6 +1609,9 @@ msgstr "हो गया।"
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "हो गया। {errors} लोड नहीं हुए (कारण देखने के लिए ऊपर ले जाएँ)।"
+
+msgid "Dot"
+msgstr ""
 
 msgid "Dotted"
 msgstr "बिंदीदार"

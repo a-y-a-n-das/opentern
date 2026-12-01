@@ -19,7 +19,7 @@ use opentern_core::{Bar, Symbol, Timeframe};
 use opentern_data::{Event, Status};
 use opentern_series::study::{Inputs, Instance, Meta, Placement, sessions};
 use serde::{Deserialize, Serialize};
-pub use style::{ChartStyle, StudyLook};
+pub use style::{ChartStyle, CursorStyle, StudyLook};
 
 /// Bars of empty space kept right of the last bar by default.
 pub const RIGHT_MARGIN: f64 = 6.0;
@@ -1536,6 +1536,44 @@ impl Chart {
         self.drawings = list;
         self.undo.clear();
         self.redo.clear();
+    }
+
+    pub fn bring_drawing_front(&mut self, id: u64) {
+        if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
+            self.push_undo();
+            let d = self.drawings.remove(pos);
+            self.drawings.push(d);
+            self.drawings_changed += 1;
+        }
+    }
+
+    pub fn send_drawing_back(&mut self, id: u64) {
+        if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
+            self.push_undo();
+            let d = self.drawings.remove(pos);
+            self.drawings.insert(0, d);
+            self.drawings_changed += 1;
+        }
+    }
+
+    pub fn bring_drawing_forward(&mut self, id: u64) {
+        if let Some(pos) = self.drawings.iter().position(|d| d.id == id)
+            && pos + 1 < self.drawings.len()
+        {
+            self.push_undo();
+            self.drawings.swap(pos, pos + 1);
+            self.drawings_changed += 1;
+        }
+    }
+
+    pub fn send_drawing_backward(&mut self, id: u64) {
+        if let Some(pos) = self.drawings.iter().position(|d| d.id == id)
+            && pos > 0
+        {
+            self.push_undo();
+            self.drawings.swap(pos, pos - 1);
+            self.drawings_changed += 1;
+        }
     }
 
     /// Scrolls to the latest bar and puts every scale back on auto.

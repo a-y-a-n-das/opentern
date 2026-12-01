@@ -60,7 +60,7 @@ pub fn bar_button(ui: &mut Ui, t: &Theme, icon: Option<&str>, text: &str, tip: &
     }
     let galley = ui.fonts_mut(|f| f.layout_job(job));
     let h = 30.0;
-    let w = (galley.size().x + 16.0).max(h);
+    let w = (galley.size().x + 20.0).max(h);
     let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
     let hover = motion::toggle(ui.ctx(), resp.id, resp.hovered(), motion::MICRO);
     if ui.is_rect_visible(rect) {

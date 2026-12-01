@@ -1411,6 +1411,12 @@ msgstr "Ack. vinst"
 msgid "Currency"
 msgstr "Valuta"
 
+msgid "Cursor"
+msgstr ""
+
+msgid "Cursor style"
+msgstr ""
+
 msgid "Cursors"
 msgstr "Markörer"
 
@@ -1603,6 +1609,9 @@ msgstr "Klart."
 #, message
 msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "Klart. {errors} kunde inte laddas (håll pekaren över för att se varför)."
+
+msgid "Dot"
+msgstr ""
 
 msgid "Dotted"
 msgstr "Prickad"

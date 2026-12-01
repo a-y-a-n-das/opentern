@@ -20,6 +20,22 @@ pub fn rgba(c: Color32) -> Rgba {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CursorStyle {
+    Cross,
+    Dot,
+    Arrow,
+}
+
+impl CursorStyle {
+    pub fn name(self) -> &'static str {
+        match self {
+            CursorStyle::Cross => nt!("Cross"),
+            CursorStyle::Dot => nt!("Dot"),
+            CursorStyle::Arrow => nt!("Arrow"),
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SeriesKind {
     Candles,
     HollowCandles,
@@ -189,6 +205,7 @@ pub struct ChartStyle {
     pub scale_text: Option<Rgba>,
     pub scale_font: u8,
     pub watermark: bool,
+    pub cursor: CursorStyle,
 }
 
 impl Default for ChartStyle {
@@ -197,6 +214,7 @@ impl Default for ChartStyle {
         let down = Rgba::hex(0xF23645);
         ChartStyle {
             kind: SeriesKind::Candles,
+            cursor: CursorStyle::Cross,
             up_body: up,
             down_body: down,
             up_border: up,
