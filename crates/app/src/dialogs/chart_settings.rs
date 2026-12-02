@@ -7,7 +7,7 @@ use super::study::line_style_name;
 use super::{Done, TemplateKind, form_row, frame, section};
 use crate::app::App;
 use crate::chart::ChartStyle;
-use crate::chart::style::{SeriesKind, c32, rgba};
+use crate::chart::style::{CursorStyle, SeriesKind, c32, rgba};
 use crate::i18n::{tr, trf};
 use crate::icons::ph;
 use crate::motion;
@@ -536,9 +536,9 @@ fn canvas_tab(ui: &mut Ui, t: &Theme, s: &mut ChartStyle) -> bool {
             t,
             &mut s.cursor,
             &[
-                (crate::chart::CursorStyle::Cross, tr("Cross")),
-                (crate::chart::CursorStyle::Dot, tr("Dot")),
-                (crate::chart::CursorStyle::Arrow, tr("Arrow")),
+                (CursorStyle::Cross, tr(CursorStyle::Cross.name())),
+                (CursorStyle::Dot, tr(CursorStyle::Dot.name())),
+                (CursorStyle::Arrow, tr(CursorStyle::Arrow.name())),
             ],
         );
     });

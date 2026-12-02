@@ -4,7 +4,8 @@
 
 use super::paint::{self, XMap, YMap, band_quad, polyline, rect_mesh, snap, styled_hline, styled_vline};
 use super::scale;
-use super::style::{CursorStyle, Palette, SeriesKind, c32};
+use super::CursorStyle;
+use super::style::{Palette, SeriesKind, c32};
 use super::{Chart, CompareMode, StudyView};
 use crate::format;
 use crate::i18n::{date, tr, trf, trm};
