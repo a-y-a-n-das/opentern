@@ -52,6 +52,9 @@ pub enum Action {
         text: String,
         pos: Pos2,
     },
+    OpenAlert,
+    OpenObjectTree,
+    SaveDrawingTemplate(crate::chart::draw::Tool),
 }
 
 /// Interaction state that isn't worth saving.
@@ -81,6 +84,7 @@ pub struct ChartUi {
     pub pinned_price: Option<f64>,
     /// Temporarily expanded chart pane; toggled by double-clicking its plot.
     pub zoomed_pane: Option<u64>,
+    pub copied_drawing: Option<super::draw::Drawing>,
 }
 
 impl Default for ChartUi {
@@ -99,6 +103,7 @@ impl Default for ChartUi {
             drawbar_pos: None,
             pinned_price: None,
             zoomed_pane: None,
+            copied_drawing: None,
         }
     }
 }
@@ -994,7 +999,30 @@ pub fn show(
             .fixed_pos(pos)
             .frame(egui::Frame::popup(&ui.style()).fill(t.bg))
             .show(ui.ctx(), |ui| {
-                ui.set_width(180.0);
+                ui.set_width(200.0);
+                if let Some(d) = chart.drawings.iter().find(|d| d.id == id) {
+                    let tool_name = tr(d.tool.name()).to_lowercase();
+                    if ui.button(trf!("Add alert on {}...", tool_name)).on_hover_text("Alt + A").clicked() {
+                        actions.push(Action::OpenAlert);
+                        cui.draw.context_menu = None;
+                    }
+                }
+                ui.separator();
+                if let Some(d) = chart.drawings.iter().find(|d| d.id == id) {
+                    let tool = d.tool;
+                    ui.menu_button(tr("Template"), |ui| {
+                        if ui.button(tr("Save As...")).clicked() {
+                            actions.push(Action::SaveDrawingTemplate(tool));
+                            cui.draw.context_menu = None;
+                        }
+                        if ui.button(tr("Reset to default")).clicked() {
+                            chart.edit_drawing(id, |d| {
+                                d.style = crate::chart::draw::DrawStyle::for_tool(d.tool);
+                            });
+                            cui.draw.context_menu = None;
+                        }
+                    });
+                }
                 ui.menu_button(tr("Visual order"), |ui| {
                     if ui.button(tr("Bring to front")).clicked() {
                         chart.bring_drawing_front(id);
@@ -1013,6 +1041,31 @@ pub fn show(
                         cui.draw.context_menu = None;
                     }
                 });
+                if ui.button(tr("Object tree")).clicked() {
+                    actions.push(Action::OpenObjectTree);
+                    cui.draw.context_menu = None;
+                }
+                ui.separator();
+                if ui.button(tr("Clone")).on_hover_text("Ctrl + Drag").clicked() {
+                    chart.push_undo();
+                    if let Some(d) = chart.drawings.iter().find(|d| d.id == id).cloned() {
+                        let mut clone = d;
+                        clone.id = chart.next_drawing_id();
+                        for pt in &mut clone.pts {
+                            pt.t += 3600_000;
+                            pt.p *= 1.001;
+                        }
+                        chart.drawings.push(clone);
+                        chart.drawings_changed += 1;
+                    }
+                    cui.draw.context_menu = None;
+                }
+                if ui.button(tr("Copy")).on_hover_text("Ctrl + C").clicked() {
+                    if let Some(d) = chart.drawings.iter().find(|d| d.id == id).cloned() {
+                        cui.copied_drawing = Some(d);
+                    }
+                    cui.draw.context_menu = None;
+                }
                 ui.separator();
                 let locked = chart.drawings.iter().find(|d| d.id == id).is_some_and(|d| d.locked);
                 if ui.button(if locked { tr("Unlock") } else { tr("Lock") }).clicked() {
@@ -1024,7 +1077,7 @@ pub fn show(
                     chart.edit_drawing(id, |d| d.hidden = !d.hidden);
                     cui.draw.context_menu = None;
                 }
-                if ui.button(tr("Remove")).clicked() {
+                if ui.button(tr("Remove")).on_hover_text("Del").clicked() {
                     chart.push_undo();
                     chart.drawings.retain(|d| d.id != id);
                     chart.drawings_changed += 1;
@@ -1131,6 +1184,8 @@ pub fn show(
     let clip_painter = |r: Rect| painter.with_clip_rect(r);
     if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
         let p = clip_painter(g.rect);
+        super::drawing_ui::paint(&p, chart, &cui.draw, tools, x, g.y, g.rect, pal.bg);
+        cui.main_rect = g.rect;
         // Volume and friends: their own scale in the bottom fifth.
         for s in chart
             .studies
@@ -1216,11 +1271,6 @@ pub fn show(
         }
     }
 
-    // ---- drawings, on the main pane
-    if let Some(g) = geos.first().filter(|g| g.rect.is_positive()) {
-        super::drawing_ui::paint(&painter, chart, &cui.draw, tools, x, g.y, g.rect, pal.bg);
-        cui.main_rect = g.rect;
-    }
 
     // ---- scales
     painter.vline(

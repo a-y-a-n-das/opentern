@@ -1266,6 +1266,14 @@ impl App {
                         pos,
                     })
                 }
+                Action::OpenAlert => self.open_alert_dialog(None),
+                Action::OpenObjectTree => self.layout.widget = Some(crate::shell::Widget::ObjectTree),
+                Action::SaveDrawingTemplate(tool) => {
+                    self.modal = Some(Modal::SaveTemplate {
+                        kind: crate::dialogs::TemplateKind::Drawing(tool),
+                        name: String::new(),
+                    });
+                }
             }
         }
     }
