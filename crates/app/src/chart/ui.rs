@@ -2,9 +2,9 @@
 //! paints series, studies, crosshair, legend and scale labels, the way
 //! TradingView arranges them.
 
+use super::CursorStyle;
 use super::paint::{self, XMap, YMap, band_quad, polyline, rect_mesh, snap, styled_hline, styled_vline};
 use super::scale;
-use super::CursorStyle;
 use super::style::{Palette, SeriesKind, c32};
 use super::{Chart, CompareMode, StudyView};
 use crate::format;
@@ -34,7 +34,7 @@ pub enum Action {
     /// on its legend row or price scale).
     CompareMenu(usize, Pos2),
     MoreHistory,
-    ChartMenu(Pos2, f64),
+    ChartMenu(Pos2, f64, Option<u64>),
     DeleteAlert(i64),
     EditAlert(i64),
     MoveAlert(i64, f64),
@@ -52,9 +52,6 @@ pub enum Action {
         text: String,
         pos: Pos2,
     },
-    OpenAlert,
-    OpenObjectTree,
-    SaveDrawingTemplate(crate::chart::draw::Tool),
 }
 
 /// Interaction state that isn't worth saving.
@@ -535,18 +532,18 @@ pub fn show(
     let pointer = ui.ctx().pointer_hover_pos().filter(|_| interactive);
     let hover_idx = pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
     let mut effective_pointer = pointer;
-    if let (Some(p), Some(hi)) = (pointer, hover_idx) {
-        if tools.magnet && !ui.input(|i| i.modifiers.alt || i.modifiers.command || i.modifiers.ctrl)
-            && let Some(g) = geos.first()
-            && let Some(bar) = chart.bars.get(hi as usize)
-        {
-            let magnetic_price = super::draw::magnet(Some(bar), g.y.value(p.y), &g.y, p.y);
-            let target_y = g.y.y(magnetic_price);
-            if (target_y - p.y).abs() <= 30.0 {
-                let mut p_mod = p;
-                p_mod.y = target_y;
-                effective_pointer = Some(p_mod);
-            }
+    if let (Some(p), Some(hi)) = (pointer, hover_idx)
+        && tools.magnet
+        && !ui.input(|i| i.modifiers.alt || i.modifiers.command || i.modifiers.ctrl)
+        && let Some(g) = geos.first()
+        && let Some(bar) = chart.bars.get(hi as usize)
+    {
+        let magnetic_price = super::draw::magnet(Some(bar), g.y.value(p.y), &g.y, p.y);
+        let target_y = g.y.y(magnetic_price);
+        if (target_y - p.y).abs() <= 30.0 {
+            let mut p_mod = p;
+            p_mod.y = target_y;
+            effective_pointer = Some(p_mod);
         }
     }
     let sense = |s: Sense| if interactive { s } else { Sense::hover() };
@@ -765,7 +762,7 @@ pub fn show(
         && let Some(p) = plot_resp.interact_pointer_pos()
     {
         let price = geos.first().map(|g| g.y.value(p.y)).unwrap_or(0.0);
-        actions.push(Action::ChartMenu(p, price));
+        actions.push(Action::ChartMenu(p, price, cui.draw.context_menu.take()));
     }
     if plot_resp.hovered() && interactive {
         let (scroll, zoom) = ui.input(|i| (i.smooth_scroll_delta, i.zoom_delta()));
@@ -991,109 +988,6 @@ pub fn show(
         }
         let _ = resp.on_hover_cursor(egui::CursorIcon::ResizeVertical);
     }
-    if let Some(id) = cui.draw.context_menu {
-        let pos = ui.ctx().pointer_hover_pos().unwrap_or_else(|| full.center());
-        egui::Window::new("DrawingContext")
-            .title_bar(false)
-            .resizable(false)
-            .fixed_pos(pos)
-            .frame(egui::Frame::popup(&ui.style()).fill(t.bg))
-            .show(ui.ctx(), |ui| {
-                ui.set_width(200.0);
-                if let Some(d) = chart.drawings.iter().find(|d| d.id == id) {
-                    let tool_name = tr(d.tool.name()).to_lowercase();
-                    if ui.button(trf!("Add alert on {}...", tool_name)).on_hover_text("Alt + A").clicked() {
-                        actions.push(Action::OpenAlert);
-                        cui.draw.context_menu = None;
-                    }
-                }
-                ui.separator();
-                if let Some(d) = chart.drawings.iter().find(|d| d.id == id) {
-                    let tool = d.tool;
-                    ui.menu_button(tr("Template"), |ui| {
-                        if ui.button(tr("Save As...")).clicked() {
-                            actions.push(Action::SaveDrawingTemplate(tool));
-                            cui.draw.context_menu = None;
-                        }
-                        if ui.button(tr("Reset to default")).clicked() {
-                            chart.edit_drawing(id, |d| {
-                                d.style = crate::chart::draw::DrawStyle::for_tool(d.tool);
-                            });
-                            cui.draw.context_menu = None;
-                        }
-                    });
-                }
-                ui.menu_button(tr("Visual order"), |ui| {
-                    if ui.button(tr("Bring to front")).clicked() {
-                        chart.bring_drawing_front(id);
-                        cui.draw.context_menu = None;
-                    }
-                    if ui.button(tr("Send to back")).clicked() {
-                        chart.send_drawing_back(id);
-                        cui.draw.context_menu = None;
-                    }
-                    if ui.button(tr("Bring forward")).clicked() {
-                        chart.bring_drawing_forward(id);
-                        cui.draw.context_menu = None;
-                    }
-                    if ui.button(tr("Send backward")).clicked() {
-                        chart.send_drawing_backward(id);
-                        cui.draw.context_menu = None;
-                    }
-                });
-                if ui.button(tr("Object tree")).clicked() {
-                    actions.push(Action::OpenObjectTree);
-                    cui.draw.context_menu = None;
-                }
-                ui.separator();
-                if ui.button(tr("Clone")).on_hover_text("Ctrl + Drag").clicked() {
-                    chart.push_undo();
-                    if let Some(d) = chart.drawings.iter().find(|d| d.id == id).cloned() {
-                        let mut clone = d;
-                        clone.id = chart.next_drawing_id();
-                        for pt in &mut clone.pts {
-                            pt.t += 3600_000;
-                            pt.p *= 1.001;
-                        }
-                        chart.drawings.push(clone);
-                        chart.drawings_changed += 1;
-                    }
-                    cui.draw.context_menu = None;
-                }
-                if ui.button(tr("Copy")).on_hover_text("Ctrl + C").clicked() {
-                    if let Some(d) = chart.drawings.iter().find(|d| d.id == id).cloned() {
-                        cui.copied_drawing = Some(d);
-                    }
-                    cui.draw.context_menu = None;
-                }
-                ui.separator();
-                let locked = chart.drawings.iter().find(|d| d.id == id).is_some_and(|d| d.locked);
-                if ui.button(if locked { tr("Unlock") } else { tr("Lock") }).clicked() {
-                    chart.edit_drawing(id, |d| d.locked = !d.locked);
-                    cui.draw.context_menu = None;
-                }
-                let hidden = chart.drawings.iter().find(|d| d.id == id).is_some_and(|d| d.hidden);
-                if ui.button(if hidden { tr("Show") } else { tr("Hide") }).clicked() {
-                    chart.edit_drawing(id, |d| d.hidden = !d.hidden);
-                    cui.draw.context_menu = None;
-                }
-                if ui.button(tr("Remove")).on_hover_text("Del").clicked() {
-                    chart.push_undo();
-                    chart.drawings.retain(|d| d.id != id);
-                    chart.drawings_changed += 1;
-                    cui.draw.context_menu = None;
-                }
-                ui.separator();
-                if ui.button(tr("Settings...")).clicked() {
-                    cui.draw.open_settings = Some(id);
-                    cui.draw.context_menu = None;
-                }
-            });
-        if ui.input(|i| i.pointer.any_pressed() || i.key_pressed(egui::Key::Escape)) {
-            cui.draw.context_menu = None;
-        }
-    }
-
     // Keep the view sensible: some bars always on screen.
     let visible_bars = (plot_all.width() / chart.view.bar_w) as f64;
     let max_right = chart.last_index() + visible_bars * 0.8;
@@ -1229,6 +1123,7 @@ pub fn show(
         if let Some(m) = &chart.marks {
             draw_trades(&p, m, &chart.bars, &g.y, &x, first, last, g.rect);
         }
+        super::drawing_ui::paint_foreground(&p, chart, &cui.draw, tools, x, g.y, g.rect, pal.bg);
         if let Some(c) = &chart.corporate {
             // Not through a dialog or anything else lying over the chart.
             let over = pointer.filter(|h| ui.ctx().layer_id_at(*h).is_none_or(|l| l == p.layer_id()));
@@ -1270,7 +1165,6 @@ pub fn show(
             );
         }
     }
-
 
     // ---- scales
     painter.vline(
@@ -1664,7 +1558,9 @@ pub fn show(
         }
     }
     // ---- crosshair
-    let hover_idx = effective_pointer.filter(|p| plot_all.contains(*p)).map(|p| x.index(p.x).round());
+    let hover_idx = effective_pointer
+        .filter(|p| plot_all.contains(*p))
+        .map(|p| x.index(p.x).round());
     if let (Some(p), Some(hi)) = (effective_pointer, hover_idx) {
         if chart.style.cursor == CursorStyle::Dot && plot_all.contains(p) {
             painter.circle_filled(p, 3.5, pal.crosshair);

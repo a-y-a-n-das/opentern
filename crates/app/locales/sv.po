@@ -274,6 +274,9 @@ msgstr "Lägg först till en strategi i diagrammet. En strategi är ett skript s
 msgid "Add alert on {0} at {1}..."
 msgstr ""
 
+msgid "Add alert on {0}..."
+msgstr "Lägg till avisering för {0}..."
+
 msgid "Add alert on {ticker} at {0}"
 msgstr "Skapa larm för {ticker} vid {0}"
 
@@ -1008,6 +1011,9 @@ msgstr "Förä.% idag"
 msgid "Children's Day"
 msgstr "Barnens dag"
 
+msgid "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
+msgstr ""
+
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Välj en Fibs nivåer med Nivåer i dess list och spara vilken ritnings stil som helst som mall."
 
@@ -1082,6 +1088,9 @@ msgstr "Klicka på en stapel för att börja där"
 
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "Klicka på + vid prisskalan för att lägga till ett larm eller en horisontell linje vid det priset."
+
+msgid "Clone"
+msgstr ""
 
 msgid "Close"
 msgstr "Stäng"
@@ -1177,6 +1186,9 @@ msgstr "Anslutningen bröts, försöker igen"
 
 msgid "Connors RSI"
 msgstr "Connors RSI"
+
+msgid "Consistent intraday bars"
+msgstr ""
 
 msgid "Constitution Day"
 msgstr "Grundlagsdagen"
@@ -1692,6 +1704,12 @@ msgstr "Ritning: {0} #{1}"
 
 msgid "Drawings"
 msgstr "Ritningar"
+
+msgid "Drawings and candles"
+msgstr ""
+
+msgid "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
+msgstr ""
 
 #, message
 msgid "Drew {what}"
@@ -2412,6 +2430,9 @@ msgstr ""
 msgid "Interval"
 msgstr "Intervall"
 
+msgid "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
+msgstr ""
+
 #, message
 msgid "It ended with code {n}."
 msgstr "Det slutade med kod {n}."
@@ -3124,6 +3145,9 @@ msgstr "Månfaser"
 msgid "More"
 msgstr "Mer"
 
+msgid "More precise chart controls"
+msgstr ""
+
 msgid "More scripts run"
 msgstr "Fler skript fungerar"
 
@@ -3577,6 +3601,9 @@ msgstr "En gång per stapel"
 
 msgid "Once per bar close"
 msgstr "En gång vid stapelns stängning"
+
+msgid "One menu for drawings"
+msgstr ""
 
 msgid "Only once"
 msgstr "Bara en gång"
@@ -4410,6 +4437,9 @@ msgstr "Höger"
 msgid "Right Bars"
 msgstr "Staplar till höger"
 
+msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
+msgstr ""
+
 msgid "Rises and falls"
 msgstr "Upp- och nedgångar"
 
@@ -4511,6 +4541,9 @@ msgstr "lördag"
 
 msgid "Save"
 msgstr "Spara"
+
+msgid "Save As..."
+msgstr ""
 
 msgid "Save Drawing Template As..."
 msgstr ""

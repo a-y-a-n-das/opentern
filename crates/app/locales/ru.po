@@ -274,6 +274,9 @@ msgstr "Сначала добавьте стратегию на график. С
 msgid "Add alert on {0} at {1}..."
 msgstr ""
 
+msgid "Add alert on {0}..."
+msgstr "Добавить оповещение для {0}..."
+
 msgid "Add alert on {ticker} at {0}"
 msgstr "Создать оповещение по {ticker} на {0}"
 
@@ -1008,6 +1011,9 @@ msgstr "Изм.% сегодня"
 msgid "Children's Day"
 msgstr "День детей"
 
+msgid "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
+msgstr ""
+
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Выбирайте уровни Fib кнопкой «Уровни» на его панели и сохраняйте стиль любого рисунка как шаблон."
 
@@ -1082,6 +1088,9 @@ msgstr "Щёлкните бар, чтобы начать с него"
 
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "Нажмите + у ценовой шкалы, чтобы добавить оповещение или горизонтальную линию на этой цене."
+
+msgid "Clone"
+msgstr ""
 
 msgid "Close"
 msgstr "Закрыть"
@@ -1177,6 +1186,9 @@ msgstr "Соединение прервалось, повторная попыт
 
 msgid "Connors RSI"
 msgstr "RSI Коннорса"
+
+msgid "Consistent intraday bars"
+msgstr ""
 
 msgid "Constitution Day"
 msgstr "День Конституции"
@@ -1692,6 +1704,12 @@ msgstr "Рисунок: {0} #{1}"
 
 msgid "Drawings"
 msgstr "Рисунки"
+
+msgid "Drawings and candles"
+msgstr ""
+
+msgid "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
+msgstr ""
 
 #, message
 msgid "Drew {what}"
@@ -2412,6 +2430,9 @@ msgstr ""
 msgid "Interval"
 msgstr "Интервал"
 
+msgid "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
+msgstr ""
+
 #, message
 msgid "It ended with code {n}."
 msgstr "Завершено с кодом {n}."
@@ -3124,6 +3145,9 @@ msgstr "Фазы Луны"
 msgid "More"
 msgstr "Ещё"
 
+msgid "More precise chart controls"
+msgstr ""
+
 msgid "More scripts run"
 msgstr "Работает больше скриптов"
 
@@ -3577,6 +3601,9 @@ msgstr "Раз за бар"
 
 msgid "Once per bar close"
 msgstr "Раз при закрытии бара"
+
+msgid "One menu for drawings"
+msgstr ""
 
 msgid "Only once"
 msgstr "Только один раз"
@@ -4410,6 +4437,9 @@ msgstr "Справа"
 msgid "Right Bars"
 msgstr "Баров справа"
 
+msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
+msgstr ""
+
 msgid "Rises and falls"
 msgstr "Рост и падение"
 
@@ -4511,6 +4541,9 @@ msgstr "суббота"
 
 msgid "Save"
 msgstr "Сохранить"
+
+msgid "Save As..."
+msgstr ""
 
 msgid "Save Drawing Template As..."
 msgstr ""

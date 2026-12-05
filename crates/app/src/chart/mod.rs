@@ -1551,7 +1551,8 @@ impl Chart {
     pub fn bring_drawing_front(&mut self, id: u64) {
         if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
             self.push_undo();
-            let d = self.drawings.remove(pos);
+            let mut d = self.drawings.remove(pos);
+            d.above_price = true;
             self.drawings.push(d);
             self.drawings_changed += 1;
         }
@@ -1560,28 +1561,36 @@ impl Chart {
     pub fn send_drawing_back(&mut self, id: u64) {
         if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
             self.push_undo();
-            let d = self.drawings.remove(pos);
+            let mut d = self.drawings.remove(pos);
+            d.above_price = false;
             self.drawings.insert(0, d);
             self.drawings_changed += 1;
         }
     }
 
     pub fn bring_drawing_forward(&mut self, id: u64) {
-        if let Some(pos) = self.drawings.iter().position(|d| d.id == id)
-            && pos + 1 < self.drawings.len()
-        {
+        if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
+            let above_price = self.drawings[pos].above_price;
+            let next = self
+                .drawings
+                .iter()
+                .enumerate()
+                .skip(pos + 1)
+                .find_map(|(i, d)| (d.above_price == above_price).then_some(i));
+            let Some(next) = next else { return };
             self.push_undo();
-            self.drawings.swap(pos, pos + 1);
+            self.drawings.swap(pos, next);
             self.drawings_changed += 1;
         }
     }
 
     pub fn send_drawing_backward(&mut self, id: u64) {
-        if let Some(pos) = self.drawings.iter().position(|d| d.id == id)
-            && pos > 0
-        {
+        if let Some(pos) = self.drawings.iter().position(|d| d.id == id) {
+            let above_price = self.drawings[pos].above_price;
+            let prev = self.drawings[..pos].iter().rposition(|d| d.above_price == above_price);
+            let Some(prev) = prev else { return };
             self.push_undo();
-            self.drawings.swap(pos, pos - 1);
+            self.drawings.swap(pos, prev);
             self.drawings_changed += 1;
         }
     }
@@ -1621,6 +1630,36 @@ mod tests {
     fn chart() -> Chart {
         let sym = opentern_core::starter_watchlist().remove(0);
         Chart::new(1, sym, Timeframe::parse("1h").unwrap())
+    }
+
+    fn drawing(id: u64) -> draw::Drawing {
+        draw::Drawing {
+            id,
+            tool: draw::Tool::TrendLine,
+            pts: Vec::new(),
+            style: draw::DrawStyle::default(),
+            above_price: false,
+            text: String::new(),
+            locked: false,
+            hidden: false,
+        }
+    }
+
+    #[test]
+    fn visual_order_can_raise_a_drawing_above_prices_and_send_it_back() {
+        let mut c = chart();
+        c.drawings = vec![drawing(1), drawing(2), drawing(3)];
+
+        c.bring_drawing_front(2);
+        assert_eq!(c.drawings.iter().map(|d| d.id).collect::<Vec<_>>(), [1, 3, 2]);
+        assert!(c.drawings[2].above_price);
+
+        c.bring_drawing_forward(1);
+        assert_eq!(c.drawings.iter().map(|d| d.id).collect::<Vec<_>>(), [3, 1, 2]);
+
+        c.send_drawing_back(2);
+        assert_eq!(c.drawings.iter().map(|d| d.id).collect::<Vec<_>>(), [2, 3, 1]);
+        assert!(!c.drawings[0].above_price);
     }
 
     /// A range button's fit holds from the first (cached) bars while the

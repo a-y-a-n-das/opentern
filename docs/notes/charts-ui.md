@@ -24,6 +24,10 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   import carry them with no extra code.
 - **Drawing handles**: round for two-axis movement and square for single-axis changes
   (rectangle edge midpoints, horizontal/vertical lines and position-tool handles).
+- Price bars stay above drawings by default. Hovered or selected drawings render in the
+  foreground until they lose focus; Visual order can explicitly move drawings above or
+  below price bars. Right-click uses one chart menu with nested Template and Visual order
+  submenus.
 - Hold **Shift** to snap a trendline angle to 45° increments while placing it or
   dragging either endpoint. Hold **Alt** during placement or a point drag to temporarily
   bypass magnet snapping.

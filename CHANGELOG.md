@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.3 (2026-12-05)
+
+A more precise charting experience, with clearer drawing controls and correctly aligned intraday bars.
+
+### Changed
+- **Candles stay in front by default.** Hovered or selected drawings come forward; Visual order can explicitly raise a drawing above the candles or send it behind them.
+- **One right-click menu for drawings.** Access drawing properties, templates, visual order, and chart actions from one menu.
+- **Drawing controls are more precise.** Get pointer feedback on drawings and handles, snap with the magnet, and temporarily bypass it with Ctrl/Cmd/Alt. The text tool focuses its editor immediately after placement.
+- **Choose a chart cursor.** Set Cross, Dot, or Arrow in Chart settings; timeframe buttons also respond reliably while chart tools are active.
+
+### Fixed
+- **24-hour markets resample consistently.** Intraday buckets align to each local day's midnight when bars start near midnight.
+- **Long/Short statistics stay out of the way.** Their labels are hidden unless the drawing is selected or hovered.
+
 ## v0.4.1 (2026-12-01)
 
 Drawing UX parity with TradingView: text tool opens settings and focuses text input immediately on placement with newline support on Enter, right-click context menu with Visual order submenu, pointer feedback (pointing hand on drawings, direction-aware resize cursors on anchors), temporary magnet disabling via Ctrl/Cmd/Alt, and hiding unselected long/short position stats.

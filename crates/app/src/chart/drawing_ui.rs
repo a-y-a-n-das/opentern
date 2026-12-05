@@ -375,12 +375,11 @@ pub fn handle(
     }
     if resp.secondary_clicked()
         && let Some(p) = press.or(pointer)
+        && let Some((id, _, _)) = hit_at(p)
     {
-        if let Some((id, _, _)) = hit_at(p) {
-            du.selected = Some(id);
-            du.multi_selected.clear();
-            du.context_menu = Some(id);
-        }
+        du.selected = Some(id);
+        du.multi_selected.clear();
+        du.context_menu = Some(id);
     }
     if tools.tool == Tool::Eraser {
         if resp.clicked()
@@ -538,15 +537,11 @@ pub fn paint(
     let p = painter.with_clip_rect(rect);
     if !tools.hide_all {
         for d in &chart.drawings {
-            if !d.style.visibility.visible_on(chart.tf) {
+            if !d.style.visibility.visible_on(chart.tf) || d.above_price || is_active(d.id, du) {
                 continue;
             }
-            let sel = du.selected == Some(d.id) || du.multi_selected.contains(&d.id) || du.hovered == Some(d.id);
-            draw::paint(&p, d, &g, sel, bg);
+            draw::paint(&p, d, &g, false, bg);
         }
-    }
-    if let Some(d) = &du.placing {
-        draw::paint(&p, d, &g, true, bg);
     }
     if let (Some(a), Some(b)) = (du.zoom_from, painter.ctx().pointer_hover_pos()) {
         let r = Rect::from_two_pos(egui::pos2(a.x, rect.top()), egui::pos2(b.x, rect.bottom()));
@@ -571,6 +566,42 @@ pub fn paint(
             egui::StrokeKind::Inside,
         );
     }
+}
+
+/// Paints foreground, hovered, and selected drawings over the price series.
+#[allow(clippy::too_many_arguments)]
+pub fn paint_foreground(
+    painter: &egui::Painter,
+    chart: &Chart,
+    du: &DrawUi,
+    tools: &Tools,
+    x: XMap,
+    y: YMap,
+    rect: Rect,
+    bg: egui::Color32,
+) {
+    if tools.hide_all {
+        return;
+    }
+    let g = geo(chart, x, y, rect);
+    let p = painter.with_clip_rect(rect);
+    for d in &chart.drawings {
+        if d.style.visibility.visible_on(chart.tf) && d.above_price && !is_active(d.id, du) {
+            draw::paint(&p, d, &g, false, bg);
+        }
+    }
+    for d in &chart.drawings {
+        if d.style.visibility.visible_on(chart.tf) && is_active(d.id, du) {
+            draw::paint(&p, d, &g, true, bg);
+        }
+    }
+    if let Some(d) = &du.placing {
+        draw::paint(&p, d, &g, true, bg);
+    }
+}
+
+fn is_active(id: u64, du: &DrawUi) -> bool {
+    du.selected == Some(id) || du.multi_selected.contains(&id) || du.hovered == Some(id)
 }
 
 /// Paints the quick measure, if any (after the legend, so it's on top).

@@ -146,9 +146,10 @@ impl DrawingSettings {
                             for tpl in &tpl_list {
                                 if ui.button(&tpl.name).clicked() {
                                     if let Ok(st) = serde_json::from_str::<DrawStyle>(&tpl.json) {
-                                        self.drawing.style = st;
+                                        self.drawing.style = st.clone();
                                         changed = true;
                                         self.remember_style = true;
+                                        app.save_drawing_default(self.drawing.tool, &st);
                                     }
                                     ui.close();
                                 }

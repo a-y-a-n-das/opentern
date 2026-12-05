@@ -1141,6 +1141,7 @@ mod tests {
             tool,
             pts: vec![a, a],
             style: custom_style.clone(),
+            above_price: false,
             text: String::new(),
             locked: false,
             hidden: false,

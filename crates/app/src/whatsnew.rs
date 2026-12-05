@@ -33,6 +33,44 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.3",
+        items: &[
+            Item {
+                icon: ph::PENCIL_SIMPLE,
+                title: nt!("Drawings and candles"),
+                body: nt!(
+                    "Drawings stay behind price bars by default. Hover or select one to bring it forward, \
+                   or change its layer from Visual order."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::PENCIL_SIMPLE,
+                title: nt!("One menu for drawings"),
+                body: nt!(
+                    "Right-click a drawing for its settings, templates and visual order, alongside the chart's \
+                   usual options."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::ARROW_COUNTER_CLOCKWISE,
+                title: nt!("More precise chart controls"),
+                body: nt!(
+                    "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet \
+                   snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::CHART_LINE_UP,
+                title: nt!("Consistent intraday bars"),
+                body: nt!("Intraday resampling for 24-hour markets now aligns to the local day's midnight."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.0",
         items: &[
             Item {

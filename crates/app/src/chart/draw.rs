@@ -838,6 +838,8 @@ pub struct Drawing {
     pub pts: Vec<Anchor>,
     pub style: DrawStyle,
     #[serde(default)]
+    pub above_price: bool,
+    #[serde(default)]
     pub text: String,
     #[serde(default)]
     pub locked: bool,
@@ -2138,6 +2140,7 @@ pub fn start(id: u64, tool: Tool, a: Anchor, style: DrawStyle, tm: &TimeMap, vis
         tool,
         pts,
         style,
+        above_price: false,
         text: String::new(),
         locked: false,
         hidden: false,
@@ -2177,6 +2180,25 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn drawings_without_a_saved_price_layer_default_behind_prices() {
+        let drawing = Drawing {
+            id: 1,
+            tool: Tool::TrendLine,
+            pts: Vec::new(),
+            style: DrawStyle::default(),
+            above_price: false,
+            text: String::new(),
+            locked: false,
+            hidden: false,
+        };
+        let mut saved = serde_json::to_value(drawing).unwrap();
+        saved.as_object_mut().unwrap().remove("above_price");
+
+        let restored: Drawing = serde_json::from_value(saved).unwrap();
+        assert!(!restored.above_price);
+    }
 
     fn bars() -> Vec<Bar> {
         (0..10)
@@ -2247,6 +2269,7 @@ mod tests {
             tool: Tool::TrendLine,
             pts: vec![a0, a1],
             style: DrawStyle::default(),
+            above_price: false,
             text: String::new(),
             locked: false,
             hidden: false,
@@ -2336,6 +2359,7 @@ mod tests {
                 },
             ],
             style: DrawStyle::default(),
+            above_price: false,
             text: "My Box".into(),
             locked: false,
             hidden: false,
@@ -2367,6 +2391,7 @@ mod tests {
             tool: Tool::Rectangle,
             pts: vec![Anchor { t: 0, p: 10.0 }, Anchor { t: 5, p: 2.0 }],
             style: DrawStyle::default(),
+            above_price: false,
             text: String::new(),
             locked: false,
             hidden: false,

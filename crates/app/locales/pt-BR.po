@@ -274,6 +274,9 @@ msgstr "Adicione primeiro uma estratégia ao gráfico. Uma estratégia é um scr
 msgid "Add alert on {0} at {1}..."
 msgstr ""
 
+msgid "Add alert on {0}..."
+msgstr "Adicionar alerta em {0}..."
+
 msgid "Add alert on {ticker} at {0}"
 msgstr "Criar alerta de {ticker} em {0}"
 
@@ -1008,6 +1011,9 @@ msgstr "Var% hoje"
 msgid "Children's Day"
 msgstr "Dia das Crianças"
 
+msgid "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
+msgstr ""
+
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Escolha os níveis de um Fib em Níveis na barra dele e salve o estilo de qualquer desenho como modelo."
 
@@ -1082,6 +1088,9 @@ msgstr "Clique em uma barra para começar dela"
 
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "Clique no + junto à escala de preços para adicionar um alerta ou uma linha horizontal nesse preço."
+
+msgid "Clone"
+msgstr ""
 
 msgid "Close"
 msgstr "Fechar"
@@ -1177,6 +1186,9 @@ msgstr "A conexão caiu, tentando de novo"
 
 msgid "Connors RSI"
 msgstr "RSI de Connors"
+
+msgid "Consistent intraday bars"
+msgstr ""
 
 msgid "Constitution Day"
 msgstr "Dia da Constituição"
@@ -1692,6 +1704,12 @@ msgstr "Desenho: {0} #{1}"
 
 msgid "Drawings"
 msgstr "Desenhos"
+
+msgid "Drawings and candles"
+msgstr ""
+
+msgid "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
+msgstr ""
 
 #, message
 msgid "Drew {what}"
@@ -2412,6 +2430,9 @@ msgstr ""
 msgid "Interval"
 msgstr "Intervalo"
 
+msgid "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
+msgstr ""
+
 #, message
 msgid "It ended with code {n}."
 msgstr "Terminou com o código {n}."
@@ -3124,6 +3145,9 @@ msgstr "Fases da lua"
 msgid "More"
 msgstr "Mais"
 
+msgid "More precise chart controls"
+msgstr ""
+
 msgid "More scripts run"
 msgstr "Mais scripts funcionam"
 
@@ -3577,6 +3601,9 @@ msgstr "Uma vez por barra"
 
 msgid "Once per bar close"
 msgstr "Uma vez no fechamento da barra"
+
+msgid "One menu for drawings"
+msgstr ""
 
 msgid "Only once"
 msgstr "Só uma vez"
@@ -4410,6 +4437,9 @@ msgstr "Direita"
 msgid "Right Bars"
 msgstr "Barras à direita"
 
+msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
+msgstr ""
+
 msgid "Rises and falls"
 msgstr "Altas e baixas"
 
@@ -4511,6 +4541,9 @@ msgstr "sábado"
 
 msgid "Save"
 msgstr "Salvar"
+
+msgid "Save As..."
+msgstr ""
 
 msgid "Save Drawing Template As..."
 msgstr ""

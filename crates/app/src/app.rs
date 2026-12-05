@@ -78,7 +78,7 @@ pub struct App {
     pub layout_name: String,
     pub study_menu: Option<(u64, egui::Pos2)>,
     pub compare_menu: Option<(usize, egui::Pos2)>,
-    pub chart_menu: Option<(egui::Pos2, f64)>,
+    pub chart_menu: Option<(egui::Pos2, f64, Option<u64>)>,
     /// The menu from the "+" by the price scale.
     pub price_menu: Option<PriceMenu>,
     /// The Settings page, when open (it takes the chart area).
@@ -933,6 +933,22 @@ impl App {
         serde_json::from_str(&t.json).ok()
     }
 
+    pub(crate) fn drawing_templates(&self, tool: Tool) -> Vec<opentern_core::store::Template> {
+        let current = TemplateKind::Drawing(tool).key();
+        let legacy = format!("drawing:{}", tool.id());
+        self.store
+            .templates(&current)
+            .iter()
+            .chain(
+                (legacy != current)
+                    .then(|| self.store.templates(&legacy))
+                    .into_iter()
+                    .flatten(),
+            )
+            .cloned()
+            .collect()
+    }
+
     /// Back to TradingView's style for this tool: new drawings forget the
     /// starred style. Named templates are kept.
     pub(crate) fn reset_drawing_default(&mut self, tool: Tool) {
@@ -1238,9 +1254,9 @@ impl App {
                 Action::CompareMenu(i, pos) => self.compare_menu = Some((i, pos)),
                 Action::MoreHistory => self.hub.send(Request::More { chart: self.chart.id }),
                 Action::RemoveCompare(i) => self.remove_compare(i),
-                Action::ChartMenu(pos, price) => {
+                Action::ChartMenu(pos, price, drawing_id) => {
                     self.price_menu = None;
-                    self.chart_menu = Some((pos, price));
+                    self.chart_menu = Some((pos, price, drawing_id));
                 }
                 Action::DeleteAlert(id) => {
                     self.delete_alert(id);
@@ -1265,14 +1281,6 @@ impl App {
                         text,
                         pos,
                     })
-                }
-                Action::OpenAlert => self.open_alert_dialog(None),
-                Action::OpenObjectTree => self.layout.widget = Some(crate::shell::Widget::ObjectTree),
-                Action::SaveDrawingTemplate(tool) => {
-                    self.modal = Some(Modal::SaveTemplate {
-                        kind: crate::dialogs::TemplateKind::Drawing(tool),
-                        name: String::new(),
-                    });
                 }
             }
         }
@@ -1363,6 +1371,7 @@ impl App {
             tool,
             pts: vec![crate::chart::draw::Anchor { t, p: price }],
             style,
+            above_price: false,
             text: String::new(),
             locked: false,
             hidden: false,
@@ -1390,6 +1399,7 @@ impl App {
             tool,
             pts: vec![crate::chart::draw::Anchor { t, p: price }],
             style,
+            above_price: false,
             text: String::new(),
             locked: false,
             hidden: false,
@@ -1456,15 +1466,29 @@ impl App {
 
     /// Right-click context menu on the chart canvas, matching TradingView.
     fn chart_menu(&mut self, ctx: &egui::Context) {
-        let Some((pos, price)) = self.chart_menu else { return };
+        let Some((pos, price, drawing_id)) = self.chart_menu else {
+            return;
+        };
         let t = self.t();
         let mut close = false;
         let mut open_settings = false;
+        let mut open_drawing_settings = false;
         let mut reset_view = false;
         let mut copy_price = false;
         let mut add_alert = false;
+        let mut add_drawing_alert = false;
         let mut open_object_tree = false;
         let mut remove_drawings = false;
+        let mut remove_drawing = false;
+        let mut clone_drawing = false;
+        let mut copy_drawing = false;
+        let mut toggle_lock = false;
+        let mut toggle_hidden = false;
+        let mut reset_drawing = false;
+        let mut save_drawing_template = None;
+        let mut apply_drawing_template = None;
+        let mut visual_order = None;
+        let drawing = drawing_id.and_then(|id| self.chart.drawings.iter().find(|d| d.id == id).cloned());
         let sym_ticker = self.chart.symbol.ticker().to_string();
         let prec = self.chart.precision();
         let price_str = format::price(price, prec);
@@ -1478,6 +1502,74 @@ impl App {
                     ui.spacing_mut().item_spacing.y = 1.0;
                     use crate::icons::ph;
                     use crate::widgets as w;
+
+                    if let Some(d) = &drawing {
+                        let tool_name = tr(d.tool.name()).to_lowercase();
+                        let alert_label = trf!("Add alert on {}...", tool_name);
+                        if w::menu_item(ui, &t, Some(ph::ALARM), &alert_label, shortcut!("Alt A"), false).clicked() {
+                            add_drawing_alert = true;
+                            close = true;
+                        }
+                        w::menu_rule(ui, &t);
+                        ui.menu_button(tr("Template"), |ui| {
+                            if ui.button(tr("Save As...")).clicked() {
+                                save_drawing_template = Some(d.tool);
+                                close = true;
+                            }
+                            if ui.button(tr("Reset to default")).clicked() {
+                                reset_drawing = true;
+                                close = true;
+                            }
+                            for template in self.drawing_templates(d.tool) {
+                                if ui.button(&template.name).clicked() {
+                                    if let Ok(style) = serde_json::from_str::<DrawStyle>(&template.json) {
+                                        apply_drawing_template = Some((d.tool, style));
+                                    }
+                                    close = true;
+                                }
+                            }
+                        });
+                        ui.menu_button(tr("Visual order"), |ui| {
+                            for (label, order) in [
+                                (tr("Bring to front"), 0),
+                                (tr("Send to back"), 1),
+                                (tr("Bring forward"), 2),
+                                (tr("Send backward"), 3),
+                            ] {
+                                if ui.button(label).clicked() {
+                                    visual_order = Some(order);
+                                    close = true;
+                                }
+                            }
+                        });
+                        if ui.button(tr("Clone")).on_hover_text("Ctrl + Drag").clicked() {
+                            clone_drawing = true;
+                            close = true;
+                        }
+                        if ui.button(tr("Copy")).on_hover_text("Ctrl + C").clicked() {
+                            copy_drawing = true;
+                            close = true;
+                        }
+                        let lock_label = if d.locked { tr("Unlock") } else { tr("Lock") };
+                        if ui.button(lock_label).clicked() {
+                            toggle_lock = true;
+                            close = true;
+                        }
+                        let visibility_label = if d.hidden { tr("Show") } else { tr("Hide") };
+                        if ui.button(visibility_label).clicked() {
+                            toggle_hidden = true;
+                            close = true;
+                        }
+                        if ui.button(tr("Remove")).on_hover_text("Del").clicked() {
+                            remove_drawing = true;
+                            close = true;
+                        }
+                        if ui.button(tr("Settings...")).clicked() {
+                            open_drawing_settings = true;
+                            close = true;
+                        }
+                        w::menu_rule(ui, &t);
+                    }
 
                     if w::menu_item(
                         ui,
@@ -1553,6 +1645,9 @@ impl App {
         if add_alert {
             self.open_alert_dialog_at(price);
         }
+        if add_drawing_alert {
+            self.open_alert_dialog(None);
+        }
         if open_object_tree {
             self.layout.widget = Some(crate::shell::Widget::ObjectTree);
         }
@@ -1560,6 +1655,60 @@ impl App {
             self.chart.push_undo();
             self.chart.drawings.clear();
             self.chart.drawings_changed += 1;
+        }
+        if let Some(id) = drawing_id {
+            if reset_drawing {
+                self.chart.push_undo();
+                self.chart.edit_drawing(id, |d| d.style = DrawStyle::for_tool(d.tool));
+            }
+            if let Some(order) = visual_order {
+                match order {
+                    0 => self.chart.bring_drawing_front(id),
+                    1 => self.chart.send_drawing_back(id),
+                    2 => self.chart.bring_drawing_forward(id),
+                    _ => self.chart.send_drawing_backward(id),
+                }
+            }
+            if clone_drawing {
+                self.chart.push_undo();
+                if let Some(mut clone) = self.chart.drawings.iter().find(|d| d.id == id).cloned() {
+                    clone.id = self.chart.next_drawing_id();
+                    for point in &mut clone.pts {
+                        point.t += 3_600_000;
+                        point.p *= 1.001;
+                    }
+                    self.chart.drawings.push(clone);
+                    self.chart.drawings_changed += 1;
+                }
+            }
+            if copy_drawing {
+                self.chart_ui.copied_drawing = self.chart.drawings.iter().find(|d| d.id == id).cloned();
+            }
+            if toggle_lock {
+                self.chart.edit_drawing(id, |d| d.locked = !d.locked);
+            }
+            if toggle_hidden {
+                self.chart.edit_drawing(id, |d| d.hidden = !d.hidden);
+            }
+            if remove_drawing {
+                self.chart.push_undo();
+                self.chart.drawings.retain(|d| d.id != id);
+                self.chart.drawings_changed += 1;
+            }
+            if open_drawing_settings && let Some(settings) = crate::dialogs::DrawingSettings::new(self, id) {
+                self.modal = Some(Modal::Drawing(Box::new(settings)));
+            }
+            if let Some(tool) = save_drawing_template {
+                self.modal = Some(Modal::SaveTemplate {
+                    kind: TemplateKind::Drawing(tool),
+                    name: String::new(),
+                });
+            }
+            if let Some((tool, style)) = apply_drawing_template {
+                self.save_drawing_default(tool, &style);
+                self.chart.push_undo();
+                self.chart.edit_drawing(id, |d| d.style = style);
+            }
         }
         if open_settings {
             self.modal = Some(crate::dialogs::Modal::ChartSettings(
@@ -2020,6 +2169,7 @@ impl App {
                     crate::chart::draw::Anchor { t: b.time, p: b.high },
                 ],
                 style: DrawStyle::for_tool(Tool::FibRetracement),
+                above_price: false,
                 text: String::new(),
                 locked: false,
                 hidden: false,
@@ -2054,6 +2204,7 @@ impl App {
                     crate::chart::draw::Anchor { t: b1.time, p: b1.low },
                 ],
                 style: crate::chart::draw::DrawStyle::for_tool(Tool::TrendLine),
+                above_price: false,
                 text: "Key Trendline".into(),
                 locked: false,
                 hidden: false,
@@ -2071,6 +2222,7 @@ impl App {
                     crate::chart::draw::Anchor { t: b2.time, p: b1.low },
                 ],
                 style: crate::chart::draw::DrawStyle::for_tool(Tool::Rectangle),
+                above_price: false,
                 text: "Demand Zone".into(),
                 locked: false,
                 hidden: false,
@@ -2098,6 +2250,7 @@ impl App {
                     },
                 ],
                 style: crate::chart::draw::DrawStyle::for_tool(Tool::LongPosition),
+                above_price: false,
                 text: String::new(),
                 locked: false,
                 hidden: false,

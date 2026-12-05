@@ -891,6 +891,7 @@ impl App {
             tool,
             pts,
             style,
+            above_price: false,
             text: st(d, "text").to_string(),
             locked: false,
             hidden: false,

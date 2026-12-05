@@ -274,6 +274,9 @@ msgstr "まずチャートにストラテジーを追加してください。ス
 msgid "Add alert on {0} at {1}..."
 msgstr ""
 
+msgid "Add alert on {0}..."
+msgstr "{0}のアラートを追加..."
+
 msgid "Add alert on {ticker} at {0}"
 msgstr "{ticker} の {0} にアラートを作成"
 
@@ -1008,6 +1011,9 @@ msgstr "本日変化%"
 msgid "Children's Day"
 msgstr "こどもの日"
 
+msgid "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
+msgstr ""
+
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Fib のバーの「水準」で水準を選び、どの描画のスタイルもテンプレートとして保存できます。"
 
@@ -1082,6 +1088,9 @@ msgstr "開始する足をクリック"
 
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "価格スケール横の + をクリックすると、その価格にアラートや水平線を追加できます。"
+
+msgid "Clone"
+msgstr ""
 
 msgid "Close"
 msgstr "閉じる"
@@ -1177,6 +1186,9 @@ msgstr "接続が切れました。もう一度試しています"
 
 msgid "Connors RSI"
 msgstr "コナーズRSI"
+
+msgid "Consistent intraday bars"
+msgstr ""
 
 msgid "Constitution Day"
 msgstr "憲法記念日"
@@ -1692,6 +1704,12 @@ msgstr "描画: {0} #{1}"
 
 msgid "Drawings"
 msgstr "描画"
+
+msgid "Drawings and candles"
+msgstr ""
+
+msgid "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
+msgstr ""
 
 #, message
 msgid "Drew {what}"
@@ -2412,6 +2430,9 @@ msgstr ""
 msgid "Interval"
 msgstr "時間足"
 
+msgid "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
+msgstr ""
+
 #, message
 msgid "It ended with code {n}."
 msgstr "コード{n}で終了しました。"
@@ -3124,6 +3145,9 @@ msgstr "月の満ち欠け"
 msgid "More"
 msgstr "その他"
 
+msgid "More precise chart controls"
+msgstr ""
+
 msgid "More scripts run"
 msgstr "より多くのスクリプトが動作"
 
@@ -3577,6 +3601,9 @@ msgstr "足ごとに1回"
 
 msgid "Once per bar close"
 msgstr "足の確定時に1回"
+
+msgid "One menu for drawings"
+msgstr ""
 
 msgid "Only once"
 msgstr "1回のみ"
@@ -4410,6 +4437,9 @@ msgstr "右"
 msgid "Right Bars"
 msgstr "右の足数"
 
+msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
+msgstr ""
+
 msgid "Rises and falls"
 msgstr "上昇と下落"
 
@@ -4511,6 +4541,9 @@ msgstr "土曜日"
 
 msgid "Save"
 msgstr "保存"
+
+msgid "Save As..."
+msgstr ""
 
 msgid "Save Drawing Template As..."
 msgstr ""
