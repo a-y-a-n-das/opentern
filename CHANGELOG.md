@@ -5,6 +5,7 @@
 A more precise drawing workflow, with keyboard nudging, hover-open submenus and reliable trendline snapping while editing.
 
 ### Changed
+- **Device handoff requires matching protocol versions.** The updated secure handshake identifies older app versions as incompatible.
 - **Simpler drawing menus.** Right-click menus use clean action rows, with hover-open Template and Visual order submenus.
 - **Nudge selected drawings.** Use the arrow keys to move one bar horizontally or one symbol tick vertically; multi-selected drawings move together.
 - **Drawing templates keep their text.** Saving and applying a template preserves its text as well as its style; new drawings inherit text from the active template.

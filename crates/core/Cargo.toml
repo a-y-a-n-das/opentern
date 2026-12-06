@@ -16,7 +16,7 @@ chacha20poly1305 = "0.10.1"
 getrandom = "0.3.4"
 hostname = "0.4.2"
 if-addrs = "0.15"
-spake2 = "0.4.0"
+spake2 = { version = "0.5.0-pre.0", features = ["getrandom"] }
 # Secrets live in the OS keychain; pure-Rust D-Bus on Linux.
 keyring = { version = "3", features = ["apple-native", "windows-native", "async-secret-service", "crypto-rust", "async-io"] }
 directories = "6.0.0"

@@ -34,7 +34,7 @@ pub const PORT: u16 = 47811;
 pub const CODE_LEN: usize = 6;
 /// Wrong codes before the sender stops listening.
 pub const MAX_WRONG: u32 = 5;
-const MAGIC: &[u8] = b"OPENTERN-TRANSFER/1";
+const MAGIC: &[u8] = b"OPENTERN-TRANSFER/2";
 const PROBE: &[u8] = b"OPENTERN-FIND/1";
 const REPLY: &[u8] = b"OPENTERN-HERE/1";
 const HELLO: &[u8] = b"OPENTERN-HELLO/1";
@@ -1250,7 +1250,7 @@ mod tests {
         let p = port();
         let sending = offer(d.path(), b"x", "444444", p);
         let mut s = TcpStream::connect(("127.0.0.1", p)).unwrap();
-        let hello = b"OPENTERN-TRANSFER/9 hello";
+        let hello = b"OPENTERN-TRANSFER/1 hello";
         s.write_all(&(hello.len() as u32).to_be_bytes()).unwrap();
         s.write_all(hello).unwrap();
         let mut w = Wire::new(s, Arc::new(AtomicBool::new(false)), Duration::from_secs(5)).unwrap();
