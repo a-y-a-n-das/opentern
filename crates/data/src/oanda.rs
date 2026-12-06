@@ -123,7 +123,12 @@ pub(crate) fn parse_instruments(v: &serde_json::Value) -> Result<Vec<Symbol>> {
                 currency: quote.into(),
                 tick_size: 10_f64.powi(-precision),
                 min_qty: num(&item["minimumTradeSize"]).unwrap_or(0.0),
-                timezone: "UTC".into(),
+                timezone: if kind == opentern_core::AssetKind::Forex {
+                    "America/New_York"
+                } else {
+                    "UTC"
+                }
+                .into(),
             })
         })
         .collect())
@@ -322,8 +327,10 @@ mod tests {
         assert_eq!(symbols[0].currency, "USD");
         assert_eq!(symbols[0].tick_size, 0.00001);
         assert_eq!(symbols[0].min_qty, 1.0);
+        assert_eq!(symbols[0].timezone, "America/New_York");
         assert_eq!(symbols[1].id, "OANDA:USDJPY");
         assert_eq!(symbols[1].tick_size, 0.001);
+        assert_eq!(symbols[1].timezone, "America/New_York");
         assert_eq!(symbols[2].id, "OANDA:XAUUSD");
         assert_eq!(symbols[2].kind, opentern_core::AssetKind::Commodity);
         assert_eq!(symbols[3].id, "OANDA:NAS100USD");

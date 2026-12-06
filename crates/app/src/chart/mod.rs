@@ -397,6 +397,7 @@ pub struct StudyDefault {
 
 impl Chart {
     pub fn new(id: u64, symbol: Symbol, tf: Timeframe) -> Chart {
+        let symbol = normalize_symbol_timezone(symbol);
         let sym_tz = TimeZone::get(&symbol.timezone).unwrap_or(TimeZone::UTC);
         let mut c = Chart {
             id,
@@ -701,6 +702,7 @@ impl Chart {
     /// Switches symbol and/or interval: the data starts over, the studies
     /// stay.
     pub fn reset_series(&mut self, symbol: Symbol, tf: Timeframe) {
+        let symbol = normalize_symbol_timezone(symbol);
         self.sym_tz = TimeZone::get(&symbol.timezone).unwrap_or(TimeZone::UTC);
         self.symbol = symbol;
         self.tf = tf;
@@ -1605,6 +1607,13 @@ impl Chart {
     }
 }
 
+fn normalize_symbol_timezone(mut symbol: Symbol) -> Symbol {
+    if symbol.exchange() == "OANDA" && symbol.kind == opentern_core::AssetKind::Forex {
+        symbol.timezone = "America/New_York".into();
+    }
+    symbol
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1630,6 +1639,22 @@ mod tests {
     fn chart() -> Chart {
         let sym = opentern_core::starter_watchlist().remove(0);
         Chart::new(1, sym, Timeframe::parse("1h").unwrap())
+    }
+
+    #[test]
+    fn oanda_forex_uses_new_york_timezone_for_saved_and_reopened_symbols() {
+        let symbol = opentern_core::Symbol {
+            kind: opentern_core::AssetKind::Forex,
+            timezone: "UTC".into(),
+            ..opentern_core::Symbol::bare("OANDA:EURUSD")
+        };
+        let mut chart = Chart::new(1, symbol.clone(), Timeframe::parse("1h").unwrap());
+        assert_eq!(chart.symbol.timezone, "America/New_York");
+        assert_eq!(chart.sym_tz, TimeZone::get("America/New_York").unwrap());
+
+        chart.reset_series(symbol, Timeframe::parse("1h").unwrap());
+        assert_eq!(chart.symbol.timezone, "America/New_York");
+        assert_eq!(chart.sym_tz, TimeZone::get("America/New_York").unwrap());
     }
 
     fn drawing(id: u64) -> draw::Drawing {

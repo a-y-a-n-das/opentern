@@ -20,6 +20,9 @@ every data change (scripts re-run on it).
   download for keys, quotes polled 1/s), `ibkr.rs` (Client Portal gateway, snapshots
   polled 1/s). **The four keyed ones are written from their documented APIs and tested
   on recorded replies only; nobody has run them against a real account yet.**
+- OANDA forex uses `America/New_York` as the symbol timezone (including Pine session
+  calculations); older saved symbols are normalized on chart creation and symbol changes.
+  REST candle timestamps and daily alignment remain UTC.
 - Shared: `builder.rs` (`BarBuilder`: trades/prices → bars on the resampler's grid),
   `provider::{page_back, page_forward, ws_candles, get_json_with, split_pair, …}`,
   `creds.rs` (`Credentials`, `Debug` redacts). Routing in `hub::provider_for` by

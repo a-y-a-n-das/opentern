@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **OANDA forex session times.** Asia-session indicators now use New York exchange time, including on older saved watchlist symbols.
+
 ## 0.4.4 (2026-12-06)
 
 A more precise drawing workflow, with keyboard nudging, hover-open submenus and reliable trendline snapping while editing.
