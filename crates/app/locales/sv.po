@@ -506,6 +506,9 @@ msgstr "Pilmarkering upp"
 msgid "Ascension Day"
 msgstr "Kristi himmelsfärdsdag"
 
+msgid "Asia ranges use New York time"
+msgstr "Asienintervall använder New York-tid"
+
 msgid "Asia-Pacific"
 msgstr "Asien och Stillahavsområdet"
 
@@ -3541,6 +3544,9 @@ msgstr "Antal rader"
 msgid "Number of years"
 msgstr "Antal år"
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr "OANDA-valutapar använder nu börsens tidszon, så sessionsbaserade indikatorer hamnar rätt."
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr "OANDA har inga {0}-staplar"
@@ -3655,6 +3661,9 @@ msgstr "Öppna panelen"
 
 msgid "Open snapshots folder"
 msgstr "Öppna mappen för ögonblicksbilder"
+
+msgid "Open the palette beside a symbol to choose or clear its color."
+msgstr "Öppna paletten bredvid en symbol för att välja eller ta bort dess färg."
 
 msgid "Open the scripts folder"
 msgstr "Öppna skriptmappen"
@@ -4122,6 +4131,9 @@ msgstr "Kvartal"
 
 msgid "Quarterly"
 msgstr "Kvartalsvis"
+
+msgid "Quick watchlist colors"
+msgstr "Snabba färger för bevakningslistan"
 
 msgid "RCI"
 msgstr ""

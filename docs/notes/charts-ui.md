@@ -215,7 +215,9 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   or move symbols between vertical sections in the active list, sections fold.
   Symbol-level color tags are saved with the workspace, travel with watchlists
   on export/import, and add color-named tabs that filter tagged assets across
-  all lists. Still `watch-sections` splits the starter list.
+  all lists. A marker beside each symbol opens a quick color palette, including
+  an option to clear its color; the right-click menu remains available. Still
+  `watch-sections` splits the starter list.
 - Hotlists: `HotMarket::India` = NIFTY 50 via Yahoo spark (20 symbols a
   request), gainers and losers only (no volume), fetched only while open.
 - Update button: a ring fills with the download, then a restart icon. Still

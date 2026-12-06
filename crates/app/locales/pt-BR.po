@@ -506,6 +506,9 @@ msgstr "Marca de seta para cima"
 msgid "Ascension Day"
 msgstr "Dia da Ascensão"
 
+msgid "Asia ranges use New York time"
+msgstr "As faixas da Ásia usam o horário de Nova York"
+
 msgid "Asia-Pacific"
 msgstr "Ásia-Pacífico"
 
@@ -3541,6 +3544,9 @@ msgstr "Número de fileiras"
 msgid "Number of years"
 msgstr "Número de anos"
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr "Os símbolos Forex da OANDA agora usam o fuso horário da bolsa, para alinhar corretamente os indicadores baseados em sessão."
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr "OANDA não tem barras de {0}"
@@ -3655,6 +3661,9 @@ msgstr "Abrir painel"
 
 msgid "Open snapshots folder"
 msgstr "Abrir pasta de capturas"
+
+msgid "Open the palette beside a symbol to choose or clear its color."
+msgstr "Abra a paleta ao lado de um símbolo para escolher ou remover sua cor."
 
 msgid "Open the scripts folder"
 msgstr "Abrir a pasta de scripts"
@@ -4122,6 +4131,9 @@ msgstr "Trimestre"
 
 msgid "Quarterly"
 msgstr "Trimestral"
+
+msgid "Quick watchlist colors"
+msgstr "Cores rápidas para a lista de observação"
 
 msgid "RCI"
 msgstr ""

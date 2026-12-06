@@ -33,6 +33,25 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.5",
+        items: &[
+            Item {
+                icon: ph::TAG,
+                title: nt!("Quick watchlist colors"),
+                body: nt!("Open the palette beside a symbol to choose or clear its color."),
+                image: None,
+            },
+            Item {
+                icon: ph::CLOCK,
+                title: nt!("Asia ranges use New York time"),
+                body: nt!(
+                    "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+                ),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.4",
         items: &[
             Item {

@@ -2236,6 +2236,34 @@ mod formula_tests {
     }
 
     #[test]
+    fn watchlist_color_marker_opens_palette_without_opening_chart() {
+        let mut d = Driver::new("watch-color-picker");
+        let symbol = d.app.watchlists[d.app.active_list]
+            .symbols()
+            .into_iter()
+            .find(|s| s.id != d.app.chart.symbol.id)
+            .expect("a watchlist symbol other than the chart symbol");
+        let ticker = symbol.ticker();
+        let ticker_rect = d
+            .all_texts()
+            .into_iter()
+            .filter(|(text, rect)| text == ticker && rect.center().x > d.screen.x / 2.0)
+            .map(|(_, rect)| rect)
+            .max_by(|a, b| a.center().x.total_cmp(&b.center().x))
+            .expect("ticker in the watchlist");
+        let chart_symbol = d.app.chart.symbol.id.clone();
+        let marker = pos2(ticker_rect.right() + 7.0, ticker_rect.center().y);
+
+        d.click(marker);
+
+        assert_eq!(d.app.chart.symbol.id, chart_symbol);
+        assert!(egui::Popup::is_id_open(
+            &d.ctx,
+            egui::Id::new(("watchlist-tag", symbol.id))
+        ));
+    }
+
+    #[test]
     fn symbol_search_shows_recent_picks_in_each_tab() {
         use crate::dialogs::{Modal, SymbolSearch};
         let mut d = Driver::new("search-recents");

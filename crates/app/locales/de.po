@@ -506,6 +506,9 @@ msgstr "Pfeilmarke nach oben"
 msgid "Ascension Day"
 msgstr "Christi Himmelfahrt"
 
+msgid "Asia ranges use New York time"
+msgstr "Asien-Spannen verwenden die New Yorker Zeit"
+
 msgid "Asia-Pacific"
 msgstr "Asien-Pazifik"
 
@@ -3541,6 +3544,9 @@ msgstr "Anzahl der Zeilen"
 msgid "Number of years"
 msgstr "Anzahl der Jahre"
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr "OANDA-Forex-Symbole verwenden jetzt die Börsenzeitzone, damit Sitzungsindikatoren korrekt ausgerichtet sind."
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr "OANDA hat keine {0}-Balken"
@@ -3655,6 +3661,9 @@ msgstr "Panel öffnen"
 
 msgid "Open snapshots folder"
 msgstr "Snapshot-Ordner öffnen"
+
+msgid "Open the palette beside a symbol to choose or clear its color."
+msgstr "Öffne die Palette neben einem Symbol, um eine Farbe auszuwählen oder zu entfernen."
 
 msgid "Open the scripts folder"
 msgstr "Skriptordner öffnen"
@@ -4122,6 +4131,9 @@ msgstr "Quartal"
 
 msgid "Quarterly"
 msgstr "Vierteljährlich"
+
+msgid "Quick watchlist colors"
+msgstr "Watchlist-Farben schnell ändern"
 
 msgid "RCI"
 msgstr ""

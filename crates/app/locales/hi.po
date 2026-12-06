@@ -506,6 +506,9 @@ msgstr "ऊपर तीर चिह्न"
 msgid "Ascension Day"
 msgstr "असेंशन दिवस"
 
+msgid "Asia ranges use New York time"
+msgstr "एशिया रेंज में न्यूयॉर्क समय का उपयोग होता है"
+
 msgid "Asia-Pacific"
 msgstr "एशिया-प्रशांत"
 
@@ -3541,6 +3544,9 @@ msgstr "पंक्तियों की संख्या"
 msgid "Number of years"
 msgstr "वर्षों की संख्या"
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr "OANDA फॉरेक्स प्रतीक अब एक्सचेंज के समय क्षेत्र का उपयोग करते हैं, ताकि सत्र-आधारित संकेतक सही ढंग से संरेखित हों।"
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr "OANDA के पास {0} बार नहीं हैं"
@@ -3655,6 +3661,9 @@ msgstr "पैनल खोलें"
 
 msgid "Open snapshots folder"
 msgstr "स्नैपशॉट फ़ोल्डर खोलें"
+
+msgid "Open the palette beside a symbol to choose or clear its color."
+msgstr "किसी प्रतीक का रंग चुनने या हटाने के लिए उसके पास की पैलेट खोलें।"
 
 msgid "Open the scripts folder"
 msgstr "स्क्रिप्ट फ़ोल्डर खोलें"
@@ -4122,6 +4131,9 @@ msgstr "तिमाही"
 
 msgid "Quarterly"
 msgstr "त्रैमासिक"
+
+msgid "Quick watchlist colors"
+msgstr "वॉचलिस्ट के रंग जल्दी बदलें"
 
 msgid "RCI"
 msgstr ""

@@ -948,7 +948,7 @@ impl App {
                         let name_font = theme::medium(13.0);
                         self.logos.paint(p, t, s, pos2(rect.left() + 15.0, y), 9.0);
                         let tag_color = self.watchlist_tags.get(&s.id).copied();
-                        let room = name_right - rect.left() - 30.0 - if tag_color.is_some() { 9.0 } else { 0.0 };
+                        let room = (name_right - rect.left() - 44.0).max(0.0);
                         let name = crate::format::elide_to(p, s.ticker(), &name_font, room);
                         let name_rect = p.text(
                             pos2(rect.left() + 30.0, y),
@@ -957,9 +957,41 @@ impl App {
                             name_font,
                             if active { t.accent } else { t.text },
                         );
+                        let tag_rect = Rect::from_center_size(pos2(name_rect.right() + 7.0, y), vec2(14.0, 20.0));
+                        let tag_resp = ui.interact(tag_rect, resp.id.with("tag-color"), Sense::click());
+                        let tag_popup_id = egui::Id::new(("watchlist-tag", s.id.clone()));
+                        let tag_open = egui::Popup::is_id_open(ui.ctx(), tag_popup_id);
                         if let Some(color) = tag_color {
-                            p.circle_filled(pos2(name_rect.right() + 5.0, y), 3.0, color.color());
+                            p.circle_filled(tag_rect.center(), 3.2, color.color());
+                            if tag_resp.hovered() || tag_open {
+                                p.circle_stroke(tag_rect.center(), 5.5, Stroke::new(1.0, t.text3));
+                            }
+                        } else if inside || tag_resp.hovered() || tag_open {
+                            p.circle_stroke(
+                                tag_rect.center(),
+                                4.0,
+                                Stroke::new(1.0, motion::lerp_color(t.text3, t.text, motion::hover(&tag_resp))),
+                            );
                         }
+                        let tag_resp = tag_resp.on_hover_text(tr("Color"));
+                        egui::Popup::menu(&tag_resp)
+                            .id(tag_popup_id)
+                            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+                            .show(|ui| {
+                                ui.spacing_mut().item_spacing.x = 2.0;
+                                ui.horizontal(|ui| {
+                                    if tag_clear_swatch(ui, t, tag_color.is_none()).clicked() {
+                                        acts.push(Act::SetTag(s.id.clone(), None));
+                                        ui.close();
+                                    }
+                                    for color in TagColor::ALL {
+                                        if tag_swatch(ui, t, color, tag_color == Some(color)).clicked() {
+                                            acts.push(Act::SetTag(s.id.clone(), Some(color)));
+                                            ui.close();
+                                        }
+                                    }
+                                });
+                            });
                         p.text(
                             pos2(col_last, y),
                             Align2::RIGHT_CENTER,
@@ -988,7 +1020,7 @@ impl App {
                             None => s.description.clone(),
                         };
                         let resp = resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand);
-                        if resp.clicked() && !active {
+                        if resp.clicked() && !tag_resp.clicked() && !active {
                             acts.push(Act::Pick(s.clone()));
                         }
                         resp.context_menu(|ui| {
@@ -1288,6 +1320,20 @@ fn tag_swatch(ui: &mut Ui, t: &Theme, color: TagColor, selected: bool) -> egui::
     );
     resp.on_hover_cursor(egui::CursorIcon::PointingHand)
         .on_hover_text(tr(color.name()))
+}
+
+fn tag_clear_swatch(ui: &mut Ui, t: &Theme, selected: bool) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
+    let center = rect.center();
+    let p = ui.painter();
+    p.circle_stroke(
+        center,
+        if selected { 8.5 } else { 7.5 },
+        Stroke::new(1.0, if selected { t.text } else { t.edge() }),
+    );
+    p.text(center, Align2::CENTER_CENTER, ph::X, theme::regular(9.0), t.text2);
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(tr("Remove"))
 }
 
 /// How many lately charted US stocks keep their quote (`App::ext_recent`).

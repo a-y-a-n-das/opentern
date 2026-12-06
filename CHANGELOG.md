@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.4.5 (2026-12-06)
+
+A faster way to tag watchlist symbols, plus correctly timed OANDA forex sessions.
+
+### Added
+- **Color watchlist symbols without opening a context menu.** Choose or clear a tag from the marker beside each symbol.
 
 ### Fixed
 - **OANDA forex session times.** Asia-session indicators now use New York exchange time, including on older saved watchlist symbols.

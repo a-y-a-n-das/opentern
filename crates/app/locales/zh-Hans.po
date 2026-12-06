@@ -506,6 +506,9 @@ msgstr "向上箭头标记"
 msgid "Ascension Day"
 msgstr "耶稣升天节"
 
+msgid "Asia ranges use New York time"
+msgstr "亚洲时段范围使用纽约时间"
+
 msgid "Asia-Pacific"
 msgstr "亚太"
 
@@ -3541,6 +3544,9 @@ msgstr "行数"
 msgid "Number of years"
 msgstr "年数"
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr "OANDA 外汇品种现在使用交易所时区，因此基于时段的指标会正确对齐。"
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr "OANDA 没有 {0} K 线"
@@ -3655,6 +3661,9 @@ msgstr "打开面板"
 
 msgid "Open snapshots folder"
 msgstr "打开快照文件夹"
+
+msgid "Open the palette beside a symbol to choose or clear its color."
+msgstr "打开品种旁边的调色板，即可选择或清除其颜色。"
 
 msgid "Open the scripts folder"
 msgstr "打开脚本文件夹"
@@ -4122,6 +4131,9 @@ msgstr "季度"
 
 msgid "Quarterly"
 msgstr "每季"
+
+msgid "Quick watchlist colors"
+msgstr "快速设置关注列表颜色"
 
 msgid "RCI"
 msgstr ""

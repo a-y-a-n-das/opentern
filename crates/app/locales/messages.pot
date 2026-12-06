@@ -506,6 +506,9 @@ msgstr ""
 msgid "Ascension Day"
 msgstr ""
 
+msgid "Asia ranges use New York time"
+msgstr ""
+
 msgid "Asia-Pacific"
 msgstr ""
 
@@ -3541,6 +3544,9 @@ msgstr ""
 msgid "Number of years"
 msgstr ""
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr ""
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr ""
@@ -3654,6 +3660,9 @@ msgid "Open panel"
 msgstr ""
 
 msgid "Open snapshots folder"
+msgstr ""
+
+msgid "Open the palette beside a symbol to choose or clear its color."
 msgstr ""
 
 msgid "Open the scripts folder"
@@ -4121,6 +4130,9 @@ msgid "Quarter"
 msgstr ""
 
 msgid "Quarterly"
+msgstr ""
+
+msgid "Quick watchlist colors"
 msgstr ""
 
 msgid "RCI"

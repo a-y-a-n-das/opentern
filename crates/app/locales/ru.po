@@ -506,6 +506,9 @@ msgstr "Метка стрелка вверх"
 msgid "Ascension Day"
 msgstr "Вознесение"
 
+msgid "Asia ranges use New York time"
+msgstr "Диапазоны Азии используют время Нью-Йорка"
+
 msgid "Asia-Pacific"
 msgstr "Азия и Океания"
 
@@ -3541,6 +3544,9 @@ msgstr "Число строк"
 msgid "Number of years"
 msgstr "Число лет"
 
+msgid "OANDA forex symbols now use the exchange timezone, so session-based indicators line up correctly."
+msgstr "Символы OANDA Forex теперь используют часовой пояс биржи, чтобы индикаторы сессий отображались правильно."
+
 #, message
 msgid "OANDA has no {0} bars"
 msgstr "У OANDA нет баров {0}"
@@ -3655,6 +3661,9 @@ msgstr "Открыть панель"
 
 msgid "Open snapshots folder"
 msgstr "Открыть папку снимков"
+
+msgid "Open the palette beside a symbol to choose or clear its color."
+msgstr "Откройте палитру рядом с символом, чтобы выбрать или убрать его цвет."
 
 msgid "Open the scripts folder"
 msgstr "Открыть папку скриптов"
@@ -4122,6 +4131,9 @@ msgstr "Квартал"
 
 msgid "Quarterly"
 msgstr "Квартальный"
+
+msgid "Quick watchlist colors"
+msgstr "Быстрая смена цветов в списке наблюдения"
 
 msgid "RCI"
 msgstr ""
