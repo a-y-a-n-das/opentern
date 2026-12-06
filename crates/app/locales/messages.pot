@@ -1059,6 +1059,9 @@ msgstr ""
 msgid "Claude asks before it edits files or runs commands."
 msgstr ""
 
+msgid "Cleaner drawing menus"
+msgstr ""
+
 msgid "Clear all"
 msgstr ""
 
@@ -1693,6 +1696,9 @@ msgid "Draw {what}"
 msgstr ""
 
 msgid "Drawdown"
+msgstr ""
+
+msgid "Drawing templates keep their text"
 msgstr ""
 
 msgid "Drawing tools"
@@ -3163,6 +3169,9 @@ msgstr ""
 msgid "Move right"
 msgstr ""
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr ""
+
 msgid "Move the pointer over the chart."
 msgstr ""
 
@@ -3515,6 +3524,9 @@ msgid "Nov"
 msgstr ""
 
 msgid "November"
+msgstr ""
+
+msgid "Nudge drawings with arrows"
 msgstr ""
 
 msgid "Number of lines"
@@ -4440,6 +4452,9 @@ msgstr ""
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr ""
+
 msgid "Rises and falls"
 msgstr ""
 
@@ -4596,6 +4611,9 @@ msgid "Saved {file}."
 msgstr ""
 
 msgid "Saved."
+msgstr ""
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
 msgstr ""
 
 msgid "Scale and more"
@@ -4760,6 +4778,9 @@ msgstr ""
 msgid "Sharpe ratio"
 msgstr ""
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr ""
+
 msgid "Short"
 msgstr ""
 
@@ -4912,6 +4933,9 @@ msgid "Smoothing"
 msgstr ""
 
 msgid "Smoothing Length"
+msgstr ""
+
+msgid "Snap while editing trendlines"
 msgstr ""
 
 msgid "Snapshot copied"

@@ -1059,6 +1059,9 @@ msgstr "Claude Code entscheidet, was sicher ist, und fragt nur im Zweifel."
 msgid "Claude asks before it edits files or runs commands."
 msgstr "Claude fragt, bevor es Dateien bearbeitet oder Befehle ausführt."
 
+msgid "Cleaner drawing menus"
+msgstr "Einfachere Zeichenmenüs"
+
 msgid "Clear all"
 msgstr "Alle löschen"
 
@@ -1694,6 +1697,9 @@ msgstr "{what} zeichnen"
 
 msgid "Drawdown"
 msgstr "Drawdown"
+
+msgid "Drawing templates keep their text"
+msgstr "Zeichnungsvorlagen behalten ihren Text"
 
 msgid "Drawing tools"
 msgstr "Zeichenwerkzeuge"
@@ -3163,6 +3169,9 @@ msgstr "Nach links verschieben"
 msgid "Move right"
 msgstr "Nach rechts verschieben"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "Ausgewählte Zeichnungen um einen Balken nach links oder rechts oder um einen Preisschritt nach oben oder unten bewegen. Mehrfach ausgewählte Zeichnungen bewegen sich gemeinsam."
+
 msgid "Move the pointer over the chart."
 msgstr "Bewege den Mauszeiger über den Chart."
 
@@ -3516,6 +3525,9 @@ msgstr "Nov"
 
 msgid "November"
 msgstr "November"
+
+msgid "Nudge drawings with arrows"
+msgstr "Zeichnungen mit Pfeiltasten verschieben"
 
 msgid "Number of lines"
 msgstr "Anzahl der Linien"
@@ -4440,6 +4452,9 @@ msgstr "Balken rechts"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "Klicken Sie mit der rechten Maustaste auf eine Zeichnung, um einfache Aktionen zu sehen. Bewegen Sie den Mauszeiger über Vorlage oder Visuelle Reihenfolge, um das Untermenü zu öffnen."
+
 msgid "Rises and falls"
 msgstr "Anstiege und Rückgänge"
 
@@ -4597,6 +4612,9 @@ msgstr "{file} gespeichert."
 
 msgid "Saved."
 msgstr "Gespeichert."
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "Beim Speichern und Anwenden einer Vorlage bleiben Text und Stil erhalten. Neue Zeichnungen übernehmen den Text der aktiven Vorlage."
 
 msgid "Scale and more"
 msgstr "Skala und mehr"
@@ -4760,6 +4778,9 @@ msgstr "Sharpe"
 msgid "Sharpe ratio"
 msgstr "Sharpe-Ratio"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "Beim Ziehen eines Endpunkts mit gedrückter Umschalttaste bleibt der Winkel in 45°-Schritten eingerastet, auch wenn Sie den Griff nicht mittig anfassen."
+
 msgid "Short"
 msgstr "Short"
 
@@ -4913,6 +4934,9 @@ msgstr "Glättung"
 
 msgid "Smoothing Length"
 msgstr "Glättungslänge"
+
+msgid "Snap while editing trendlines"
+msgstr "Einrasten beim Bearbeiten von Trendlinien"
 
 msgid "Snapshot copied"
 msgstr "Snapshot kopiert"

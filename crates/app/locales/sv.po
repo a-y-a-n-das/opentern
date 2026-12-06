@@ -1059,6 +1059,9 @@ msgstr "Claude Code avgör vad som är säkert och frågar bara när det är os�
 msgid "Claude asks before it edits files or runs commands."
 msgstr "Claude frågar innan det redigerar filer eller kör kommandon."
 
+msgid "Cleaner drawing menus"
+msgstr "Renare ritmenyer"
+
 msgid "Clear all"
 msgstr "Rensa allt"
 
@@ -1694,6 +1697,9 @@ msgstr "Rita {what}"
 
 msgid "Drawdown"
 msgstr "Nedgång"
+
+msgid "Drawing templates keep their text"
+msgstr "Ritmallar behåller sin text"
 
 msgid "Drawing tools"
 msgstr "Ritverktyg"
@@ -3163,6 +3169,9 @@ msgstr "Flytta åt vänster"
 msgid "Move right"
 msgstr "Flytta åt höger"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "Flytta markerade ritobjekt en stapel åt vänster eller höger, eller ett pristick upp eller ned. Flera markerade ritobjekt flyttas tillsammans."
+
 msgid "Move the pointer over the chart."
 msgstr "Flytta pekaren över diagrammet."
 
@@ -3516,6 +3525,9 @@ msgstr "nov"
 
 msgid "November"
 msgstr "november"
+
+msgid "Nudge drawings with arrows"
+msgstr "Flytta ritobjekt med piltangenter"
 
 msgid "Number of lines"
 msgstr "Antal linjer"
@@ -4440,6 +4452,9 @@ msgstr "Staplar till höger"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "Högerklicka på ett ritobjekt för enklare åtgärdsrader. Håll pekaren över Mall eller Visuell ordning för att öppna undermenyn."
+
 msgid "Rises and falls"
 msgstr "Upp- och nedgångar"
 
@@ -4597,6 +4612,9 @@ msgstr "Sparade {file}."
 
 msgid "Saved."
 msgstr "Sparat."
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "När du sparar och använder en mall behålls både text och stil. Nya ritobjekt ärver texten från den aktiva mallen."
 
 msgid "Scale and more"
 msgstr "Skala med mera"
@@ -4760,6 +4778,9 @@ msgstr "Sharpe"
 msgid "Sharpe ratio"
 msgstr "Sharpekvot"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "Håll Skift och dra i en ändpunkt för att behålla snäppning i steg om 45°, även om du tar tag utanför handtagets mitt."
+
 msgid "Short"
 msgstr "Kort"
 
@@ -4913,6 +4934,9 @@ msgstr "Utjämning"
 
 msgid "Smoothing Length"
 msgstr "Utjämningslängd"
+
+msgid "Snap while editing trendlines"
+msgstr "Snäppning när trendlinjer redigeras"
 
 msgid "Snapshot copied"
 msgstr "Ögonblicksbild kopierad"

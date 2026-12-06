@@ -33,6 +33,47 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.4",
+        items: &[
+            Item {
+                icon: ph::ARROW_UP,
+                title: nt!("Nudge drawings with arrows"),
+                body: nt!(
+                    "Move selected drawings one bar left or right, or one price tick up or down. \
+                   Multi-selected drawings move together."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::PENCIL_SIMPLE,
+                title: nt!("Snap while editing trendlines"),
+                body: nt!(
+                    "Shift-drag an endpoint and it stays snapped to 45° increments, even when you \
+                   grab the handle off-center."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::LIST,
+                title: nt!("Cleaner drawing menus"),
+                body: nt!(
+                    "Right-click a drawing for simpler action rows. Hover Template or Visual order \
+                   to open its submenu."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::PENCIL_SIMPLE,
+                title: nt!("Drawing templates keep their text"),
+                body: nt!(
+                    "Saving and applying a template preserves its text as well as its style. New \
+                   drawings inherit text from the active template."
+                ),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.3",
         items: &[
             Item {

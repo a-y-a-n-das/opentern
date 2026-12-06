@@ -214,11 +214,14 @@ def rust(rows):
         for d, n in r["holidays"]:
             out.append(f"        ({d.year}, {d.month}, {d.day}, {json.dumps(n, ensure_ascii=False)}),")
         out.append("    ],")
-        out.append("    special: &[")
-        for d, o, c, b in r["special"]:
-            bb = f"Some(({hm(b[0])}, {hm(b[1])}))" if b else "None"
-            out.append(f"        ({d.year}, {d.month}, {d.day}, {hm(o)}, {hm(c)}, {bb}),")
-        out.append("    ],")
+        if r["special"]:
+            out.append("    special: &[")
+            for d, o, c, b in r["special"]:
+                bb = f"Some(({hm(b[0])}, {hm(b[1])}))" if b else "None"
+                out.append(f"        ({d.year}, {d.month}, {d.day}, {hm(o)}, {hm(c)}, {bb}),")
+            out.append("    ],")
+        else:
+            out.append("    special: &[],")
         out.append("};")
         out.append("")
     return "\n".join(out)

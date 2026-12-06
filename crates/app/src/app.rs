@@ -1,7 +1,7 @@
 //! The app: owns the workspace, theme, updater, data hub, the chart and the
 //! window arrangement, and runs each frame behind a crash shield.
 
-use crate::chart::draw::{DrawStyle, Drawing, Tool};
+use crate::chart::draw::{DrawStyle, Drawing, DrawingTemplate, Tool};
 use crate::chart::style::ChartStyle;
 use crate::chart::ui::{Action, ChartUi};
 use crate::chart::{Chart, StudyDefault, StudyLook, StudyTemplate};
@@ -144,6 +144,8 @@ pub struct App {
     pub(crate) python_notice: Option<crate::pywatch::PyWatch>,
     /// Per-tool default drawing styles ("Save as default" on the drawing bar).
     pub(crate) draw_styles: HashMap<Tool, DrawStyle>,
+    /// Text inherited by new drawings from the active named template.
+    pub(crate) draw_texts: HashMap<Tool, String>,
     pending_draw_styles: HashSet<Tool>,
     /// The other charts of a multi-chart layout (`None` at the active
     /// chart's place; see `multi.rs`).
@@ -323,6 +325,7 @@ impl App {
             python_notice: None,
             egui_ctx: ctx.clone(),
             draw_styles: HashMap::new(),
+            draw_texts: HashMap::new(),
             pending_draw_styles: HashSet::new(),
             slots: vec![None],
             active: 0,
@@ -336,20 +339,21 @@ impl App {
             panics: 0,
         };
         for t in app.store.templates("drawing") {
-            if let (Some(tool), Ok(style)) = (
-                crate::chart::draw::Tool::ALL.iter().find(|x| x.key() == t.name),
-                serde_json::from_str::<DrawStyle>(&t.json),
-            ) {
-                app.draw_styles.insert(*tool, style);
+            if let Some(tool) = crate::chart::draw::Tool::ALL.iter().find(|x| x.key() == t.name)
+                && let Some(template) = DrawingTemplate::from_json(&t.json)
+            {
+                app.draw_styles.insert(*tool, template.style);
+                app.draw_texts.insert(*tool, template.text);
             }
         }
         // Also load default templates from tool-specific template kinds.
         for tool in crate::chart::draw::Tool::ALL {
             let kind = crate::dialogs::TemplateKind::Drawing(tool);
             if let Some(t) = app.store.default_template(&kind.key())
-                && let Ok(style) = serde_json::from_str::<DrawStyle>(&t.json)
+                && let Some(template) = DrawingTemplate::from_json(&t.json)
             {
-                app.draw_styles.insert(tool, style);
+                app.draw_styles.insert(tool, template.style);
+                app.draw_texts.insert(tool, template.text);
             }
         }
         app.send_credentials();
@@ -905,18 +909,27 @@ impl App {
 
     /// The style a drawing template of this tool saves: the selected
     /// drawing's, else the one new drawings get.
-    fn drawing_style_now(&self, tool: Tool) -> DrawStyle {
+    fn drawing_template_now(&self, tool: Tool) -> DrawingTemplate {
         self.chart_ui
             .draw
             .selected
             .and_then(|id| self.chart.drawings.iter().find(|d| d.id == id && d.tool == tool))
-            .map(|d| d.style.clone())
-            .or_else(|| self.draw_styles.get(&tool).cloned())
-            .unwrap_or_else(|| DrawStyle::for_tool(tool))
+            .map(|d| DrawingTemplate {
+                style: d.style.clone(),
+                text: d.text.clone(),
+            })
+            .unwrap_or_else(|| DrawingTemplate {
+                style: self
+                    .draw_styles
+                    .get(&tool)
+                    .cloned()
+                    .unwrap_or_else(|| DrawStyle::for_tool(tool)),
+                text: self.draw_texts.get(&tool).cloned().unwrap_or_default(),
+            })
     }
 
-    /// A saved drawing template's style, if it's still there and readable.
-    pub(crate) fn drawing_template(&self, tool: Tool, name: &str) -> Option<DrawStyle> {
+    /// A saved drawing template, if it's still there and readable.
+    pub(crate) fn drawing_template(&self, tool: Tool, name: &str) -> Option<DrawingTemplate> {
         let current = TemplateKind::Drawing(tool).key();
         let legacy = format!("drawing:{}", tool.id());
         let t = self
@@ -930,7 +943,7 @@ impl App {
                     .flatten(),
             )
             .find(|t| t.name == name)?;
-        serde_json::from_str(&t.json).ok()
+        DrawingTemplate::from_json(&t.json)
     }
 
     pub(crate) fn drawing_templates(&self, tool: Tool) -> Vec<opentern_core::store::Template> {
@@ -957,6 +970,7 @@ impl App {
             let kind = crate::dialogs::TemplateKind::Drawing(tool);
             let _ = self.store.set_default_template(&kind.key(), None);
         }
+        self.draw_texts.remove(&tool);
     }
 
     pub(crate) fn reload_drawings(&mut self) {
@@ -1188,11 +1202,12 @@ impl App {
                 panes: self.chart.panes.clone(),
             })
             .ok(),
-            // The selected drawing's style, else what new ones would get.
+            // The selected drawing's style and text, else the current defaults.
             TemplateKind::Drawing(tool) => {
-                let style = self.drawing_style_now(*tool);
-                self.draw_styles.insert(*tool, style.clone());
-                serde_json::to_string(&style).ok()
+                let template = self.drawing_template_now(*tool);
+                self.draw_styles.insert(*tool, template.style.clone());
+                self.draw_texts.insert(*tool, template.text.clone());
+                serde_json::to_string(&template).ok()
             }
         };
         if let Some(j) = json {
@@ -1220,6 +1235,10 @@ impl App {
         }
         let _ = self.store.delete_template(&kind.key(), name);
         if let TemplateKind::Drawing(tool) = kind {
+            let current = TemplateKind::Drawing(tool).key();
+            if self.store.default_template(&current).is_none() {
+                self.draw_texts.remove(&tool);
+            }
             let legacy = format!("drawing:{}", tool.id());
             if legacy != format!("drawing:{}", tool.key()) {
                 let _ = self.store.delete_template(&legacy, name);
@@ -1372,7 +1391,7 @@ impl App {
             pts: vec![crate::chart::draw::Anchor { t, p: price }],
             style,
             above_price: false,
-            text: String::new(),
+            text: self.draw_texts.get(&tool).cloned().unwrap_or_default(),
             locked: false,
             hidden: false,
         });
@@ -1400,7 +1419,7 @@ impl App {
             pts: vec![crate::chart::draw::Anchor { t, p: price }],
             style,
             above_price: false,
-            text: String::new(),
+            text: self.draw_texts.get(&tool).cloned().unwrap_or_default(),
             locked: false,
             hidden: false,
         });
@@ -1493,147 +1512,181 @@ impl App {
         let prec = self.chart.precision();
         let price_str = format::price(price, prec);
 
-        let area = egui::Area::new(egui::Id::new("chart-context-menu"))
-            .order(egui::Order::Foreground)
-            .fixed_pos(pos)
-            .show(ctx, |ui| {
-                egui::Frame::menu(ui.style()).show(ui, |ui| {
-                    ui.set_width(330.0);
-                    ui.spacing_mut().item_spacing.y = 1.0;
-                    use crate::icons::ph;
-                    use crate::widgets as w;
+        let menu_id = egui::Id::new("chart-context-menu");
+        let layer_id = egui::LayerId::new(egui::Order::Foreground, menu_id);
+        let Some(menu) = egui::Popup::new(menu_id, ctx.clone(), pos, layer_id)
+            .kind(egui::PopupKind::Menu)
+            .style(egui::containers::menu::menu_style)
+            .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
+            .open(true)
+            .show(|ui| {
+                ui.set_width(290.0);
+                ui.spacing_mut().item_spacing.y = 1.0;
+                use crate::icons::ph;
+                use crate::widgets as w;
 
-                    if let Some(d) = &drawing {
-                        let tool_name = tr(d.tool.name()).to_lowercase();
-                        let alert_label = trf!("Add alert on {}...", tool_name);
-                        if w::menu_item(ui, &t, Some(ph::ALARM), &alert_label, shortcut!("Alt A"), false).clicked() {
-                            add_drawing_alert = true;
-                            close = true;
-                        }
-                        w::menu_rule(ui, &t);
-                        ui.menu_button(tr("Template"), |ui| {
-                            if ui.button(tr("Save As...")).clicked() {
-                                save_drawing_template = Some(d.tool);
-                                close = true;
-                            }
-                            if ui.button(tr("Reset to default")).clicked() {
-                                reset_drawing = true;
-                                close = true;
-                            }
-                            for template in self.drawing_templates(d.tool) {
-                                if ui.button(&template.name).clicked() {
-                                    if let Ok(style) = serde_json::from_str::<DrawStyle>(&template.json) {
-                                        apply_drawing_template = Some((d.tool, style));
-                                    }
-                                    close = true;
-                                }
-                            }
-                        });
-                        ui.menu_button(tr("Visual order"), |ui| {
-                            for (label, order) in [
-                                (tr("Bring to front"), 0),
-                                (tr("Send to back"), 1),
-                                (tr("Bring forward"), 2),
-                                (tr("Send backward"), 3),
-                            ] {
-                                if ui.button(label).clicked() {
-                                    visual_order = Some(order);
-                                    close = true;
-                                }
-                            }
-                        });
-                        if ui.button(tr("Clone")).on_hover_text("Ctrl + Drag").clicked() {
-                            clone_drawing = true;
-                            close = true;
-                        }
-                        if ui.button(tr("Copy")).on_hover_text("Ctrl + C").clicked() {
-                            copy_drawing = true;
-                            close = true;
-                        }
-                        let lock_label = if d.locked { tr("Unlock") } else { tr("Lock") };
-                        if ui.button(lock_label).clicked() {
-                            toggle_lock = true;
-                            close = true;
-                        }
-                        let visibility_label = if d.hidden { tr("Show") } else { tr("Hide") };
-                        if ui.button(visibility_label).clicked() {
-                            toggle_hidden = true;
-                            close = true;
-                        }
-                        if ui.button(tr("Remove")).on_hover_text("Del").clicked() {
-                            remove_drawing = true;
-                            close = true;
-                        }
-                        if ui.button(tr("Settings...")).clicked() {
-                            open_drawing_settings = true;
-                            close = true;
-                        }
-                        w::menu_rule(ui, &t);
-                    }
-
-                    if w::menu_item(
-                        ui,
-                        &t,
-                        Some(ph::ARROWS_COUNTER_CLOCKWISE),
-                        tr("Reset chart view"),
-                        shortcut!("Alt R"),
-                        false,
-                    )
-                    .clicked()
-                    {
-                        reset_view = true;
-                        close = true;
-                    }
-
-                    w::menu_rule(ui, &t);
-
-                    if w::menu_item(ui, &t, Some(ph::COPY), &trf!("Copy price {}", price_str), "", false).clicked() {
-                        copy_price = true;
-                        close = true;
-                    }
-
-                    w::menu_rule(ui, &t);
-
-                    let alert_label = trf!("Add alert on {} at {}...", sym_ticker, price_str);
+                if let Some(d) = &drawing {
+                    let tool_name = tr(d.tool.name()).to_lowercase();
+                    let alert_label = trf!("Add alert on {}...", tool_name);
                     if w::menu_item(ui, &t, Some(ph::ALARM), &alert_label, shortcut!("Alt A"), false).clicked() {
-                        add_alert = true;
+                        add_drawing_alert = true;
                         close = true;
                     }
-
                     w::menu_rule(ui, &t);
 
-                    if w::menu_item(ui, &t, Some(ph::STACK), tr("Object tree"), "", false).clicked() {
-                        open_object_tree = true;
-                        close = true;
-                    }
-
-                    if !self.chart.drawings.is_empty() {
-                        w::menu_rule(ui, &t);
-                        let n = self.chart.drawings.len();
-                        let label = if n == 1 {
-                            tr("Remove 1 drawing").to_string()
-                        } else {
-                            trf!("Remove {n} drawings")
-                        };
-                        if w::menu_item(ui, &t, Some(ph::PENCIL_SIMPLE_SLASH), &label, "", false).clicked() {
-                            remove_drawings = true;
+                    let template = w::menu_item(ui, &t, None, tr("Template"), ph::CARET_RIGHT, false);
+                    let _ = egui::containers::menu::SubMenu::new().show(ui, &template, |ui| {
+                        if w::menu_item(ui, &t, Some(ph::FLOPPY_DISK), tr("Save As..."), "", false).clicked() {
+                            save_drawing_template = Some(d.tool);
                             close = true;
                         }
-                    }
+                        if w::menu_item(
+                            ui,
+                            &t,
+                            Some(ph::ARROW_COUNTER_CLOCKWISE),
+                            tr("Reset to default"),
+                            "",
+                            false,
+                        )
+                        .clicked()
+                        {
+                            reset_drawing = true;
+                            close = true;
+                        }
+                        let templates = self.drawing_templates(d.tool);
+                        if !templates.is_empty() {
+                            w::menu_rule(ui, &t);
+                        }
+                        for template in templates {
+                            if w::menu_item(ui, &t, None, &template.name, "", false).clicked() {
+                                if let Some(saved) = DrawingTemplate::from_json(&template.json) {
+                                    apply_drawing_template = Some((d.tool, template.name.clone(), saved));
+                                }
+                                close = true;
+                            }
+                        }
+                    });
 
+                    let visual_order_row = w::menu_item(ui, &t, None, tr("Visual order"), ph::CARET_RIGHT, false);
+                    let _ = egui::containers::menu::SubMenu::new().show(ui, &visual_order_row, |ui| {
+                        for (label, order) in [
+                            (tr("Bring to front"), 0),
+                            (tr("Send to back"), 1),
+                            (tr("Bring forward"), 2),
+                            (tr("Send backward"), 3),
+                        ] {
+                            if w::menu_item(ui, &t, None, label, "", false).clicked() {
+                                visual_order = Some(order);
+                                close = true;
+                            }
+                        }
+                    });
+                    w::menu_rule(ui, &t);
+
+                    if w::menu_item(ui, &t, Some(ph::COPY), tr("Clone"), shortcut!("Ctrl + Drag"), false).clicked() {
+                        clone_drawing = true;
+                        close = true;
+                    }
+                    if w::menu_item(ui, &t, Some(ph::COPY), tr("Copy"), shortcut!("Ctrl + C"), false).clicked() {
+                        copy_drawing = true;
+                        close = true;
+                    }
+                    w::menu_rule(ui, &t);
+
+                    let lock_label = if d.locked { tr("Unlock") } else { tr("Lock") };
+                    let lock_icon = if d.locked {
+                        ph::LOCK_SIMPLE_OPEN
+                    } else {
+                        ph::LOCK_SIMPLE
+                    };
+                    if w::menu_item(ui, &t, Some(lock_icon), lock_label, "", false).clicked() {
+                        toggle_lock = true;
+                        close = true;
+                    }
+                    let visibility_label = if d.hidden { tr("Show") } else { tr("Hide") };
+                    let visibility_icon = if d.hidden { ph::EYE } else { ph::EYE_SLASH };
+                    if w::menu_item(ui, &t, Some(visibility_icon), visibility_label, "", false).clicked() {
+                        toggle_hidden = true;
+                        close = true;
+                    }
+                    if w::menu_danger(ui, &t, Some(ph::TRASH), tr("Remove"))
+                        .on_hover_text("Del")
+                        .clicked()
+                    {
+                        remove_drawing = true;
+                        close = true;
+                    }
                     w::menu_rule(ui, &t);
 
                     if w::menu_item(ui, &t, Some(ph::GEAR), tr("Settings..."), "", false).clicked() {
-                        open_settings = true;
+                        open_drawing_settings = true;
                         close = true;
                     }
-                });
-            });
+                    w::menu_rule(ui, &t);
+                }
 
-        let clicked_outside = ctx.input(|i| i.pointer.any_pressed())
-            && !area.response.contains_pointer()
-            && !ctx.input(|i| i.pointer.any_down() && area.response.hovered());
-        if close || clicked_outside || ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+                if w::menu_item(
+                    ui,
+                    &t,
+                    Some(ph::ARROWS_COUNTER_CLOCKWISE),
+                    tr("Reset chart view"),
+                    shortcut!("Alt R"),
+                    false,
+                )
+                .clicked()
+                {
+                    reset_view = true;
+                    close = true;
+                }
+
+                w::menu_rule(ui, &t);
+
+                if w::menu_item(ui, &t, Some(ph::COPY), &trf!("Copy price {}", price_str), "", false).clicked() {
+                    copy_price = true;
+                    close = true;
+                }
+
+                w::menu_rule(ui, &t);
+
+                let alert_label = trf!("Add alert on {} at {}...", sym_ticker, price_str);
+                if w::menu_item(ui, &t, Some(ph::ALARM), &alert_label, shortcut!("Alt A"), false).clicked() {
+                    add_alert = true;
+                    close = true;
+                }
+
+                w::menu_rule(ui, &t);
+
+                if w::menu_item(ui, &t, Some(ph::STACK), tr("Object tree"), "", false).clicked() {
+                    open_object_tree = true;
+                    close = true;
+                }
+
+                if !self.chart.drawings.is_empty() {
+                    w::menu_rule(ui, &t);
+                    let n = self.chart.drawings.len();
+                    let label = if n == 1 {
+                        tr("Remove 1 drawing").to_string()
+                    } else {
+                        trf!("Remove {n} drawings")
+                    };
+                    if w::menu_item(ui, &t, Some(ph::PENCIL_SIMPLE_SLASH), &label, "", false).clicked() {
+                        remove_drawings = true;
+                        close = true;
+                    }
+                }
+
+                w::menu_rule(ui, &t);
+
+                if w::menu_item(ui, &t, Some(ph::GEAR), tr("Settings..."), "", false).clicked() {
+                    open_settings = true;
+                    close = true;
+                }
+            })
+        else {
+            return;
+        };
+
+        if close || menu.response.should_close() || ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
             self.chart_menu = None;
         }
         if reset_view {
@@ -1704,10 +1757,15 @@ impl App {
                     name: String::new(),
                 });
             }
-            if let Some((tool, style)) = apply_drawing_template {
-                self.save_drawing_default(tool, &style);
+            if let Some((tool, name, template)) = apply_drawing_template {
+                self.save_drawing_default(tool, &template.style);
+                self.draw_texts.insert(tool, template.text.clone());
+                self.set_default_template(TemplateKind::Drawing(tool), Some(&name));
                 self.chart.push_undo();
-                self.chart.edit_drawing(id, |d| d.style = style);
+                self.chart.edit_drawing(id, |d| {
+                    d.style = template.style;
+                    d.text = template.text;
+                });
             }
         }
         if open_settings {
@@ -2069,15 +2127,43 @@ impl App {
                     self.pick_tool(Tool::Cross);
                 }
                 egui::Event::Key {
-                    key: egui::Key::ArrowLeft,
+                    key,
                     pressed: true,
+                    modifiers,
                     ..
-                } => self.chart.view.right -= 1.0,
-                egui::Event::Key {
-                    key: egui::Key::ArrowRight,
-                    pressed: true,
-                    ..
-                } => self.chart.view.right += 1.0,
+                } if matches!(
+                    key,
+                    egui::Key::ArrowLeft | egui::Key::ArrowRight | egui::Key::ArrowUp | egui::Key::ArrowDown
+                ) =>
+                {
+                    let nudge = match key {
+                        egui::Key::ArrowLeft => (-1, 0),
+                        egui::Key::ArrowRight => (1, 0),
+                        egui::Key::ArrowUp => (0, 1),
+                        egui::Key::ArrowDown => (0, -1),
+                        _ => unreachable!(),
+                    };
+                    if !modifiers.alt
+                        && !modifiers.command
+                        && !modifiers.ctrl
+                        && !modifiers.shift
+                        && self.modal.is_none()
+                        && self.chart_menu.is_none()
+                        && self.chart_ui.draw.nudge_selected(
+                            &mut self.chart,
+                            nudge.0,
+                            nudge.1,
+                            self.layout.lock_drawings,
+                        )
+                    {
+                        continue;
+                    }
+                    match key {
+                        egui::Key::ArrowLeft => self.chart.view.right -= 1.0,
+                        egui::Key::ArrowRight => self.chart.view.right += 1.0,
+                        _ => {}
+                    }
+                }
                 _ => {}
             }
         }

@@ -847,6 +847,27 @@ pub struct Drawing {
     pub hidden: bool,
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub(crate) struct DrawingTemplate {
+    pub style: DrawStyle,
+    #[serde(default)]
+    pub text: String,
+}
+
+impl DrawingTemplate {
+    pub(crate) fn from_json(json: &str) -> Option<Self> {
+        let value: serde_json::Value = serde_json::from_str(json).ok()?;
+        if value.get("style").is_some() {
+            serde_json::from_value(value).ok()
+        } else {
+            serde_json::from_value(value).ok().map(|style| Self {
+                style,
+                text: String::new(),
+            })
+        }
+    }
+}
+
 /// What part of a drawing the pointer is on.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Part {
@@ -946,7 +967,11 @@ impl TimeMap<'_> {
 
     /// The interpolated time at `x`, without snapping to a whole bar.
     pub fn time_at(&self, x: f32) -> i64 {
-        let i = self.x.index(x);
+        self.time_at_index(self.x.index(x))
+    }
+
+    /// The interpolated time at a fractional bar index.
+    pub fn time_at_index(&self, i: f64) -> i64 {
         let b = self.bars;
         if b.is_empty() {
             return 0;

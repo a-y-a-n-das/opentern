@@ -1059,6 +1059,9 @@ msgstr "Claude Codeが安全性を判断し、確信がないときだけ確認�
 msgid "Claude asks before it edits files or runs commands."
 msgstr "Claudeはファイル編集やコマンド実行の前に確認します。"
 
+msgid "Cleaner drawing menus"
+msgstr "描画メニューをすっきり"
+
 msgid "Clear all"
 msgstr "すべて消去"
 
@@ -1694,6 +1697,9 @@ msgstr "{what}を描く"
 
 msgid "Drawdown"
 msgstr "ドローダウン"
+
+msgid "Drawing templates keep their text"
+msgstr "描画テンプレートのテキストを保持"
 
 msgid "Drawing tools"
 msgstr "描画ツール"
@@ -3163,6 +3169,9 @@ msgstr "左へ移動"
 msgid "Move right"
 msgstr "右へ移動"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "選択した描画を左右に1本、上下に価格の最小刻み1つ分移動します。複数選択した描画も一緒に移動します。"
+
 msgid "Move the pointer over the chart."
 msgstr "チャート上にカーソルを移動してください。"
 
@@ -3516,6 +3525,9 @@ msgstr "11月"
 
 msgid "November"
 msgstr "11月"
+
+msgid "Nudge drawings with arrows"
+msgstr "矢印キーで描画を移動"
 
 msgid "Number of lines"
 msgstr "線の数"
@@ -4440,6 +4452,9 @@ msgstr "右の足数"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "描画を右クリックすると簡潔な操作項目が表示されます。「テンプレート」または「表示順」にカーソルを合わせるとサブメニューが開きます。"
+
 msgid "Rises and falls"
 msgstr "上昇と下落"
 
@@ -4597,6 +4612,9 @@ msgstr "{file}を保存しました。"
 
 msgid "Saved."
 msgstr "保存しました。"
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "テンプレートを保存・適用すると、スタイルだけでなくテキストも保持されます。新しい描画はアクティブなテンプレートのテキストを引き継ぎます。"
 
 msgid "Scale and more"
 msgstr "スケールなど"
@@ -4760,6 +4778,9 @@ msgstr "シャープ"
 msgid "Sharpe ratio"
 msgstr "シャープレシオ"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "端点をShiftキーを押しながらドラッグすると、ハンドルの中心からずれてつかんでも、45°刻みのスナップが維持されます。"
+
 msgid "Short"
 msgstr "ショート"
 
@@ -4913,6 +4934,9 @@ msgstr "平滑化"
 
 msgid "Smoothing Length"
 msgstr "平滑化期間"
+
+msgid "Snap while editing trendlines"
+msgstr "トレンドライン編集中のスナップ"
 
 msgid "Snapshot copied"
 msgstr "スナップショットをコピーしました"

@@ -897,11 +897,18 @@ impl App {
     }
 
     pub(crate) fn pick_tool(&mut self, tool: Tool) {
+        let previous = self.layout.tool;
         let g = tool.group();
         self.layout.group_tools.retain(|(x, _)| *x != g);
         self.layout.group_tools.push((g, tool));
         self.layout.tool = tool;
         self.chart_ui.draw.cancel();
+        if crate::chart::drawing_ui::debug_enabled() && previous != tool {
+            crate::diag::note(
+                "DRAWING DEBUG",
+                &format!("tool selection previous={previous:?} selected={tool:?}"),
+            );
+        }
     }
 
     /// One toolbar button with a flyout of the group's tools: a click uses
@@ -1427,12 +1434,15 @@ impl App {
                 .cloned()
                 .unwrap_or_else(|| crate::chart::draw::DrawStyle::for_tool(tool))
         };
+        let saved_texts = self.draw_texts.clone();
+        let texts = move |tool| saved_texts.get(&tool).cloned().unwrap_or_default();
         let tools = crate::chart::drawing_ui::Tools {
             tool: self.layout.tool,
             magnet: self.layout.magnet,
             lock_all: self.layout.lock_drawings,
             hide_all: self.layout.hide_drawings,
             style: &styles,
+            text: &texts,
             logos: Some(&self.logos),
         };
         let actions = crate::chart::ui::show(ui, &mut self.chart, &mut self.chart_ui, t, interactive, &tools);

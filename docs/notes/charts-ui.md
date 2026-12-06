@@ -14,16 +14,19 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   empty means `FibLevel::standard(tool)`, so older drawings and the standard set store
   nothing. Edited in the bar's Levels panel (`drawbar.rs`, an `Area` under the bar, not a
   popup: egui keeps one popup open and each level's colour picker is one).
-- **Drawing templates** (the bar's Template menu): named `DrawStyle`s per tool in
-  `templates`, kind `drawing:<Tool::key()>` (`TemplateKind::Drawing`), apart from the
-  starred style (kind `drawing`). Reset to default sets `DrawStyle::for_tool` and drops
-  the starred style; named ones stay. The Template button is first after the bar's drag
-  handle. Applying a named template or changing a drawing's style also makes that style
-  the persisted default for the next drawing of that tool. Save suggests matching names,
-  confirms before replacing an existing one, and confirms before deleting. Export and
-  import carry them with no extra code.
+- **Drawing templates** (the bar's Template menu): named drawing styles and text
+  content per tool in `templates`, kind `drawing:<Tool::key()>`
+  (`TemplateKind::Drawing`), apart from the starred style (kind `drawing`). Reset to
+  default sets `DrawStyle::for_tool` and drops the starred style; named ones stay. The
+  Template button is first after the bar's drag handle. Applying a named template or
+  changing a drawing's style also makes that style the persisted default for the next
+  drawing of that tool; new drawings inherit text from the active named template. Save
+  suggests matching names, confirms before replacing an existing one, and confirms before
+  deleting. Export and import carry them with no extra code.
 - **Drawing handles**: round for two-axis movement and square for single-axis changes
   (rectangle edge midpoints, horizontal/vertical lines and position-tool handles).
+- With a drawing selected, use the arrow keys to nudge it one bar horizontally or one
+  symbol tick vertically. Multi-selected drawings move together.
 - Price bars stay above drawings by default. Hovered or selected drawings render in the
   foreground until they lose focus; Visual order can explicitly move drawings above or
   below price bars. Right-click uses one chart menu with nested Template and Visual order

@@ -1059,6 +1059,9 @@ msgstr "由 Claude Code 判断是否安全，仅在不确定时询问。"
 msgid "Claude asks before it edits files or runs commands."
 msgstr "Claude 在编辑文件或运行命令前会询问。"
 
+msgid "Cleaner drawing menus"
+msgstr "绘图菜单更简洁"
+
 msgid "Clear all"
 msgstr "全部清除"
 
@@ -1694,6 +1697,9 @@ msgstr "绘制{what}"
 
 msgid "Drawdown"
 msgstr "回撤"
+
+msgid "Drawing templates keep their text"
+msgstr "绘图模板保留文本"
 
 msgid "Drawing tools"
 msgstr "绘图工具"
@@ -3163,6 +3169,9 @@ msgstr "左移"
 msgid "Move right"
 msgstr "右移"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "将所选绘图左右移动一根K线，或上下移动一个价格最小变动单位。多选绘图会一起移动。"
+
 msgid "Move the pointer over the chart."
 msgstr "将指针移到图表上。"
 
@@ -3516,6 +3525,9 @@ msgstr "11月"
 
 msgid "November"
 msgstr "十一月"
+
+msgid "Nudge drawings with arrows"
+msgstr "用方向键微调绘图"
 
 msgid "Number of lines"
 msgstr "线条数量"
@@ -4440,6 +4452,9 @@ msgstr "右侧 K 线数"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "右键点击绘图可查看简洁的操作项。将鼠标悬停在模板或显示顺序上可打开子菜单。"
+
 msgid "Rises and falls"
 msgstr "涨跌"
 
@@ -4597,6 +4612,9 @@ msgstr "已保存 {file}。"
 
 msgid "Saved."
 msgstr "已保存。"
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "保存并应用模板时会保留文本和样式。新建绘图会继承当前模板的文本。"
 
 msgid "Scale and more"
 msgstr "刻度及更多"
@@ -4760,6 +4778,9 @@ msgstr "夏普"
 msgid "Sharpe ratio"
 msgstr "夏普比率"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "按住Shift拖动端点时，即使抓取位置偏离手柄中心，角度仍会按45°增量吸附。"
+
 msgid "Short"
 msgstr "空头"
 
@@ -4913,6 +4934,9 @@ msgstr "平滑"
 
 msgid "Smoothing Length"
 msgstr "平滑长度"
+
+msgid "Snap while editing trendlines"
+msgstr "编辑趋势线时吸附"
 
 msgid "Snapshot copied"
 msgstr "快照已复制"

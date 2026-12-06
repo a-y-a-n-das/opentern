@@ -394,9 +394,12 @@ impl App {
                 return;
             }
             Some(Pick::Apply(name)) => {
-                if let Some(style) = self.drawing_template(d.tool, &name) {
-                    edit.style = style.clone();
-                    self.save_drawing_default(d.tool, &style);
+                if let Some(template) = self.drawing_template(d.tool, &name) {
+                    edit.style = template.style.clone();
+                    edit.text = template.text.clone();
+                    self.save_drawing_default(d.tool, &template.style);
+                    self.draw_texts.insert(d.tool, template.text);
+                    self.set_default_template(TemplateKind::Drawing(d.tool), Some(&name));
                 }
             }
             Some(Pick::Delete(name)) => {
@@ -668,7 +671,11 @@ mod tests {
                 .collect(),
         );
         let s = swing.clone();
-        d.app.edit_drawing(id, |x| x.style = s);
+        let drawing_text = "Swing target";
+        d.app.edit_drawing(id, |x| {
+            x.style = s;
+            x.text = drawing_text.to_owned();
+        });
         d.frame(vec![]);
 
         open_templates(&mut d);
@@ -681,19 +688,45 @@ mod tests {
         assert!(d.app.modal.is_none(), "saved");
         assert_eq!(
             d.app.drawing_template(Tool::FibRetracement, "Swing"),
-            Some(swing.clone())
+            Some(crate::chart::draw::DrawingTemplate {
+                style: swing.clone(),
+                text: drawing_text.to_owned(),
+            })
+        );
+        let legacy_json = serde_json::to_string(&swing).unwrap();
+        d.app
+            .store
+            .save_template(
+                &crate::dialogs::TemplateKind::Drawing(Tool::FibRetracement).key(),
+                "Legacy",
+                &legacy_json,
+            )
+            .unwrap();
+        assert_eq!(
+            d.app.drawing_template(Tool::FibRetracement, "Legacy"),
+            Some(crate::chart::draw::DrawingTemplate {
+                style: swing.clone(),
+                text: String::new(),
+            })
         );
         // Not offered to the extension.
         assert!(d.app.drawing_template(Tool::FibExtension, "Swing").is_none());
 
         // Something else, then the template by name.
-        d.app.edit_drawing(id, |x| x.style.width = 1);
+        d.app.edit_drawing(id, |x| {
+            x.style.width = 1;
+            x.text.clear();
+        });
         d.app.chart_ui.draw.selected = Some(id);
         d.frame(vec![]);
         open_templates(&mut d);
         let item = d.text_rect("Swing").expect("listed").center();
         d.click(item);
         assert_eq!(style(&d, id), swing);
+        assert_eq!(
+            d.app.chart.drawings.iter().find(|x| x.id == id).unwrap().text,
+            drawing_text
+        );
         assert_eq!(d.app.draw_styles.get(&Tool::FibRetracement), Some(&swing));
 
         d.pick(Tool::FibRetracement);
@@ -702,12 +735,17 @@ mod tests {
         let next = d.app.chart.drawings.last().expect("next drawing");
         let next_id = next.id;
         assert_eq!(next.style, swing);
+        assert_eq!(next.text, drawing_text);
 
         let dir = d.dir.clone();
         d.app.on_exit_for_tests();
         std::mem::forget(d);
         let mut d = Driver::open(dir);
         assert_eq!(d.app.draw_styles.get(&Tool::FibRetracement), Some(&swing));
+        assert_eq!(
+            d.app.draw_texts.get(&Tool::FibRetracement).map(String::as_str),
+            Some(drawing_text)
+        );
         d.app.chart_ui.draw.selected = Some(next_id);
         d.frame(vec![]);
 
@@ -725,7 +763,13 @@ mod tests {
         d.app.on_exit_for_tests();
         std::mem::forget(d);
         let d = Driver::open(dir);
-        assert_eq!(d.app.drawing_template(Tool::FibRetracement, "Swing"), Some(swing));
+        assert_eq!(
+            d.app.drawing_template(Tool::FibRetracement, "Swing"),
+            Some(crate::chart::draw::DrawingTemplate {
+                style: swing,
+                text: drawing_text.to_owned(),
+            })
+        );
         assert!(!d.app.draw_styles.contains_key(&Tool::FibRetracement));
     }
 }

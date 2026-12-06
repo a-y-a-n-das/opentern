@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.4 (2026-12-06)
+
+A more precise drawing workflow, with keyboard nudging, hover-open submenus and reliable trendline snapping while editing.
+
+### Changed
+- **Simpler drawing menus.** Right-click menus use clean action rows, with hover-open Template and Visual order submenus.
+- **Nudge selected drawings.** Use the arrow keys to move one bar horizontally or one symbol tick vertically; multi-selected drawings move together.
+- **Drawing templates keep their text.** Saving and applying a template preserves its text as well as its style; new drawings inherit text from the active template.
+
+### Fixed
+- **Trendline snapping while editing.** Shift-dragging an endpoint keeps the angle snapped to 45° increments, even when grabbing the handle off-center.
+
 ## 0.4.3 (2026-12-05)
 
 A more precise charting experience, with clearer drawing controls and correctly aligned intraday bars.

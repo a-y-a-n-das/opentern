@@ -709,14 +709,18 @@ pub fn show(
         plus_used = resp.hovered() || resp.is_pointer_button_down_on() || resp.clicked();
         plus = Some((r, motion::hover(&resp)));
     }
-    let drawing_used = !paper_used
-        && !alert_used
-        && !plus_used
-        && interactive
+    let drawing_busy = cui.draw.busy();
+    let drawing_eligible = interactive
         && n > 0
         && !choosing
         && geos.first().is_some_and(|g| g.rect.is_positive())
-        && (on_main || tools.tool.is_drawing())
+        && drawing_route_active(
+            drawing_busy,
+            paper_used || alert_used || plus_used,
+            on_main,
+            tools.tool.is_drawing(),
+        );
+    let drawing_used = drawing_eligible
         && super::drawing_ui::handle(
             ui,
             chart,
@@ -727,6 +731,27 @@ pub fn show(
             geos[0].y,
             geos[0].rect,
         );
+    let primary_edge = ui.input(|i| i.pointer.primary_pressed() || i.pointer.primary_released());
+    if super::drawing_ui::debug_enabled()
+        && (primary_edge || plot_resp.drag_started() || plot_resp.drag_stopped() || plot_resp.clicked())
+    {
+        crate::diag::note(
+            "DRAWING DEBUG",
+            &format!(
+                "chart route primary_edge={primary_edge} start={} stop={} click={} eligible={} used={} interactive={} on_main={} tool={:?} bars={n} paper_used={paper_used} alert_used={alert_used} plus_used={plus_used} choosing={choosing} plot_hovered={} plot_pointer={:?} pointer={pointer:?}",
+                plot_resp.drag_started(),
+                plot_resp.drag_stopped(),
+                plot_resp.clicked(),
+                drawing_eligible,
+                drawing_used,
+                interactive,
+                on_main,
+                tools.tool,
+                plot_resp.hovered(),
+                plot_resp.interact_pointer_pos(),
+            ),
+        );
+    }
     if interactive
         && plot_resp.double_clicked()
         && cui.draw.open_settings.is_none()
@@ -3736,9 +3761,13 @@ fn legend_backing(
     );
 }
 
+fn drawing_route_active(drawing_busy: bool, overlaid: bool, on_main: bool, drawing_tool: bool) -> bool {
+    drawing_busy || (!overlaid && (on_main || drawing_tool))
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{next_second, opens_in};
+    use super::{drawing_route_active, next_second, opens_in};
     use std::time::Duration;
 
     #[test]
@@ -3758,5 +3787,11 @@ mod tests {
         assert_eq!(next_second(59_000), Duration::from_millis(5));
         // Past the close, before the new bar arrives: still once a second.
         assert_eq!(next_second(-250), Duration::from_millis(755));
+    }
+
+    #[test]
+    fn an_active_drawing_gesture_keeps_its_pointer_route() {
+        assert!(drawing_route_active(true, true, false, false));
+        assert!(!drawing_route_active(false, true, false, false));
     }
 }

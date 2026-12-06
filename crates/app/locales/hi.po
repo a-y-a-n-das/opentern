@@ -1059,6 +1059,9 @@ msgstr "Claude Code खुद तय करता है कि क्या स
 msgid "Claude asks before it edits files or runs commands."
 msgstr "Claude फ़ाइल बदलने या कमांड चलाने से पहले पूछता है।"
 
+msgid "Cleaner drawing menus"
+msgstr "सरल ड्रॉइंग मेनू"
+
 msgid "Clear all"
 msgstr "सब साफ़ करें"
 
@@ -1694,6 +1697,9 @@ msgstr "{what} बनाएँ"
 
 msgid "Drawdown"
 msgstr "ड्रॉडाउन"
+
+msgid "Drawing templates keep their text"
+msgstr "ड्रॉइंग टेम्पलेट अपना टेक्स्ट सहेजते हैं"
 
 msgid "Drawing tools"
 msgstr "ड्रॉइंग टूल"
@@ -3163,6 +3169,9 @@ msgstr "बाएँ ले जाएँ"
 msgid "Move right"
 msgstr "दाएँ ले जाएँ"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "चुनी हुई ड्रॉइंग को एक बार बाएँ या दाएँ, या एक प्राइस टिक ऊपर या नीचे ले जाएँ। एक साथ चुनी गई ड्रॉइंग साथ चलेंगी।"
+
 msgid "Move the pointer over the chart."
 msgstr "पॉइंटर चार्ट पर ले जाएँ।"
 
@@ -3516,6 +3525,9 @@ msgstr "नव"
 
 msgid "November"
 msgstr "नवंबर"
+
+msgid "Nudge drawings with arrows"
+msgstr "तीर कुंजियों से ड्रॉइंग खिसकाएँ"
 
 msgid "Number of lines"
 msgstr "रेखाओं की संख्या"
@@ -4440,6 +4452,9 @@ msgstr "दाएँ बार"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "सरल विकल्प देखने के लिए किसी ड्रॉइंग पर दायाँ क्लिक करें। उप-मेनू खोलने के लिए टेम्पलेट या दृश्य क्रम पर कर्सर ले जाएँ।"
+
 msgid "Rises and falls"
 msgstr "उतार-चढ़ाव"
 
@@ -4597,6 +4612,9 @@ msgstr "{file} सहेजी गई।"
 
 msgid "Saved."
 msgstr "सहेजा गया।"
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "टेम्पलेट सहेजने और लागू करने पर उसका टेक्स्ट और शैली बनी रहती है। नई ड्रॉइंग सक्रिय टेम्पलेट का टेक्स्ट अपनाती हैं।"
 
 msgid "Scale and more"
 msgstr "स्केल और अन्य"
@@ -4760,6 +4778,9 @@ msgstr "शार्प"
 msgid "Sharpe ratio"
 msgstr "शार्प अनुपात"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "किसी सिरे को Shift दबाकर खींचने पर कोण 45° के चरणों में स्नैप रहता है, भले ही आप हैंडल को बीच से हटकर पकड़ें।"
+
 msgid "Short"
 msgstr "शॉर्ट"
 
@@ -4913,6 +4934,9 @@ msgstr "स्मूदिंग"
 
 msgid "Smoothing Length"
 msgstr "स्मूदिंग लंबाई"
+
+msgid "Snap while editing trendlines"
+msgstr "ट्रेंडलाइन संपादित करते समय स्नैप"
 
 msgid "Snapshot copied"
 msgstr "स्नैपशॉट कॉपी हुआ"

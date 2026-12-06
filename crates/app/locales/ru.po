@@ -1059,6 +1059,9 @@ msgstr "Claude Code сам решает, что безопасно, и спра�
 msgid "Claude asks before it edits files or runs commands."
 msgstr "Claude спрашивает перед изменением файлов и запуском команд."
 
+msgid "Cleaner drawing menus"
+msgstr "Более лаконичные меню рисования"
+
 msgid "Clear all"
 msgstr "Очистить всё"
 
@@ -1694,6 +1697,9 @@ msgstr "Нарисовать: {what}"
 
 msgid "Drawdown"
 msgstr "Просадка"
+
+msgid "Drawing templates keep their text"
+msgstr "Шаблоны рисунков сохраняют текст"
 
 msgid "Drawing tools"
 msgstr "Инструменты рисования"
@@ -3163,6 +3169,9 @@ msgstr "Переместить влево"
 msgid "Move right"
 msgstr "Переместить вправо"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "Перемещайте выбранные рисунки на один бар влево или вправо либо на один ценовой шаг вверх или вниз. Выбранные вместе рисунки перемещаются одновременно."
+
 msgid "Move the pointer over the chart."
 msgstr "Наведите указатель на график."
 
@@ -3516,6 +3525,9 @@ msgstr "нояб."
 
 msgid "November"
 msgstr "ноябрь"
+
+msgid "Nudge drawings with arrows"
+msgstr "Сдвиг рисунков стрелками"
 
 msgid "Number of lines"
 msgstr "Число линий"
@@ -4440,6 +4452,9 @@ msgstr "Баров справа"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "Щёлкните правой кнопкой мыши рисунок, чтобы увидеть простые действия. Наведите курсор на Шаблон или Порядок отображения, чтобы открыть подменю."
+
 msgid "Rises and falls"
 msgstr "Рост и падение"
 
@@ -4597,6 +4612,9 @@ msgstr "{file}: сохранено."
 
 msgid "Saved."
 msgstr "Сохранено."
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "При сохранении и применении шаблона сохраняются и текст, и стиль. Новые рисунки наследуют текст активного шаблона."
 
 msgid "Scale and more"
 msgstr "Шкала и прочее"
@@ -4760,6 +4778,9 @@ msgstr "Шарп"
 msgid "Sharpe ratio"
 msgstr "Коэффициент Шарпа"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "При перетаскивании конечной точки с Shift угол остаётся привязанным к шагу 45°, даже если захватить ручку не по центру."
+
 msgid "Short"
 msgstr "Шорт"
 
@@ -4913,6 +4934,9 @@ msgstr "Сглаживание"
 
 msgid "Smoothing Length"
 msgstr "Длина сглаживания"
+
+msgid "Snap while editing trendlines"
+msgstr "Привязка при редактировании линий тренда"
 
 msgid "Snapshot copied"
 msgstr "Снимок скопирован"

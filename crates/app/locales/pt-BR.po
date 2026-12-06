@@ -1059,6 +1059,9 @@ msgstr "O Claude Code decide o que é seguro e só pergunta quando tem dúvida."
 msgid "Claude asks before it edits files or runs commands."
 msgstr "O Claude pergunta antes de editar arquivos ou rodar comandos."
 
+msgid "Cleaner drawing menus"
+msgstr "Menus de desenho mais simples"
+
 msgid "Clear all"
 msgstr "Limpar tudo"
 
@@ -1694,6 +1697,9 @@ msgstr "Desenhar {what}"
 
 msgid "Drawdown"
 msgstr "Drawdown"
+
+msgid "Drawing templates keep their text"
+msgstr "Modelos de desenho mantêm o texto"
 
 msgid "Drawing tools"
 msgstr "Ferramentas de desenho"
@@ -3163,6 +3169,9 @@ msgstr "Mover para a esquerda"
 msgid "Move right"
 msgstr "Mover para a direita"
 
+msgid "Move selected drawings one bar left or right, or one price tick up or down. Multi-selected drawings move together."
+msgstr "Mova os desenhos selecionados uma barra para a esquerda ou direita, ou uma variação mínima de preço para cima ou para baixo. Desenhos selecionados juntos se movem em conjunto."
+
 msgid "Move the pointer over the chart."
 msgstr "Mova o ponteiro sobre o gráfico."
 
@@ -3516,6 +3525,9 @@ msgstr "nov"
 
 msgid "November"
 msgstr "novembro"
+
+msgid "Nudge drawings with arrows"
+msgstr "Mover desenhos com as setas"
 
 msgid "Number of lines"
 msgstr "Número de linhas"
@@ -4440,6 +4452,9 @@ msgstr "Barras à direita"
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 msgstr ""
 
+msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
+msgstr "Clique com o botão direito em um desenho para ver ações mais simples. Passe o cursor sobre Modelo ou Ordem visual para abrir o submenu."
+
 msgid "Rises and falls"
 msgstr "Altas e baixas"
 
@@ -4597,6 +4612,9 @@ msgstr "{file} salvo."
 
 msgid "Saved."
 msgstr "Salvo."
+
+msgid "Saving and applying a template preserves its text as well as its style. New drawings inherit text from the active template."
+msgstr "Ao salvar e aplicar um modelo, o texto e o estilo são preservados. Novos desenhos herdam o texto do modelo ativo."
 
 msgid "Scale and more"
 msgstr "Escala e mais"
@@ -4760,6 +4778,9 @@ msgstr "Sharpe"
 msgid "Sharpe ratio"
 msgstr "Índice de Sharpe"
 
+msgid "Shift-drag an endpoint and it stays snapped to 45° increments, even when you grab the handle off-center."
+msgstr "Ao arrastar uma extremidade com Shift, ela continua alinhada a incrementos de 45°, mesmo se você segurar a alça fora do centro."
+
 msgid "Short"
 msgstr "Vendido"
 
@@ -4913,6 +4934,9 @@ msgstr "Suavização"
 
 msgid "Smoothing Length"
 msgstr "Período da suavização"
+
+msgid "Snap while editing trendlines"
+msgstr "Encaixe ao editar linhas de tendência"
 
 msgid "Snapshot copied"
 msgstr "Captura copiada"
