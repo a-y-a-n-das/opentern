@@ -1029,6 +1029,9 @@ msgstr "スナップショットフォルダーを選択"
 msgid "Choose file"
 msgstr "ファイルを選択"
 
+msgid "Choose your delivery channels once, then add price-scale alerts without setting them again."
+msgstr "通知先を一度選べば、価格スケールからアラートを追加するときに再設定は不要です。"
+
 msgid "Chop Zone"
 msgstr "チョップゾーン"
 
@@ -2070,6 +2073,9 @@ msgstr "予測と計測ツール"
 
 msgid "Forex"
 msgstr "FX"
+
+msgid "Forex uses New York time and 24/7 crypto uses UTC across data providers."
+msgstr "データプロバイダーに関係なく、FXはニューヨーク時間、24時間取引の暗号資産はUTCを使います。"
 
 msgid "Forward one bar"
 msgstr "1本進める"
@@ -4036,6 +4042,9 @@ msgstr "価格オシレーター"
 msgid "Price Volume Trend"
 msgstr "価格出来高トレンド"
 
+msgid "Price alerts remember your choices"
+msgstr "価格アラートは設定を記憶します"
+
 msgid "Price cache"
 msgstr "価格キャッシュ"
 
@@ -4697,6 +4706,9 @@ msgstr "ウェブを検索しました: {0}"
 msgid "Seasonality"
 msgstr "季節性"
 
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "通知でシンボル、アラート価格、突破方向を確認できます。"
+
 msgid "Seconds"
 msgstr "秒"
 
@@ -4765,6 +4777,9 @@ msgstr "セッション"
 
 msgid "Session Volume Profile"
 msgstr "セッション出来高プロファイル"
+
+msgid "Session indicators line up"
+msgstr "セッション指標が各市場で揃います"
 
 msgid "Settings"
 msgstr "設定"
@@ -5289,6 +5304,9 @@ msgstr "Telegramボットトークン"
 
 msgid "Telegram chat id"
 msgstr "TelegramチャットID"
+
+msgid "Telegram says what happened"
+msgstr "Telegramで何が起きたかがわかります"
 
 msgid "Template"
 msgstr "テンプレート"
@@ -6348,6 +6366,15 @@ msgstr "{0}枚"
 msgid "{0} copy"
 msgstr "{0} コピー"
 
+msgid "{0} crossed above {1}"
+msgstr "{0}が{1}を上抜けました"
+
+msgid "{0} crossed below {1}"
+msgstr "{0}が{1}を下抜けました"
+
+msgid "{0} crossed {1}"
+msgstr "{0}が{1}を交差しました"
+
 msgid "{0} days"
 msgstr "{0}日"
 
@@ -6367,6 +6394,12 @@ msgstr "{0}に試す値がありません。"
 #, message
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0}に未保存の変更があります。もう一度閉じると破棄します。"
+
+msgid "{0} is above {1}"
+msgstr "{0}は{1}を上回っています"
+
+msgid "{0} is below {1}"
+msgstr "{0}は{1}を下回っています"
 
 msgid "{0} isn't installed"
 msgstr "{0}はインストールされていません"

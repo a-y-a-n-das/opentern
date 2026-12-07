@@ -33,6 +33,31 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.6",
+        items: &[
+            Item {
+                icon: ph::ALARM,
+                title: nt!("Price alerts remember your choices"),
+                body: nt!(
+                    "Choose your delivery channels once, then add price-scale alerts without setting them again."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::TELEGRAM_LOGO,
+                title: nt!("Telegram says what happened"),
+                body: nt!("See the symbol, alert price, and crossing direction right in the notification."),
+                image: None,
+            },
+            Item {
+                icon: ph::CLOCK,
+                title: nt!("Session indicators line up"),
+                body: nt!("Forex uses New York time and 24/7 crypto uses UTC across data providers."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.5",
         items: &[
             Item {

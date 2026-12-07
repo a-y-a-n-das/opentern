@@ -1029,6 +1029,9 @@ msgstr "选择快照文件夹"
 msgid "Choose file"
 msgstr "选择文件"
 
+msgid "Choose your delivery channels once, then add price-scale alerts without setting them again."
+msgstr "只需选择一次通知渠道，之后可直接从价格刻度添加提醒，无需重复设置。"
+
 msgid "Chop Zone"
 msgstr "震荡区域"
 
@@ -2070,6 +2073,9 @@ msgstr "预测与测量工具"
 
 msgid "Forex"
 msgstr "外汇"
+
+msgid "Forex uses New York time and 24/7 crypto uses UTC across data providers."
+msgstr "无论数据提供商是谁，外汇都使用纽约时间，全天候加密市场都使用 UTC。"
 
 msgid "Forward one bar"
 msgstr "前进一根 K 线"
@@ -4036,6 +4042,9 @@ msgstr "价格震荡指标"
 msgid "Price Volume Trend"
 msgstr "价量趋势"
 
+msgid "Price alerts remember your choices"
+msgstr "价格提醒会记住你的选择"
+
 msgid "Price cache"
 msgstr "价格缓存"
 
@@ -4697,6 +4706,9 @@ msgstr "已搜索网页：{0}"
 msgid "Seasonality"
 msgstr "季节性"
 
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "在通知中即可查看交易品种、提醒价格和穿越方向。"
+
 msgid "Seconds"
 msgstr "秒"
 
@@ -4765,6 +4777,9 @@ msgstr "时段"
 
 msgid "Session Volume Profile"
 msgstr "时段成交量分布"
+
+msgid "Session indicators line up"
+msgstr "各市场的时段指标保持一致"
 
 msgid "Settings"
 msgstr "设置"
@@ -5289,6 +5304,9 @@ msgstr "Telegram 机器人令牌"
 
 msgid "Telegram chat id"
 msgstr "Telegram 聊天 ID"
+
+msgid "Telegram says what happened"
+msgstr "Telegram 会说明发生了什么"
 
 msgid "Template"
 msgstr "模板"
@@ -6348,6 +6366,15 @@ msgstr "{0} 张合约"
 msgid "{0} copy"
 msgstr "{0} 副本"
 
+msgid "{0} crossed above {1}"
+msgstr "{0}向上突破{1}"
+
+msgid "{0} crossed below {1}"
+msgstr "{0}向下突破{1}"
+
+msgid "{0} crossed {1}"
+msgstr "{0}穿过{1}"
+
 msgid "{0} days"
 msgstr "{0} 天"
 
@@ -6367,6 +6394,12 @@ msgstr "{0} 没有可尝试的值。"
 #, message
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} 有未保存的更改：再次关闭将放弃。"
+
+msgid "{0} is above {1}"
+msgstr "{0}高于{1}"
+
+msgid "{0} is below {1}"
+msgstr "{0}低于{1}"
 
 msgid "{0} isn't installed"
 msgstr "{0} 未安装"

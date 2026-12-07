@@ -48,16 +48,16 @@ pub struct AlertForm {
 impl App {
     /// Opens the alert dialog for a new alert on the chart (or to edit one).
     pub(crate) fn open_alert_dialog(&mut self, edit: Option<Alert>) {
-        self.alert_dialog(edit, None);
+        self.alert_dialog(edit);
     }
 
     /// A new price alert at `price` (the "+" by the price scale).
     pub(crate) fn open_alert_at(&mut self, price: f64) {
-        self.alert_dialog(None, Some(price));
+        self.open_alert_dialog_at(price);
     }
 
-    fn alert_dialog(&mut self, edit: Option<Alert>, at: Option<f64>) {
-        let price = at.or_else(|| self.last_price(&self.chart.symbol.id)).unwrap_or(0.0);
+    fn alert_dialog(&mut self, edit: Option<Alert>) {
+        let price = self.last_price(&self.chart.symbol.id).unwrap_or(0.0);
         let mut sources = vec![Source {
             label: msg!("Price: {}", self.chart.symbol.ticker()),
             cond: Condition::Price {
@@ -136,6 +136,7 @@ impl App {
             v(crate::alerts::EMAIL_USER),
             v(crate::alerts::EMAIL_TO),
         ];
+        let defaults = saved_alert_defaults(&self.store);
         let mut form = AlertForm {
             alert: Alert {
                 symbol: self.chart.symbol.id.clone(),
@@ -160,6 +161,11 @@ impl App {
             value_text: None,
             webhook_on: None,
         };
+        if edit.is_none()
+            && let Some(defaults) = &defaults
+        {
+            apply_alert_defaults(&mut form.alert, defaults);
+        }
         if let Some(a) = edit {
             // Find the matching source, or add the alert's own.
             let k = form.sources.iter().position(|s| same_source(&s.cond, &a.condition));
@@ -208,16 +214,8 @@ impl App {
                 active: true,
                 ..Alert::default()
             };
-            if let Some(j) = self.store.value("alert_defaults")
-                && let Ok(saved) = serde_json::from_str::<Alert>(&j)
-            {
-                a.freq = saved.freq;
-                a.notify = saved.notify;
-                a.sound = saved.sound;
-                a.webhook = saved.webhook;
-                a.email = saved.email;
-                a.telegram = saved.telegram;
-                a.message = saved.message;
+            if let Some(saved) = saved_alert_defaults(&self.store) {
+                apply_alert_defaults(&mut a, &saved);
             }
             let label = trf!("Add alert on {} at {}...", sym.ticker(), price_str);
             self.save_alert(a);
@@ -231,6 +229,22 @@ impl App {
             f.value_text = Some(crate::format::price(price, self.chart.precision()));
         }
     }
+}
+
+fn saved_alert_defaults(store: &opentern_core::Store) -> Option<Alert> {
+    store
+        .value("alert_defaults")
+        .and_then(|json| serde_json::from_str(&json).ok())
+}
+
+fn apply_alert_defaults(alert: &mut Alert, defaults: &Alert) {
+    alert.freq = defaults.freq;
+    alert.notify = defaults.notify;
+    alert.sound = defaults.sound;
+    alert.webhook = defaults.webhook.clone();
+    alert.email = defaults.email;
+    alert.telegram = defaults.telegram;
+    alert.message = defaults.message.clone();
 }
 
 fn same_source(a: &Condition, b: &Condition) -> bool {
@@ -652,5 +666,50 @@ impl AlertForm {
         app.store
             .set_value(TELEGRAM_CHAT, self.chat.trim())
             .map_err(|e| msg!("Couldn't save the chat id: {e}"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn saved_preferences_apply_without_overwriting_the_new_alert_condition() {
+        let defaults = Alert {
+            freq: Freq::EveryTime,
+            notify: false,
+            sound: false,
+            webhook: "https://example.invalid/hook".into(),
+            telegram: true,
+            email: true,
+            message: "{{ticker}} moved".into(),
+            ..Alert::default()
+        };
+        let mut alert = Alert {
+            symbol: "XAUUSD".into(),
+            condition: Condition::Price {
+                op: Op::Crossing,
+                value: 3761.54,
+            },
+            ..Alert::default()
+        };
+
+        apply_alert_defaults(&mut alert, &defaults);
+
+        assert_eq!(alert.symbol, "XAUUSD");
+        assert_eq!(
+            alert.condition,
+            Condition::Price {
+                op: Op::Crossing,
+                value: 3761.54
+            }
+        );
+        assert_eq!(alert.freq, Freq::EveryTime);
+        assert!(!alert.notify);
+        assert!(!alert.sound);
+        assert_eq!(alert.webhook, "https://example.invalid/hook");
+        assert!(alert.telegram);
+        assert!(alert.email);
+        assert_eq!(alert.message, "{{ticker}} moved");
     }
 }

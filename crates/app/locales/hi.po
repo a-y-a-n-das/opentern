@@ -1029,6 +1029,9 @@ msgstr "स्नैपशॉट फ़ोल्डर चुनें"
 msgid "Choose file"
 msgstr "फ़ाइल चुनें"
 
+msgid "Choose your delivery channels once, then add price-scale alerts without setting them again."
+msgstr "डिलीवरी चैनल एक बार चुनें, फिर दोबारा सेट किए बिना प्राइस स्केल से अलर्ट जोड़ें।"
+
 msgid "Chop Zone"
 msgstr "चॉप ज़ोन"
 
@@ -2070,6 +2073,9 @@ msgstr "पूर्वानुमान और माप टूल"
 
 msgid "Forex"
 msgstr "फ़ॉरेक्स"
+
+msgid "Forex uses New York time and 24/7 crypto uses UTC across data providers."
+msgstr "हर डेटा प्रोवाइडर पर फ़ॉरेक्स न्यूयॉर्क समय और 24/7 क्रिप्टो UTC का उपयोग करता है।"
 
 msgid "Forward one bar"
 msgstr "एक बार आगे"
@@ -4036,6 +4042,9 @@ msgstr "प्राइस ऑसिलेटर"
 msgid "Price Volume Trend"
 msgstr "प्राइस वॉल्यूम ट्रेंड"
 
+msgid "Price alerts remember your choices"
+msgstr "प्राइस अलर्ट आपकी पसंद याद रखते हैं"
+
 msgid "Price cache"
 msgstr "भाव कैश"
 
@@ -4697,6 +4706,9 @@ msgstr "वेब पर खोजा: {0}"
 msgid "Seasonality"
 msgstr "मौसमी रुझान"
 
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "सूचना में सिंबल, अलर्ट का मूल्य और क्रॉस होने की दिशा देखें।"
+
 msgid "Seconds"
 msgstr "सेकंड"
 
@@ -4765,6 +4777,9 @@ msgstr "सत्र"
 
 msgid "Session Volume Profile"
 msgstr "सत्र वॉल्यूम प्रोफ़ाइल"
+
+msgid "Session indicators line up"
+msgstr "सेशन इंडिकेटर एक जैसे रहते हैं"
 
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -5289,6 +5304,9 @@ msgstr "Telegram बॉट टोकन"
 
 msgid "Telegram chat id"
 msgstr "Telegram चैट आईडी"
+
+msgid "Telegram says what happened"
+msgstr "टेलीग्राम बताता है कि क्या हुआ"
 
 msgid "Template"
 msgstr "टेम्पलेट"
@@ -6348,6 +6366,15 @@ msgstr "{0} कॉन्ट्रैक्ट"
 msgid "{0} copy"
 msgstr "{0} प्रति"
 
+msgid "{0} crossed above {1}"
+msgstr "{0} ने {1} को ऊपर की ओर पार किया"
+
+msgid "{0} crossed below {1}"
+msgstr "{0} ने {1} को नीचे की ओर पार किया"
+
+msgid "{0} crossed {1}"
+msgstr "{0} ने {1} को पार किया"
+
 msgid "{0} days"
 msgstr "{0} दिन"
 
@@ -6367,6 +6394,12 @@ msgstr "{0} में आज़माने के लिए मान नही
 #, message
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} में बिना सहेजे बदलाव हैं: छोड़ने के लिए फिर बंद करें।"
+
+msgid "{0} is above {1}"
+msgstr "{0}, {1} से ऊपर है"
+
+msgid "{0} is below {1}"
+msgstr "{0}, {1} से नीचे है"
 
 msgid "{0} isn't installed"
 msgstr "{0} इंस्टॉल नहीं है"

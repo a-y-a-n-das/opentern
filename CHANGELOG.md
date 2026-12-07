@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.6 (2026-12-07)
+
+Price alerts are easier to add and clearer in Telegram, with session indicators aligned across forex and crypto feeds.
+
+### Changed
+- **Price alerts remember delivery settings.** Configure your channels once; price-scale alerts reuse those preferences.
+
+### Fixed
+- **Telegram messages show what happened.** Notifications identify the symbol and alert level, including the crossing direction.
+- **Session-based indicators align across feeds.** Forex uses New York time and 24/7 crypto uses UTC, regardless of provider.
+
 ## 0.4.5 (2026-12-06)
 
 A faster way to tag watchlist symbols, plus correctly timed OANDA forex sessions.

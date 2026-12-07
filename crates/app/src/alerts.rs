@@ -90,6 +90,7 @@ pub struct Fired {
 pub struct Delivery {
     pub title: String,
     pub body: String,
+    pub telegram_message: String,
     pub notify: bool,
     pub sound: bool,
     pub webhook: String,
@@ -165,8 +166,9 @@ fn deliver(d: &Delivery) {
         match opentern_core::secrets::get(TELEGRAM_TOKEN).ok_or(()) {
             Ok(token) => {
                 let url = format!("https://api.telegram.org/bot{token}/sendMessage");
-                let text = format!("{}\n{}", d.title, d.body);
-                if let Err(e) = ureq::post(&url).send_form([("chat_id", chat.as_str()), ("text", text.as_str())]) {
+                if let Err(e) =
+                    ureq::post(&url).send_form([("chat_id", chat.as_str()), ("text", d.telegram_message.as_str())])
+                {
                     // Never log the URL (it holds the token).
                     let msg = e.to_string().replace(&token, "…");
                     crate::diag::crumb(format!("telegram failed: {msg}"));
@@ -334,6 +336,7 @@ impl Alerts {
         let time = jiff::Timestamp::from_millisecond(now)
             .map(|t| t.to_string())
             .unwrap_or_default();
+        let default_message = script_message.is_empty() && a.message.trim().is_empty();
         let message = if !script_message.is_empty() {
             script_message
         } else if a.message.trim().is_empty() {
@@ -352,6 +355,7 @@ impl Alerts {
         } else {
             a.name.clone()
         };
+        let telegram_message = telegram_message(&a, &ticker, &name, &body, default_message);
         let f = Fired {
             alert_id: a.id,
             name: name.clone(),
@@ -377,6 +381,7 @@ impl Alerts {
             let _ = tx.send(Delivery {
                 title: format!("Opentern: {name}"),
                 body,
+                telegram_message,
                 notify: a.notify,
                 sound: a.sound,
                 webhook: a.webhook.clone(),
@@ -387,6 +392,24 @@ impl Alerts {
         self.save(store, a);
         f
     }
+}
+
+fn telegram_message(alert: &Alert, ticker: &str, name: &str, body: &str, default_message: bool) -> String {
+    let text = if default_message {
+        match &alert.condition {
+            Condition::Price { op, value } => match op {
+                opentern_engine::alerts::Op::Crossing => trf!("{} crossed {}", ticker, num(*value)),
+                opentern_engine::alerts::Op::CrossingUp => trf!("{} crossed above {}", ticker, num(*value)),
+                opentern_engine::alerts::Op::CrossingDown => trf!("{} crossed below {}", ticker, num(*value)),
+                opentern_engine::alerts::Op::GreaterThan => trf!("{} is above {}", ticker, num(*value)),
+                opentern_engine::alerts::Op::LessThan => trf!("{} is below {}", ticker, num(*value)),
+            },
+            _ => body.to_string(),
+        }
+    } else {
+        format!("{name}: {body}")
+    };
+    format!("🔔 {text}")
 }
 
 /// [`Condition::summary`] in the interface's language.
@@ -997,5 +1020,24 @@ mod tests {
     fn buckets() {
         assert_eq!(bucket("1h", 3_600_000 * 5 + 10), 3_600_000 * 5);
         assert_eq!(bucket("nonsense", 86_400_000 + 1), 86_400_000);
+    }
+
+    #[test]
+    fn telegram_price_alerts_say_what_happened() {
+        let alert = Alert {
+            condition: Condition::Price {
+                op: opentern_engine::alerts::Op::CrossingDown,
+                value: 3761.54,
+            },
+            ..Alert::default()
+        };
+        assert_eq!(
+            telegram_message(&alert, "XAUUSD", "XAUUSD", "XAUUSD — Price crossing down 3761.54", true),
+            "🔔 XAUUSD crossed below 3761.54"
+        );
+        assert_eq!(
+            telegram_message(&alert, "XAUUSD", "Gold setup", "Take profit hit", false),
+            "🔔 Gold setup: Take profit hit"
+        );
     }
 }

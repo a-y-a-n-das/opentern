@@ -1608,8 +1608,10 @@ impl Chart {
 }
 
 fn normalize_symbol_timezone(mut symbol: Symbol) -> Symbol {
-    if symbol.exchange() == "OANDA" && symbol.kind == opentern_core::AssetKind::Forex {
-        symbol.timezone = "America/New_York".into();
+    match symbol.kind {
+        opentern_core::AssetKind::Forex => symbol.timezone = "America/New_York".into(),
+        opentern_core::AssetKind::Crypto => symbol.timezone = "UTC".into(),
+        _ => {}
     }
     symbol
 }
@@ -1642,19 +1644,49 @@ mod tests {
     }
 
     #[test]
-    fn oanda_forex_uses_new_york_timezone_for_saved_and_reopened_symbols() {
-        let symbol = opentern_core::Symbol {
-            kind: opentern_core::AssetKind::Forex,
-            timezone: "UTC".into(),
-            ..opentern_core::Symbol::bare("OANDA:EURUSD")
-        };
-        let mut chart = Chart::new(1, symbol.clone(), Timeframe::parse("1h").unwrap());
-        assert_eq!(chart.symbol.timezone, "America/New_York");
-        assert_eq!(chart.sym_tz, TimeZone::get("America/New_York").unwrap());
+    fn session_indicator_timezones_are_normalized_across_feeds() {
+        for id in ["OANDA:EURUSD", "FX:EURUSD", "YAHOO:EURUSD=X"] {
+            let symbol = opentern_core::Symbol {
+                kind: opentern_core::AssetKind::Forex,
+                timezone: "UTC".into(),
+                ..opentern_core::Symbol::bare(id)
+            };
+            let mut chart = Chart::new(1, symbol.clone(), Timeframe::parse("1h").unwrap());
+            assert_eq!(chart.symbol.timezone, "America/New_York", "{id}");
+            assert_eq!(chart.sym_tz, TimeZone::get("America/New_York").unwrap());
 
-        chart.reset_series(symbol, Timeframe::parse("1h").unwrap());
-        assert_eq!(chart.symbol.timezone, "America/New_York");
-        assert_eq!(chart.sym_tz, TimeZone::get("America/New_York").unwrap());
+            chart.reset_series(symbol, Timeframe::parse("1h").unwrap());
+            assert_eq!(chart.symbol.timezone, "America/New_York", "{id}");
+            assert_eq!(chart.sym_tz, TimeZone::get("America/New_York").unwrap());
+        }
+
+        for id in [
+            "BINANCE:BTCUSDT",
+            "BYBIT:BTCUSDT",
+            "OKX:BTCUSDT",
+            "COINBASE:BTCUSD",
+            "KRAKEN:BTCUSD",
+        ] {
+            let symbol = opentern_core::Symbol {
+                kind: opentern_core::AssetKind::Crypto,
+                timezone: "America/New_York".into(),
+                ..opentern_core::Symbol::bare(id)
+            };
+            let mut chart = Chart::new(1, symbol.clone(), Timeframe::parse("1h").unwrap());
+            assert_eq!(chart.symbol.timezone, "UTC", "{id}");
+            assert_eq!(chart.sym_tz, TimeZone::UTC);
+
+            chart.reset_series(symbol, Timeframe::parse("1h").unwrap());
+            assert_eq!(chart.symbol.timezone, "UTC", "{id}");
+            assert_eq!(chart.sym_tz, TimeZone::UTC);
+        }
+
+        let symbol = opentern_core::Symbol {
+            timezone: "Asia/Kolkata".into(),
+            ..opentern_core::Symbol::bare("NSE:RELIANCE")
+        };
+        let chart = Chart::new(1, symbol, Timeframe::parse("1h").unwrap());
+        assert_eq!(chart.symbol.timezone, "Asia/Kolkata");
     }
 
     fn drawing(id: u64) -> draw::Drawing {

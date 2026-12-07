@@ -1029,6 +1029,9 @@ msgstr "Välj en mapp för ögonblicksbilder"
 msgid "Choose file"
 msgstr "Välj fil"
 
+msgid "Choose your delivery channels once, then add price-scale alerts without setting them again."
+msgstr "Välj leveranskanaler en gång och lägg sedan till prisaviseringar via prisskalan utan att ställa in dem igen."
+
 msgid "Chop Zone"
 msgstr "Chop Zone"
 
@@ -2070,6 +2073,9 @@ msgstr "Prognos- och mätverktyg"
 
 msgid "Forex"
 msgstr "Valuta"
+
+msgid "Forex uses New York time and 24/7 crypto uses UTC across data providers."
+msgstr "Forex använder New York-tid och krypto dygnet runt använder UTC, oavsett dataleverantör."
 
 msgid "Forward one bar"
 msgstr "Framåt en stapel"
@@ -4036,6 +4042,9 @@ msgstr "Prisoscillator"
 msgid "Price Volume Trend"
 msgstr "Pris-volymtrend"
 
+msgid "Price alerts remember your choices"
+msgstr "Prisaviseringar kommer ihåg dina val"
+
 msgid "Price cache"
 msgstr "Priscache"
 
@@ -4697,6 +4706,9 @@ msgstr "Sökte på webben: {0}"
 msgid "Seasonality"
 msgstr "Säsongsmönster"
 
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "Se symbolen, larmpriset och korsningsriktningen direkt i aviseringen."
+
 msgid "Seconds"
 msgstr "Sekunder"
 
@@ -4765,6 +4777,9 @@ msgstr "Session"
 
 msgid "Session Volume Profile"
 msgstr "Volymprofil per session"
+
+msgid "Session indicators line up"
+msgstr "Sessionsindikatorer stämmer mellan marknader"
 
 msgid "Settings"
 msgstr "Inställningar"
@@ -5289,6 +5304,9 @@ msgstr "Telegram-botens token"
 
 msgid "Telegram chat id"
 msgstr "Telegram-chatt-id"
+
+msgid "Telegram says what happened"
+msgstr "Telegram visar vad som hände"
 
 msgid "Template"
 msgstr "Mall"
@@ -6348,6 +6366,15 @@ msgstr "{0} kontrakt"
 msgid "{0} copy"
 msgstr "{0} kopia"
 
+msgid "{0} crossed above {1}"
+msgstr "{0} gick över {1}"
+
+msgid "{0} crossed below {1}"
+msgstr "{0} gick under {1}"
+
+msgid "{0} crossed {1}"
+msgstr "{0} passerade {1}"
+
 msgid "{0} days"
 msgstr "{0} dagar"
 
@@ -6367,6 +6394,12 @@ msgstr "{0} har inga värden att prova."
 #, message
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} har osparade ändringar: stäng igen för att kasta dem."
+
+msgid "{0} is above {1}"
+msgstr "{0} är över {1}"
+
+msgid "{0} is below {1}"
+msgstr "{0} är under {1}"
 
 msgid "{0} isn't installed"
 msgstr "{0} är inte installerat"

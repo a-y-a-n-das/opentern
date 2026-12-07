@@ -1029,6 +1029,9 @@ msgstr "Escolha uma pasta de capturas"
 msgid "Choose file"
 msgstr "Escolher arquivo"
 
+msgid "Choose your delivery channels once, then add price-scale alerts without setting them again."
+msgstr "Escolha os canais de envio uma vez e adicione alertas pela escala de preços sem configurá-los novamente."
+
 msgid "Chop Zone"
 msgstr "Chop Zone"
 
@@ -2070,6 +2073,9 @@ msgstr "Ferramentas de previsão e medição"
 
 msgid "Forex"
 msgstr "Forex"
+
+msgid "Forex uses New York time and 24/7 crypto uses UTC across data providers."
+msgstr "Forex usa o horário de Nova York e cripto 24/7 usa UTC, independentemente do provedor."
 
 msgid "Forward one bar"
 msgstr "Avançar uma barra"
@@ -4036,6 +4042,9 @@ msgstr "Oscilador de preço"
 msgid "Price Volume Trend"
 msgstr "Tendência preço-volume"
 
+msgid "Price alerts remember your choices"
+msgstr "Alertas de preço lembram suas escolhas"
+
 msgid "Price cache"
 msgstr "Cache de preços"
 
@@ -4697,6 +4706,9 @@ msgstr "Buscou na web: {0}"
 msgid "Seasonality"
 msgstr "Sazonalidade"
 
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "Veja o símbolo, o preço do alerta e a direção do cruzamento direto na notificação."
+
 msgid "Seconds"
 msgstr "Segundos"
 
@@ -4765,6 +4777,9 @@ msgstr "Sessão"
 
 msgid "Session Volume Profile"
 msgstr "Perfil de volume da sessão"
+
+msgid "Session indicators line up"
+msgstr "Indicadores de sessão alinhados"
 
 msgid "Settings"
 msgstr "Configurações"
@@ -5289,6 +5304,9 @@ msgstr "Token do bot do Telegram"
 
 msgid "Telegram chat id"
 msgstr "ID do chat do Telegram"
+
+msgid "Telegram says what happened"
+msgstr "O Telegram mostra o que aconteceu"
 
 msgid "Template"
 msgstr "Modelo"
@@ -6348,6 +6366,15 @@ msgstr "{0} contratos"
 msgid "{0} copy"
 msgstr "{0} cópia"
 
+msgid "{0} crossed above {1}"
+msgstr "{0} cruzou acima de {1}"
+
+msgid "{0} crossed below {1}"
+msgstr "{0} cruzou abaixo de {1}"
+
+msgid "{0} crossed {1}"
+msgstr "{0} cruzou {1}"
+
 msgid "{0} days"
 msgstr "{0} dias"
 
@@ -6367,6 +6394,12 @@ msgstr "{0} não tem valores para testar."
 #, message
 msgid "{0} has unsaved changes: close again to discard them."
 msgstr "{0} tem alterações não salvas: feche de novo para descartá-las."
+
+msgid "{0} is above {1}"
+msgstr "{0} está acima de {1}"
+
+msgid "{0} is below {1}"
+msgstr "{0} está abaixo de {1}"
 
 msgid "{0} isn't installed"
 msgstr "{0} não está instalado"

@@ -1029,6 +1029,9 @@ msgstr ""
 msgid "Choose file"
 msgstr ""
 
+msgid "Choose your delivery channels once, then add price-scale alerts without setting them again."
+msgstr ""
+
 msgid "Chop Zone"
 msgstr ""
 
@@ -2069,6 +2072,9 @@ msgid "Forecasting and measurement tools"
 msgstr ""
 
 msgid "Forex"
+msgstr ""
+
+msgid "Forex uses New York time and 24/7 crypto uses UTC across data providers."
 msgstr ""
 
 msgid "Forward one bar"
@@ -4036,6 +4042,9 @@ msgstr ""
 msgid "Price Volume Trend"
 msgstr ""
 
+msgid "Price alerts remember your choices"
+msgstr ""
+
 msgid "Price cache"
 msgstr ""
 
@@ -4697,6 +4706,9 @@ msgstr ""
 msgid "Seasonality"
 msgstr ""
 
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr ""
+
 msgid "Seconds"
 msgstr ""
 
@@ -4764,6 +4776,9 @@ msgid "Session"
 msgstr ""
 
 msgid "Session Volume Profile"
+msgstr ""
+
+msgid "Session indicators line up"
 msgstr ""
 
 msgid "Settings"
@@ -5288,6 +5303,9 @@ msgid "Telegram bot token"
 msgstr ""
 
 msgid "Telegram chat id"
+msgstr ""
+
+msgid "Telegram says what happened"
 msgstr ""
 
 msgid "Template"
@@ -6348,6 +6366,15 @@ msgstr ""
 msgid "{0} copy"
 msgstr ""
 
+msgid "{0} crossed above {1}"
+msgstr ""
+
+msgid "{0} crossed below {1}"
+msgstr ""
+
+msgid "{0} crossed {1}"
+msgstr ""
+
 msgid "{0} days"
 msgstr ""
 
@@ -6366,6 +6393,12 @@ msgstr ""
 
 #, message
 msgid "{0} has unsaved changes: close again to discard them."
+msgstr ""
+
+msgid "{0} is above {1}"
+msgstr ""
+
+msgid "{0} is below {1}"
 msgstr ""
 
 msgid "{0} isn't installed"
