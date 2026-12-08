@@ -88,6 +88,7 @@ OPTIONS:
     --daemon            Watch alerts with no window (started by Opentern
                         when it closes, or at login)
     --host              Run as the always-on headless alert host (implies --daemon)
+    --client-host <ADDR> Pair as a client with a host at startup
     --pairing-secret <KEY> Optional secret key for host pairing
     --licenses          Print the licenses of the libraries, fonts and icons it includes
     -V, --version       Print version
@@ -115,6 +116,7 @@ fn main() -> eframe::Result<()> {
     let mut demo = std::env::var_os("OPENTERN_DEMO").is_some();
     let mut daemon = false;
     let mut host = false;
+    let mut client_host: Option<String> = None;
     let mut pairing_secret: Option<String> = None;
     while let Some(a) = args.next() {
         match a.as_str() {
@@ -137,6 +139,7 @@ fn main() -> eframe::Result<()> {
                 host = true;
                 daemon = true;
             }
+            "--client-host" => client_host = args.next(),
             "--pairing-secret" => pairing_secret = args.next(),
             other => {
                 eprintln!("opentern: unknown option {other} (try --help)");
@@ -162,11 +165,25 @@ fn main() -> eframe::Result<()> {
     if host
         && let Ok(mut store) = Store::open(&dir)
     {
-        let secret = pairing_secret.unwrap_or_else(|| "default-opentern-secret-key-32bytes!!".into());
+        let secret = pairing_secret.clone().unwrap_or_else(|| "default-opentern-secret-key-32bytes!!".into());
         let cfg = opentern_core::sync::PairingConfig {
             role: "host".into(),
             peer_name: opentern_core::handoff::device_name(),
             tailscale_addr: "0.0.0.0".into(),
+            secret_key: secret.as_bytes().to_vec(),
+            paired_at: jiff::Timestamp::now().as_millisecond(),
+            settings_transferred: true,
+        };
+        let _ = store.save_pairing(&cfg);
+    }
+    if let Some(host_addr) = client_host
+        && let Ok(mut store) = Store::open(&dir)
+    {
+        let secret = pairing_secret.clone().unwrap_or_else(|| "default-opentern-secret-key-32bytes!!".into());
+        let cfg = opentern_core::sync::PairingConfig {
+            role: "client".into(),
+            peer_name: opentern_core::handoff::device_name(),
+            tailscale_addr: host_addr,
             secret_key: secret.as_bytes().to_vec(),
             paired_at: jiff::Timestamp::now().as_millisecond(),
             settings_transferred: true,
