@@ -61,6 +61,7 @@ mod snapshot;
 mod sources;
 mod strategy;
 mod sync_ui;
+mod sync_peer;
 mod sysfonts;
 mod theme;
 mod timezones;
@@ -86,6 +87,8 @@ OPTIONS:
                         (in its own workspace unless --data-dir is given)
     --daemon            Watch alerts with no window (started by Opentern
                         when it closes, or at login)
+    --host              Run as the always-on headless alert host (implies --daemon)
+    --pairing-secret <KEY> Optional secret key for host pairing
     --licenses          Print the licenses of the libraries, fonts and icons it includes
     -V, --version       Print version
     -h, --help          Print this help
@@ -111,6 +114,8 @@ fn main() -> eframe::Result<()> {
     let mut data_dir: Option<PathBuf> = None;
     let mut demo = std::env::var_os("OPENTERN_DEMO").is_some();
     let mut daemon = false;
+    let mut host = false;
+    let mut pairing_secret: Option<String> = None;
     while let Some(a) = args.next() {
         match a.as_str() {
             "-h" | "--help" => {
@@ -128,6 +133,11 @@ fn main() -> eframe::Result<()> {
             "--data-dir" => data_dir = args.next().map(PathBuf::from),
             "--demo" => demo = true,
             "--daemon" => daemon = true,
+            "--host" => {
+                host = true;
+                daemon = true;
+            }
+            "--pairing-secret" => pairing_secret = args.next(),
             other => {
                 eprintln!("opentern: unknown option {other} (try --help)");
                 std::process::exit(2);
@@ -149,6 +159,20 @@ fn main() -> eframe::Result<()> {
     let separate = data_dir.is_some();
     let dir = data_dir.unwrap_or_else(opentern_core::data_dir);
     diag::init(&dir);
+    if host
+        && let Ok(mut store) = Store::open(&dir)
+    {
+        let secret = pairing_secret.unwrap_or_else(|| "default-opentern-secret-key-32bytes!!".into());
+        let cfg = opentern_core::sync::PairingConfig {
+            role: "host".into(),
+            peer_name: opentern_core::handoff::device_name(),
+            tailscale_addr: "0.0.0.0".into(),
+            secret_key: secret.as_bytes().to_vec(),
+            paired_at: jiff::Timestamp::now().as_millisecond(),
+            settings_transferred: true,
+        };
+        let _ = store.save_pairing(&cfg);
+    }
     if daemon {
         std::process::exit(daemon::run(dir, demo));
     }

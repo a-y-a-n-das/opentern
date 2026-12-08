@@ -16,6 +16,8 @@ use opentern_core::Store;
 use opentern_data::Hub;
 use std::fs::File;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 /// Settings: keep running in the background (default on), start at login
@@ -136,7 +138,12 @@ pub fn run(dir: PathBuf, demo: bool) -> i32 {
         .scripts
         .unwrap_or_else(|| dir.join("scripts"));
     let mut alerts = Alerts::load(&store, scripts);
+    let cancel_sync = Arc::new(AtomicBool::new(false));
+    if store.pairing().ok().flatten().is_some_and(|p| p.role == "host") {
+        crate::sync_peer::start_host_sync(dir.clone(), cancel_sync.clone());
+    }
     if !alerts.list.iter().any(|(a, _)| a.active) {
+        cancel_sync.store(true, Ordering::Relaxed);
         return 0;
     }
     let (wake_tx, wake_rx) = crossbeam_channel::bounded::<()>(1);
@@ -194,6 +201,7 @@ pub fn run(dir: PathBuf, demo: bool) -> i32 {
             let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
         }
     }
+    cancel_sync.store(true, Ordering::Relaxed);
     alerts.flush();
     drop(lock);
     0
