@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.10 (2026-12-08)
+
+### Added
+- **Refined alert sync pairing and handshake.** Production-ready polish with secure HMAC-SHA256 authentication proofs, MagicDNS hostname resolution, non-blocking asynchronous UI pairing state, and instant dynamic worker activation.
+
 ## 0.4.9 (2026-12-08)
 
 ### Added

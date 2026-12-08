@@ -24,7 +24,7 @@ msgid "% of equity"
 msgstr "% av kapitalet"
 
 msgid "%D"
-msgstr ""
+msgstr "%D"
 
 msgid "%D Length"
 msgstr "%D-längd"
@@ -33,7 +33,7 @@ msgid "%D Smoothing"
 msgstr "%D-utjämning"
 
 msgid "%K"
-msgstr ""
+msgstr "%K"
 
 msgid "%K Length"
 msgstr "%K-längd"
@@ -42,10 +42,10 @@ msgid "%K Smoothing"
 msgstr "%K-utjämning"
 
 msgid "%R"
-msgstr ""
+msgstr "%R"
 
 msgid "%a %H:%M"
-msgstr ""
+msgstr "%a %H:%M"
 
 msgid "%a %d %b '%y"
 msgstr "%a %-d %b '%y"
@@ -69,10 +69,10 @@ msgid "%d %b %Y"
 msgstr "%-d %b %Y"
 
 msgid "+DI"
-msgstr ""
+msgstr "+DI"
 
 msgid "-DI"
-msgstr ""
+msgstr "-DI"
 
 msgid "1 chart"
 msgstr "1 diagram"
@@ -185,16 +185,16 @@ msgid "ADJ"
 msgstr "JUST"
 
 msgid "ADR"
-msgstr ""
+msgstr "ADR"
 
 msgid "ADX"
-msgstr ""
+msgstr "ADX"
 
 msgid "ADX Smoothing"
 msgstr "ADX-utjämning"
 
 msgid "AO"
-msgstr ""
+msgstr "AO"
 
 msgid "API keys and passwords aren't included."
 msgstr "API-nycklar och lösenord ingår inte."
@@ -206,13 +206,13 @@ msgid "API token"
 msgstr "API-token"
 
 msgid "ASX"
-msgstr ""
+msgstr "ASX"
 
 msgid "ATR"
-msgstr ""
+msgstr "ATR"
 
 msgid "ATR %"
-msgstr ""
+msgstr "ATR %"
 
 msgid "ATR Coefficient"
 msgstr "ATR-koefficient"
@@ -251,7 +251,7 @@ msgid "Account settings"
 msgstr "Kontoinställningar"
 
 msgid "Account size"
-msgstr ""
+msgstr "Account size"
 
 msgid "Account size required"
 msgstr "Nödvändig kontostorlek"
@@ -266,13 +266,13 @@ msgid "Active"
 msgstr "Aktivt"
 
 msgid "Active alerts on chart"
-msgstr ""
+msgstr "Active alerts on chart"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Lägg först till en strategi i diagrammet. En strategi är ett skript som börjar med strategy(…)."
 
 msgid "Add alert on {0} at {1}..."
-msgstr ""
+msgstr "Add alert on {0} at {1}..."
 
 msgid "Add alert on {0}..."
 msgstr "Lägg till avisering för {0}..."
@@ -290,7 +290,7 @@ msgid "Add section"
 msgstr "Lägg till avsnitt"
 
 msgid "Add text"
-msgstr ""
+msgstr "Add text"
 
 msgid "Add to chart"
 msgstr "Lägg till i diagrammet"
@@ -352,13 +352,13 @@ msgid "Alert"
 msgstr "Larm"
 
 msgid "Alert created"
-msgstr ""
+msgstr "Alert created"
 
 msgid "Alert or line from the price scale"
 msgstr "Larm eller linje från prisskalan"
 
 msgid "Alert sync"
-msgstr ""
+msgstr "Alert sync"
 
 msgid "Alerts"
 msgstr "Larm"
@@ -373,7 +373,7 @@ msgid "Alerts only fire while Opentern is open."
 msgstr "Larm utlöses bara när Opentern är öppet."
 
 msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
-msgstr ""
+msgstr "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
 
 #, message
 msgid "Alerts: {0}"
@@ -417,10 +417,10 @@ msgid "Also used by {0}"
 msgstr "Används också av {0}"
 
 msgid "Always show stats"
-msgstr ""
+msgstr "Always show stats"
 
 msgid "Always-On Host"
-msgstr ""
+msgstr "Always-On Host"
 
 msgid "Americas"
 msgstr "Amerika"
@@ -468,7 +468,7 @@ msgid "Applied to the chart."
 msgstr "Använt i diagrammet."
 
 msgid "Apply Default Drawing Template"
-msgstr ""
+msgstr "Apply Default Drawing Template"
 
 msgid "Apply a lab result"
 msgstr "Använd ett labbresultat"
@@ -536,8 +536,11 @@ msgstr "augusti"
 msgid "Australia Day"
 msgstr "Australiens nationaldag"
 
+msgid "Authenticated alert sync pairing"
+msgstr "Authenticated alert sync pairing"
+
 msgid "Authentication failed or incompatible version."
-msgstr ""
+msgstr "Authentication failed or incompatible version."
 
 msgid "Auto"
 msgstr "Auto"
@@ -609,22 +612,22 @@ msgid "Awesome Oscillator"
 msgstr "Awesome-oscillator"
 
 msgid "BBPower"
-msgstr ""
+msgstr "BBPower"
 
 msgid "BOP"
-msgstr ""
+msgstr "BOP"
 
 msgid "Background"
 msgstr "Bakgrund"
 
 msgid "Background color"
-msgstr ""
+msgstr "Background color"
 
 msgid "Backtest's max drawdown"
 msgstr "Backtestets största nedgång"
 
 msgid "Bakri Id"
-msgstr ""
+msgstr "Bakri Id"
 
 msgid "Balance"
 msgstr "Saldo"
@@ -714,10 +717,10 @@ msgid "Bid"
 msgstr "Köp"
 
 msgid "Bidirectional alert sync over Tailscale"
-msgstr ""
+msgstr "Bidirectional alert sync over Tailscale"
 
 msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
-msgstr ""
+msgstr "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
 
 #, message
 msgid "Binance has no {0} bars"
@@ -745,16 +748,16 @@ msgid "Bollinger Bands %B"
 msgstr "Bollingerband %B"
 
 msgid "Border"
-msgstr ""
+msgstr "Border"
 
 msgid "Border / line style"
-msgstr ""
+msgstr "Border / line style"
 
 msgid "Borders"
 msgstr "Kanter"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Bottom"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -767,10 +770,10 @@ msgid "Boxing Day"
 msgstr "Annandag jul"
 
 msgid "Bring forward"
-msgstr ""
+msgstr "Bring forward"
 
 msgid "Bring to front"
-msgstr ""
+msgstr "Bring to front"
 
 msgid "Brush"
 msgstr "Pensel"
@@ -807,10 +810,10 @@ msgid "Bybit has no {0} bars"
 msgstr "Bybit har inga {0}-staplar"
 
 msgid "CAGR"
-msgstr ""
+msgstr "CAGR"
 
 msgid "CCI"
-msgstr ""
+msgstr "CCI"
 
 msgid "CCI Histogram"
 msgstr "CCI-histogram"
@@ -828,16 +831,16 @@ msgid "CHARTS IN THIS WINDOW"
 msgstr "DIAGRAM I DETTA FÖNSTER"
 
 msgid "CHOP"
-msgstr ""
+msgstr "CHOP"
 
 msgid "CRSI"
-msgstr ""
+msgstr "CRSI"
 
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "CUSTOM"
 
 msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
 msgstr "Beräknas på ett bredare urval av affärer sedan 1 mars 2016; tidigare värden är som de publicerades då."
@@ -846,7 +849,7 @@ msgid "Calendar"
 msgstr "Kalender"
 
 msgid "Camarilla"
-msgstr ""
+msgstr "Camarilla"
 
 msgid "Can't find your other device. Keep its code showing, and check that both are on the same network and no firewall is blocking Opentern."
 msgstr "Hittar inte din andra enhet. Låt koden visas där och kontrollera att båda är på samma nätverk och att ingen brandvägg blockerar Opentern."
@@ -880,7 +883,7 @@ msgid "Categories"
 msgstr "Kategorier"
 
 msgid "Center"
-msgstr ""
+msgstr "Center"
 
 msgid "Centered"
 msgstr "Centrerad"
@@ -1030,7 +1033,7 @@ msgid "Children's Day"
 msgstr "Barnens dag"
 
 msgid "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
-msgstr ""
+msgstr "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
 
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Välj en Fibs nivåer med Nivåer i dess list och spara vilken ritnings stil som helst som mall."
@@ -1063,7 +1066,7 @@ msgid "Christmas Eve"
 msgstr "Julafton"
 
 msgid "Chuseok"
-msgstr ""
+msgstr "Chuseok"
 
 msgid "Circles"
 msgstr "Cirklar"
@@ -1114,10 +1117,10 @@ msgid "Click the + by the price scale to add an alert or a horizontal line at th
 msgstr "Klicka på + vid prisskalan för att lägga till ett larm eller en horisontell linje vid det priset."
 
 msgid "Client"
-msgstr ""
+msgstr "Client"
 
 msgid "Clone"
-msgstr ""
+msgstr "Clone"
 
 msgid "Close"
 msgstr "Stäng"
@@ -1164,7 +1167,7 @@ msgid "Color based on previous close"
 msgstr "Färg efter föregående stängning"
 
 msgid "Color tags for watchlists"
-msgstr ""
+msgstr "Color tags for watchlists"
 
 msgid "Colours"
 msgstr "Färger"
@@ -1209,7 +1212,7 @@ msgid "Compared with"
 msgstr "Jämfört med"
 
 msgid "Connecting and authenticating securely..."
-msgstr ""
+msgstr "Connecting and authenticating securely..."
 
 msgid "Connection dropped, trying again"
 msgstr "Anslutningen bröts, försöker igen"
@@ -1218,7 +1221,7 @@ msgid "Connors RSI"
 msgstr "Connors RSI"
 
 msgid "Consistent intraday bars"
-msgstr ""
+msgstr "Consistent intraday bars"
 
 msgid "Constitution Day"
 msgstr "Grundlagsdagen"
@@ -1242,7 +1245,7 @@ msgid "Conversion Line Length"
 msgstr "Konverteringslinjens längd"
 
 msgid "Coordinates"
-msgstr ""
+msgstr "Coordinates"
 
 #, message
 msgid "Copied to {name}."
@@ -1255,13 +1258,13 @@ msgid "Copy"
 msgstr "Kopiera"
 
 msgid "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
-msgstr ""
+msgstr "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
 
 msgid "Copy image"
 msgstr "Kopiera bild"
 
 msgid "Copy price {0}"
-msgstr ""
+msgstr "Copy price {0}"
 
 msgid "Corpus Christi"
 msgstr "Kristi lekamens fest"
@@ -1463,10 +1466,10 @@ msgid "Currency"
 msgstr "Valuta"
 
 msgid "Cursor"
-msgstr ""
+msgstr "Cursor"
 
 msgid "Cursor style"
-msgstr ""
+msgstr "Cursor style"
 
 msgid "Cursors"
 msgstr "Markörer"
@@ -1493,7 +1496,7 @@ msgid "DI Length"
 msgstr "DI-längd"
 
 msgid "DM"
-msgstr ""
+msgstr "DM"
 
 msgid "Daily"
 msgstr "Dagligen"
@@ -1547,7 +1550,7 @@ msgid "Delete"
 msgstr "Ta bort"
 
 msgid "Delete all alerts"
-msgstr ""
+msgstr "Delete all alerts"
 
 msgid "Delete folder (if empty)"
 msgstr "Ta bort mappen (om den är tom)"
@@ -1604,7 +1607,7 @@ msgid "Depth of market"
 msgstr "Marknadsdjup"
 
 msgid "Designate as Host"
-msgstr ""
+msgstr "Designate as Host"
 
 msgid "Detrended Price Oscillator"
 msgstr "Trendrensad prisoscillator"
@@ -1643,13 +1646,13 @@ msgid "Divisor"
 msgstr "Divisor"
 
 msgid "Diwali Balipratipada"
-msgstr ""
+msgstr "Diwali Balipratipada"
 
 msgid "Diwali Laxmi Pujan"
-msgstr ""
+msgstr "Diwali Laxmi Pujan"
 
 msgid "Don't extend"
-msgstr ""
+msgstr "Don't extend"
 
 msgid "Donchian Channels"
 msgstr "Donchiankanaler"
@@ -1665,7 +1668,7 @@ msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "Klart. {errors} kunde inte laddas (håll pekaren över för att se varför)."
 
 msgid "Dot"
-msgstr ""
+msgstr "Dot"
 
 msgid "Dotted"
 msgstr "Prickad"
@@ -1701,16 +1704,16 @@ msgid "Downtrend Highlighter"
 msgstr "Markering av nedåttrend"
 
 msgid "Dr. Baba Saheb Ambedkar Jayanti"
-msgstr ""
+msgstr "Dr. Baba Saheb Ambedkar Jayanti"
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Dra över kapitaldiagrammet i Strategirapporten för att se ett intervalls vinst, nedgång och affärer. Även procent, logskala och dina egna färger."
 
 msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
-msgstr ""
+msgstr "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
 
 msgid "Drag to move"
-msgstr ""
+msgstr "Drag to move"
 
 msgid "Drag to scale · double-click to fit · right-click for options"
 msgstr "Dra för att skala · dubbelklicka för att passa in · högerklicka för alternativ"
@@ -1719,7 +1722,7 @@ msgid "Draw horizontal line at {0}"
 msgstr "Rita horisontell linje vid {0}"
 
 msgid "Draw horizontal ray at {0}"
-msgstr ""
+msgstr "Draw horizontal ray at {0}"
 
 msgid "Draw with replacement"
 msgstr "Dragning med återläggning"
@@ -1745,10 +1748,10 @@ msgid "Drawings"
 msgstr "Ritningar"
 
 msgid "Drawings and candles"
-msgstr ""
+msgstr "Drawings and candles"
 
 msgid "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
-msgstr ""
+msgstr "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
 
 #, message
 msgid "Drew {what}"
@@ -1761,22 +1764,22 @@ msgid "Duplicate"
 msgstr "Duplicera"
 
 msgid "Dussehra"
-msgstr ""
+msgstr "Dussehra"
 
 msgid "EBIT"
-msgstr ""
+msgstr "EBIT"
 
 msgid "EBIT margin"
 msgstr "EBIT-marginal"
 
 msgid "EBITDA"
-msgstr ""
+msgstr "EBITDA"
 
 msgid "EBITDA margin"
 msgstr "EBITDA-marginal"
 
 msgid "EMA"
-msgstr ""
+msgstr "EMA"
 
 msgid "EMA Cross"
 msgstr "EMA-korsning"
@@ -1785,13 +1788,13 @@ msgid "EMA Length"
 msgstr "EMA-längd"
 
 msgid "EOM"
-msgstr ""
+msgstr "EOM"
 
 msgid "EV/EBITDA"
-msgstr ""
+msgstr "EV/EBITDA"
 
 msgid "EXT"
-msgstr ""
+msgstr "EXT"
 
 msgid "Each symbol's own"
 msgstr "Varje symbols egen"
@@ -1874,7 +1877,7 @@ msgid "Enter both the stop and the limit price."
 msgstr "Ange både stopp- och limitpris."
 
 msgid "Enter host address and pairing code."
-msgstr ""
+msgstr "Enter host address and pairing code."
 
 #, message
 msgid "Enter how far the stop trails the price."
@@ -1893,7 +1896,7 @@ msgid "Enterprise value over trailing EBITDA. For the index: total EV over total
 msgstr "Företagsvärde genom EBITDA för tolv månader. För indexet: totalt EV genom totalt EBITDA"
 
 msgid "Entry price"
-msgstr ""
+msgstr "Entry price"
 
 msgid "Entry {side}"
 msgstr "Ingång {side}"
@@ -1914,7 +1917,7 @@ msgid "Eraser"
 msgstr "Suddgummi"
 
 msgid "Euronext Paris"
-msgstr ""
+msgstr "Euronext Paris"
 
 msgid "Europe"
 msgstr "Europa"
@@ -1984,16 +1987,16 @@ msgid "Exporting"
 msgstr "Exporterar"
 
 msgid "Extend"
-msgstr ""
+msgstr "Extend"
 
 msgid "Extend both"
-msgstr ""
+msgstr "Extend both"
 
 msgid "Extend left"
 msgstr "Förläng åt vänster"
 
 msgid "Extend lines"
-msgstr ""
+msgstr "Extend lines"
 
 msgid "Extend lines left"
 msgstr "Förläng linjer åt vänster"
@@ -2115,7 +2118,7 @@ msgid "Found files: {0}"
 msgstr "Hittade filer: {0}"
 
 msgid "Frankfurt"
-msgstr ""
+msgstr "Frankfurt"
 
 msgid "Free float"
 msgstr "Fri handel"
@@ -2176,7 +2179,7 @@ msgid "Gainers"
 msgstr "Vinnare"
 
 msgid "Ganesh Chaturthi"
-msgstr ""
+msgstr "Ganesh Chaturthi"
 
 msgid "Gann and Fibonacci tools"
 msgstr "Gann- och Fibonacciverktyg"
@@ -2236,16 +2239,16 @@ msgid "HOURS"
 msgstr "TIMMAR"
 
 msgid "HV"
-msgstr ""
+msgstr "HV"
 
 msgid "Hangul Proclamation Day"
 msgstr "Hanguldagen"
 
 msgid "Headless host CLI for servers"
-msgstr ""
+msgstr "Headless host CLI for servers"
 
 msgid "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
-msgstr ""
+msgstr "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
 
 msgid "Heatmap"
 msgstr "Värmekarta"
@@ -2260,7 +2263,7 @@ msgid "Hide"
 msgstr "Dölj"
 
 msgid "Hide / show"
-msgstr ""
+msgstr "Hide / show"
 
 msgid "Hide VWAP on 1D or Above"
 msgstr "Dölj VWAP på 1D eller högre"
@@ -2302,16 +2305,16 @@ msgid "History {0}"
 msgstr "Historik {0}"
 
 msgid "Holi"
-msgstr ""
+msgstr "Holi"
 
 msgid "Hollow candles"
 msgstr "Ihåliga ljus"
 
 msgid "Hong Kong"
-msgstr ""
+msgstr "Hong Kong"
 
 msgid "Hong Kong Exchanges"
-msgstr ""
+msgstr "Hong Kong Exchanges"
 
 msgid "Hong Kong Special Region Establishment Day"
 msgstr "Hongkongs SAR-dag"
@@ -2329,7 +2332,7 @@ msgid "Horz grid lines"
 msgstr "Horis. rutnät"
 
 msgid "Host Tailscale IP / MagicDNS:"
-msgstr ""
+msgstr "Host Tailscale IP / MagicDNS:"
 
 msgid "Hotlists"
 msgstr "Topplistor"
@@ -2470,7 +2473,7 @@ msgid "Inputs"
 msgstr "Indata"
 
 msgid "Inside"
-msgstr ""
+msgstr "Inside"
 
 msgid "Install {0}"
 msgstr "Installera {0}"
@@ -2479,20 +2482,20 @@ msgid "Installing {0}"
 msgstr "Installerar {0}"
 
 msgid "Interactive Brokers"
-msgstr ""
+msgstr "Interactive Brokers"
 
 msgid "Interval"
 msgstr "Intervall"
 
 msgid "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
-msgstr ""
+msgstr "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
 
 #, message
 msgid "It ended with code {n}."
 msgstr "Det slutade med kod {n}."
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "Jan"
 msgstr "jan"
@@ -2501,7 +2504,7 @@ msgid "January"
 msgstr "januari"
 
 msgid "Japan Exchange Group"
-msgstr ""
+msgstr "Japan Exchange Group"
 
 msgid "Jaw"
 msgstr "Käke"
@@ -2528,13 +2531,13 @@ msgid "June"
 msgstr "juni"
 
 msgid "Juneteenth"
-msgstr ""
+msgstr "Juneteenth"
 
 msgid "KEEP IN SYNC"
 msgstr "HÅLL SYNKADE"
 
 msgid "KST"
-msgstr ""
+msgstr "KST"
 
 msgid "Kagi"
 msgstr "Kagi"
@@ -2567,7 +2570,7 @@ msgid "Know Sure Thing"
 msgstr "Know Sure Thing"
 
 msgid "Korea Exchange"
-msgstr ""
+msgstr "Korea Exchange"
 
 msgid "Korean National Foundation Day"
 msgstr "Koreas grundande"
@@ -2577,7 +2580,7 @@ msgid "Kraken has no {0} bars"
 msgstr "Kraken har inga {0}-staplar"
 
 msgid "LEVELS"
-msgstr ""
+msgstr "LEVELS"
 
 msgid "Labels on price scale"
 msgstr "Etiketter på prisskalan"
@@ -2694,7 +2697,7 @@ msgid "Line color"
 msgstr "Linjefärg"
 
 msgid "Line style"
-msgstr ""
+msgstr "Line style"
 
 msgid "Line width"
 msgstr "Linjebredd"
@@ -2765,10 +2768,10 @@ msgid "Local"
 msgstr "Lokal"
 
 msgid "Lock"
-msgstr ""
+msgstr "Lock"
 
 msgid "Lock / unlock"
-msgstr ""
+msgstr "Lock / unlock"
 
 msgid "Lock all drawings"
 msgstr "Lås alla ritningar"
@@ -2783,10 +2786,10 @@ msgid "Log scale needs equity above zero"
 msgstr "Logskala kräver kapital över noll"
 
 msgid "London"
-msgstr ""
+msgstr "London"
 
 msgid "London Stock Exchange"
-msgstr ""
+msgstr "London Stock Exchange"
 
 msgid "Long"
 msgstr "Lång"
@@ -2860,7 +2863,7 @@ msgid "Losing trades"
 msgstr "Förlustaffärer"
 
 msgid "Lot size"
-msgstr ""
+msgstr "Lot size"
 
 msgid "Low"
 msgstr "Låg"
@@ -2902,7 +2905,7 @@ msgid "Lunar New Year"
 msgstr "Månnyår"
 
 msgid "MA"
-msgstr ""
+msgstr "MA"
 
 msgid "MA #1"
 msgstr "MA 1"
@@ -2938,16 +2941,16 @@ msgid "MA Type"
 msgstr "MA-typ"
 
 msgid "MACD"
-msgstr ""
+msgstr "MACD"
 
 msgid "MF"
-msgstr ""
+msgstr "MF"
 
 msgid "MINUTES"
 msgstr "MINUTER"
 
 msgid "MR"
-msgstr ""
+msgstr "MR"
 
 #, message
 msgid "Made the index {0}"
@@ -2964,10 +2967,10 @@ msgid "Maharashtra Day"
 msgstr "Maharashtradagen"
 
 msgid "Mahashivratri"
-msgstr ""
+msgstr "Mahashivratri"
 
 msgid "Mahatma Gandhi Jayanti"
-msgstr ""
+msgstr "Mahatma Gandhi Jayanti"
 
 msgid "Majority Rule"
 msgstr "Majoritetsregel"
@@ -3145,10 +3148,10 @@ msgid "Middle RCI Length"
 msgstr "Längd på mellan-RCI"
 
 msgid "Middle line"
-msgstr ""
+msgstr "Middle line"
 
 msgid "Middle line style"
-msgstr ""
+msgstr "Middle line style"
 
 msgid "Millions, billions"
 msgstr "Miljoner, miljarder"
@@ -3200,7 +3203,7 @@ msgid "More"
 msgstr "Mer"
 
 msgid "More precise chart controls"
-msgstr ""
+msgstr "More precise chart controls"
 
 msgid "More scripts run"
 msgstr "Fler skript fungerar"
@@ -3258,7 +3261,7 @@ msgid "Moving averages"
 msgstr "Glidande medelvärden"
 
 msgid "Muharram"
-msgstr ""
+msgstr "Muharram"
 
 msgid "Muhurat trading"
 msgstr "Muhurathandel"
@@ -3288,13 +3291,13 @@ msgid "NEW SCRIPT HERE"
 msgstr "NYTT SKRIPT HÄR"
 
 msgid "NIFTY 500"
-msgstr ""
+msgstr "NIFTY 500"
 
 msgid "NSE · BSE"
-msgstr ""
+msgstr "NSE · BSE"
 
 msgid "NYSE · NASDAQ"
-msgstr ""
+msgstr "NYSE · NASDAQ"
 
 msgid "Name"
 msgstr "Namn"
@@ -3621,7 +3624,7 @@ msgid "OUTPUT"
 msgstr "UTDATA"
 
 msgid "Object tree"
-msgstr ""
+msgstr "Object tree"
 
 msgid "Object tree and data window"
 msgstr "Objektträd och datafönster"
@@ -3666,7 +3669,7 @@ msgid "Once per bar close"
 msgstr "En gång vid stapelns stängning"
 
 msgid "One menu for drawings"
-msgstr ""
+msgstr "One menu for drawings"
 
 msgid "Only once"
 msgstr "Bara en gång"
@@ -3760,7 +3763,7 @@ msgid "Opentern isn't allowed to replace itself where it's installed."
 msgstr "Opentern får inte ersätta sig själv där den är installerad."
 
 msgid "Opentern {0}"
-msgstr ""
+msgstr "Opentern {0}"
 
 msgid "Opentern {0} is available. Click to update."
 msgstr "Opentern {0} finns. Klicka för att uppdatera."
@@ -3780,7 +3783,7 @@ msgid "Opentern {0} is ready to install from the rail."
 msgstr "Opentern {0} kan installeras från sidofältet."
 
 msgid "Opentern {version}"
-msgstr ""
+msgstr "Opentern {version}"
 
 msgid "Open|price"
 msgstr "Öppning"
@@ -3789,7 +3792,7 @@ msgid "Optimize"
 msgstr "Optimera"
 
 msgid "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
-msgstr ""
+msgstr "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
 
 msgid "Orange"
 msgstr "Orange"
@@ -3862,31 +3865,31 @@ msgid "PAT margin"
 msgstr "Nettomarginal"
 
 msgid "POC"
-msgstr ""
+msgstr "POC"
 
 msgid "PROBLEMS"
 msgstr "PROBLEM"
 
 msgid "PROFIT LEVEL"
-msgstr ""
+msgstr "PROFIT LEVEL"
 
 msgid "PVT"
-msgstr ""
+msgstr "PVT"
 
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Betalas mellan långa och korta när nedräkningen tar slut. Positivt: långa betalar korta."
 
 msgid "Pair as Client"
-msgstr ""
+msgstr "Pair as Client"
 
 msgid "Pair with Host or Become Host"
-msgstr ""
+msgstr "Pair with Host or Become Host"
 
 msgid "Pairing Code / Secret:"
-msgstr ""
+msgstr "Pairing Code / Secret:"
 
 msgid "Pairing code cannot be empty."
-msgstr ""
+msgstr "Pairing code cannot be empty."
 
 msgid "Paper Trading"
 msgstr "Övningshandel"
@@ -3921,7 +3924,7 @@ msgid "Parallel channel"
 msgstr "Parallell kanal"
 
 msgid "Paris"
-msgstr ""
+msgstr "Paris"
 
 msgid "Password"
 msgstr "Lösenord"
@@ -3958,7 +3961,7 @@ msgid "Peace Memorial Day"
 msgstr "Fredens minnesdag"
 
 msgid "Peer:"
-msgstr ""
+msgstr "Peer:"
 
 msgid "Per contract"
 msgstr "Per kontrakt"
@@ -4000,7 +4003,7 @@ msgid "Periods"
 msgstr "Perioder"
 
 msgid "Persistent headless host mode"
-msgstr ""
+msgstr "Persistent headless host mode"
 
 #, message
 msgid "Pick at least one input to optimize."
@@ -4073,7 +4076,7 @@ msgid "Practice"
 msgstr "Övning"
 
 msgid "Prakash Gurpurb Sri Guru Nanak Dev"
-msgstr ""
+msgstr "Prakash Gurpurb Sri Guru Nanak Dev"
 
 msgid "Pre-market"
 msgstr "Förhandel"
@@ -4193,7 +4196,7 @@ msgid "Quantity"
 msgstr "Kvantitet"
 
 msgid "Quantity precision"
-msgstr ""
+msgstr "Quantity precision"
 
 msgid "Quarter"
 msgstr "Kvartal"
@@ -4205,16 +4208,16 @@ msgid "Quick watchlist colors"
 msgstr "Snabba färger för bevakningslistan"
 
 msgid "RCI"
-msgstr ""
+msgstr "RCI"
 
 msgid "RCI Ribbon"
 msgstr "RCI-band"
 
 msgid "RMA"
-msgstr ""
+msgstr "RMA"
 
 msgid "ROC"
-msgstr ""
+msgstr "ROC"
 
 msgid "ROC Length"
 msgstr "ROC-längd"
@@ -4232,10 +4235,10 @@ msgid "ROC Length #4"
 msgstr "ROC-längd 4"
 
 msgid "RSI"
-msgstr ""
+msgstr "RSI"
 
 msgid "RSI (14)"
-msgstr ""
+msgstr "RSI (14)"
 
 msgid "RSI Length"
 msgstr "RSI-längd"
@@ -4247,10 +4250,10 @@ msgid "RSI-based MA"
 msgstr "RSI-baserat MA"
 
 msgid "RVGI"
-msgstr ""
+msgstr "RVGI"
 
 msgid "RVI"
-msgstr ""
+msgstr "RVI"
 
 msgid "Ran the Strategy Lab"
 msgstr "Körde Strategilabbet"
@@ -4456,7 +4459,7 @@ msgid "Reset account"
 msgstr "Återställ konto"
 
 msgid "Reset chart view"
-msgstr ""
+msgstr "Reset chart view"
 
 msgid "Reset levels"
 msgstr "Återställ nivåer"
@@ -4474,7 +4477,7 @@ msgid "Reset to default"
 msgstr "Återställ till standard"
 
 msgid "Resizable multi-chart layouts"
-msgstr ""
+msgstr "Resizable multi-chart layouts"
 
 msgid "Respect for the Aged Day"
 msgstr "De äldres dag"
@@ -4531,7 +4534,7 @@ msgid "Right Bars"
 msgstr "Staplar till höger"
 
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
-msgstr ""
+msgstr "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 
 msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
 msgstr "Högerklicka på ett ritobjekt för enklare åtgärdsrader. Håll pekaren över Mall eller Visuell ordning för att öppna undermenyn."
@@ -4540,13 +4543,13 @@ msgid "Rises and falls"
 msgstr "Upp- och nedgångar"
 
 msgid "Risk"
-msgstr ""
+msgstr "Risk"
 
 msgid "Risk/performance ratios"
 msgstr "Risk- och resultatmått"
 
 msgid "Role:"
-msgstr ""
+msgstr "Role:"
 
 msgid "Ruin at drawdown"
 msgstr "Ruin vid nedgång"
@@ -4561,7 +4564,7 @@ msgid "Run a command"
 msgstr "Kör ett kommando"
 
 msgid "Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."
-msgstr ""
+msgstr "Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."
 
 msgid "Run the Strategy Lab"
 msgstr "Kör Strategilabbet"
@@ -4582,7 +4585,7 @@ msgid "Runs"
 msgstr "Körningar"
 
 msgid "S&P 500"
-msgstr ""
+msgstr "S&P 500"
 
 msgid "SAVED"
 msgstr "SPARADE"
@@ -4594,10 +4597,10 @@ msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: priser från alla USA-börser, inte bara IEX"
 
 msgid "SIX Swiss Exchange"
-msgstr ""
+msgstr "SIX Swiss Exchange"
 
 msgid "SMA"
-msgstr ""
+msgstr "SMA"
 
 msgid "SMA Length #1"
 msgstr "SMA-längd 1"
@@ -4612,7 +4615,7 @@ msgid "SMA Length #4"
 msgstr "SMA-längd 4"
 
 msgid "SMI"
-msgstr ""
+msgstr "SMI"
 
 msgid "SMI Ergodic Indicator"
 msgstr "SMI Ergodic-indikator"
@@ -4624,13 +4627,13 @@ msgid "SMI-based EMA"
 msgstr "SMI-baserad EMA"
 
 msgid "SMMA (RMA)"
-msgstr ""
+msgstr "SMMA (RMA)"
 
 msgid "SMTP server"
 msgstr "SMTP-server"
 
 msgid "STOP LEVEL"
-msgstr ""
+msgstr "STOP LEVEL"
 
 msgid "Same % scale"
 msgstr "Samma %-skala"
@@ -4645,10 +4648,10 @@ msgid "Save"
 msgstr "Spara"
 
 msgid "Save As..."
-msgstr ""
+msgstr "Save As..."
 
 msgid "Save Drawing Template As..."
-msgstr ""
+msgstr "Save Drawing Template As..."
 
 msgid "Save a snapshot"
 msgstr "Spara en ögonblicksbild"
@@ -4779,7 +4782,10 @@ msgid "Secret key"
 msgstr "Hemlig nyckel"
 
 msgid "Secure credential transfer"
-msgstr ""
+msgstr "Secure credential transfer"
+
+msgid "Secure mutual handshake with HMAC-SHA256 verification and MagicDNS resolution."
+msgstr "Secure mutual handshake with HMAC-SHA256 verification and MagicDNS resolution."
 
 msgid "See the symbol, alert price, and crossing direction right in the notification."
 msgstr "Se symbolen, larmpriset och korsningsriktningen direkt i aviseringen."
@@ -4809,7 +4815,7 @@ msgid "Send a test email"
 msgstr "Skicka ett testmejl"
 
 msgid "Send backward"
-msgstr ""
+msgstr "Send backward"
 
 msgid "Send to"
 msgstr "Skicka till"
@@ -4818,7 +4824,7 @@ msgid "Send to another device"
 msgstr "Skicka till en annan enhet"
 
 msgid "Send to back"
-msgstr ""
+msgstr "Send to back"
 
 msgid "Sending to {peer}"
 msgstr "Skickar till {peer}"
@@ -4857,13 +4863,13 @@ msgid "Settings → Export and import → Import → Receive"
 msgstr "Inställningar → Exportera och importera → Importera → Ta emot"
 
 msgid "Settings..."
-msgstr ""
+msgstr "Settings..."
 
 msgid "Shanghai"
-msgstr ""
+msgstr "Shanghai"
 
 msgid "Shanghai Stock Exchange"
-msgstr ""
+msgstr "Shanghai Stock Exchange"
 
 msgid "Shapes"
 msgstr "Former"
@@ -4929,7 +4935,7 @@ msgid "Show labels"
 msgstr "Visa etiketter"
 
 msgid "Show on chart"
-msgstr ""
+msgstr "Show on chart"
 
 msgid "Show on intervals"
 msgstr "Visa på intervall"
@@ -4957,10 +4963,10 @@ msgid "Shows after your first message."
 msgstr "Visas efter ditt första meddelande."
 
 msgid "Shri Mahavir Jayanti"
-msgstr ""
+msgstr "Shri Mahavir Jayanti"
 
 msgid "Shri Ram Navami"
-msgstr ""
+msgstr "Shri Ram Navami"
 
 msgid "Shuffle the order"
 msgstr "Blanda ordningen"
@@ -4993,10 +4999,10 @@ msgid "Signal line"
 msgstr "Signallinje"
 
 msgid "Singapore"
-msgstr ""
+msgstr "Singapore"
 
 msgid "Singapore Exchange"
-msgstr ""
+msgstr "Singapore Exchange"
 
 msgid "Size"
 msgstr "Storlek"
@@ -5187,7 +5193,7 @@ msgid "Stop Short"
 msgstr "Stopp kort"
 
 msgid "Stop color"
-msgstr ""
+msgstr "Stop color"
 
 msgid "Stop limit"
 msgstr "Stopplimit"
@@ -5235,7 +5241,7 @@ msgid "Style"
 msgstr "Stil"
 
 msgid "Successfully paired and authenticated!"
-msgstr ""
+msgstr "Successfully paired and authenticated!"
 
 msgid "Summer Bank Holiday"
 msgstr "Brittisk sommarhelgdag"
@@ -5270,7 +5276,7 @@ msgid "Switched to {0}"
 msgstr "Bytte till {0}"
 
 msgid "Sydney"
-msgstr ""
+msgstr "Sydney"
 
 msgid "Symbol"
 msgstr "Symbol"
@@ -5300,40 +5306,40 @@ msgid "Symbols"
 msgstr "Symboler"
 
 msgid "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
-msgstr ""
+msgstr "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
 
 msgid "System ({0})"
 msgstr "System ({0})"
 
 msgid "São Paulo"
-msgstr ""
+msgstr "São Paulo"
 
 msgid "THIS LAYOUT"
 msgstr "DEN HÄR LAYOUTEN"
 
 msgid "TRIX"
-msgstr ""
+msgstr "TRIX"
 
 msgid "TWAP"
-msgstr ""
+msgstr "TWAP"
 
 msgid "Table"
 msgstr "Tabell"
 
 msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
-msgstr ""
+msgstr "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
 
 msgid "Tailscale Address:"
-msgstr ""
+msgstr "Tailscale Address:"
 
 msgid "Taipei"
-msgstr ""
+msgstr "Taipei"
 
 msgid "Taiwan Restoration Day"
 msgstr "Taiwans återlämnande"
 
 msgid "Taiwan Stock Exchange"
-msgstr ""
+msgstr "Taiwan Stock Exchange"
 
 msgid "Take a picture of the chart"
 msgstr "Ta en bild av diagrammet"
@@ -5351,7 +5357,7 @@ msgid "Take profit"
 msgstr "Ta hem vinst"
 
 msgid "Target color"
-msgstr ""
+msgstr "Target color"
 
 msgid "Target {lo}%"
 msgstr "Mål {lo} %"
@@ -5375,7 +5381,7 @@ msgid "Teeth Offset"
 msgstr "Tändernas förskjutning"
 
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 msgid "Telegram bot token"
 msgstr "Telegram-botens token"
@@ -5399,16 +5405,16 @@ msgid "Text"
 msgstr "Text"
 
 msgid "Text alignment"
-msgstr ""
+msgstr "Text alignment"
 
 msgid "Text color"
-msgstr ""
+msgstr "Text color"
 
 msgid "Text style"
-msgstr ""
+msgstr "Text style"
 
 msgid "Thanksgiving"
-msgstr ""
+msgstr "Thanksgiving"
 
 msgid "Thanksgiving Day"
 msgstr "Thanksgiving"
@@ -5545,7 +5551,7 @@ msgid "There's no image or file on the clipboard."
 msgstr "Ingen bild eller fil i urklipp."
 
 msgid "Thickness"
-msgstr ""
+msgstr "Thickness"
 
 msgid "Thinking"
 msgstr "Tänker"
@@ -5600,7 +5606,7 @@ msgid "Ticked members of {0}"
 msgstr "Markerade medlemmar i {0}"
 
 msgid "Ticks"
-msgstr ""
+msgstr "Ticks"
 
 msgid "Tiles show the regular session. Hover one for its extended-hours price."
 msgstr "Rutorna visar den ordinarie handeln. Håll pekaren över en för priset utanför ordinarie tider."
@@ -5618,7 +5624,7 @@ msgid "Timezone"
 msgstr "Tidszon"
 
 msgid "Tiradentes"
-msgstr ""
+msgstr "Tiradentes"
 
 msgid "Title"
 msgstr "Titel"
@@ -5633,7 +5639,7 @@ msgid "Token: OANDA → My Services → Manage API Access. Use symbols like OAND
 msgstr "Token: OANDA → My Services → Manage API Access. Använd symboler som OANDA:EURUSD."
 
 msgid "Tokyo"
-msgstr ""
+msgstr "Tokyo"
 
 msgid "Tomorrow"
 msgstr "Imorgon"
@@ -5645,16 +5651,16 @@ msgid "Took a picture of the chart"
 msgstr "Tog en bild av diagrammet"
 
 msgid "Top"
-msgstr ""
+msgstr "Top"
 
 msgid "Top 150"
 msgstr "Topp 150"
 
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 msgid "Toronto Stock Exchange"
-msgstr ""
+msgstr "Toronto Stock Exchange"
 
 msgid "Total"
 msgstr "Totalt"
@@ -5687,7 +5693,7 @@ msgid "Trading range"
 msgstr "Handelsperiod"
 
 msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
-msgstr ""
+msgstr "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
 
 msgid "Traditional"
 msgstr "Traditionell"
@@ -5759,10 +5765,10 @@ msgid "Type anywhere"
 msgstr "Skriv var som helst"
 
 msgid "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
-msgstr ""
+msgstr "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
 
 msgid "UO"
-msgstr ""
+msgstr "UO"
 
 msgid "US Markets"
 msgstr "USA-marknader"
@@ -5783,10 +5789,10 @@ msgid "Union Budget session"
 msgstr "Budgetsession"
 
 msgid "Unlock"
-msgstr ""
+msgstr "Unlock"
 
 msgid "Unpair / Revoke Peer"
-msgstr ""
+msgstr "Unpair / Revoke Peer"
 
 msgid "Unrealized"
 msgstr "Orealiserat"
@@ -5838,7 +5844,7 @@ msgid "Updates that don't get stuck"
 msgstr "Uppdateringar som inte fastnar"
 
 msgid "Upgraded drawing tools"
-msgstr ""
+msgstr "Upgraded drawing tools"
 
 msgid "Upper"
 msgstr "Övre"
@@ -5930,19 +5936,19 @@ msgid "Using {0}."
 msgstr "Använder {0}."
 
 msgid "VI +"
-msgstr ""
+msgstr "VI +"
 
 msgid "VI -"
-msgstr ""
+msgstr "VI -"
 
 msgid "VWAP"
-msgstr ""
+msgstr "VWAP"
 
 msgid "VWAP Settings"
 msgstr "VWAP-inställningar"
 
 msgid "VWMA"
-msgstr ""
+msgstr "VWMA"
 
 msgid "Valuation"
 msgstr "Värdering"
@@ -5981,7 +5987,7 @@ msgid "Visible Average Price"
 msgstr "Synligt snittpris"
 
 msgid "Visual order"
-msgstr ""
+msgstr "Visual order"
 
 msgid "Vol {0}"
 msgstr "Vol {0}"
@@ -6017,7 +6023,7 @@ msgid "Vortex Indicator"
 msgstr "Vortexindikator"
 
 msgid "WMA"
-msgstr ""
+msgstr "WMA"
 
 msgid "WMA Length"
 msgstr "WMA-längd"
@@ -6158,7 +6164,7 @@ msgid "Wrote {0}"
 msgstr "Skrev {0}"
 
 msgid "Xetra"
-msgstr ""
+msgstr "Xetra"
 
 msgid "YTD"
 msgstr "I år"
@@ -6272,7 +6278,7 @@ msgid "Zoom in (drag a range)"
 msgstr "Zooma in (dra ett intervall)"
 
 msgid "Zurich"
-msgstr ""
+msgstr "Zurich"
 
 msgid "[Ln {l}]"
 msgstr "[Rad {l}]"
@@ -6324,16 +6330,16 @@ msgid "high"
 msgstr "högsta"
 
 msgid "hl2"
-msgstr ""
+msgstr "hl2"
 
 msgid "hlc3"
-msgstr ""
+msgstr "hlc3"
 
 msgid "hlcc4"
-msgstr ""
+msgstr "hlcc4"
 
 msgid "https://…"
-msgstr ""
+msgstr "https://…"
 
 msgid "in use"
 msgstr "används"
@@ -6354,13 +6360,13 @@ msgid "macOS asks once. If Opentern isn't allowed, turn it on here, then try aga
 msgstr "macOS frågar en gång. Om Opentern inte är tillåtet, slå på det här och försök igen."
 
 msgid "ohlc4"
-msgstr ""
+msgstr "ohlc4"
 
 msgid "open"
 msgstr "öppning"
 
 msgid "price, bar"
-msgstr ""
+msgstr "price, bar"
 
 msgid "sell"
 msgstr "sälj"
@@ -6418,7 +6424,7 @@ msgid "{0}  insert"
 msgstr "{0}  infoga"
 
 msgid "{0} ({1}% opacity)"
-msgstr ""
+msgstr "{0} ({1}% opacity)"
 
 msgid "{0} ({1})\n{bars} bars, {time}"
 msgstr "{0} ({1})\n{bars} staplar, {time}"
@@ -6460,10 +6466,10 @@ msgid "{0} days"
 msgstr "{0} dagar"
 
 msgid "{0} decimals"
-msgstr ""
+msgstr "{0} decimals"
 
 msgid "{0} drawings selected"
-msgstr ""
+msgstr "{0} drawings selected"
 
 msgid "{0} h {1} min"
 msgstr "{0} h {1} min"
@@ -6565,7 +6571,7 @@ msgid "{0}m ago"
 msgstr "{0} min sedan"
 
 msgid "{0}px"
-msgstr ""
+msgstr "{0}px"
 
 msgid "{0}{plus} mo"
 msgstr "{0}{plus} mån"
@@ -6726,4 +6732,4 @@ msgid "{w} windows × {p} runs on the chart's {n} bars."
 msgstr "{w} fönster × {p} körningar på diagrammets {n} staplar."
 
 msgid "{w}px"
-msgstr ""
+msgstr "{w}px"

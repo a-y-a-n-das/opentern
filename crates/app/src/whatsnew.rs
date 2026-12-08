@@ -33,6 +33,17 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.10",
+        items: &[
+            Item {
+                icon: ph::SHIELD_CHECK,
+                title: nt!("Authenticated alert sync pairing"),
+                body: nt!("Secure mutual handshake with HMAC-SHA256 verification and MagicDNS resolution."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.9",
         items: &[
             Item {

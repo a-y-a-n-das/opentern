@@ -24,7 +24,7 @@ msgid "% of equity"
 msgstr "% капитала"
 
 msgid "%D"
-msgstr ""
+msgstr "%D"
 
 msgid "%D Length"
 msgstr "Длина %D"
@@ -33,7 +33,7 @@ msgid "%D Smoothing"
 msgstr "Сглаживание %D"
 
 msgid "%K"
-msgstr ""
+msgstr "%K"
 
 msgid "%K Length"
 msgstr "Длина %K"
@@ -42,10 +42,10 @@ msgid "%K Smoothing"
 msgstr "Сглаживание %K"
 
 msgid "%R"
-msgstr ""
+msgstr "%R"
 
 msgid "%a %H:%M"
-msgstr ""
+msgstr "%a %H:%M"
 
 msgid "%a %d %b '%y"
 msgstr "%a %d %b '%y"
@@ -69,10 +69,10 @@ msgid "%d %b %Y"
 msgstr "%d %b %Y"
 
 msgid "+DI"
-msgstr ""
+msgstr "+DI"
 
 msgid "-DI"
-msgstr ""
+msgstr "-DI"
 
 msgid "1 chart"
 msgstr "1 график"
@@ -185,16 +185,16 @@ msgid "ADJ"
 msgstr "КОРР"
 
 msgid "ADR"
-msgstr ""
+msgstr "ADR"
 
 msgid "ADX"
-msgstr ""
+msgstr "ADX"
 
 msgid "ADX Smoothing"
 msgstr "Сглаживание ADX"
 
 msgid "AO"
-msgstr ""
+msgstr "AO"
 
 msgid "API keys and passwords aren't included."
 msgstr "Ключи API и пароли не включаются."
@@ -206,13 +206,13 @@ msgid "API token"
 msgstr "Токен API"
 
 msgid "ASX"
-msgstr ""
+msgstr "ASX"
 
 msgid "ATR"
-msgstr ""
+msgstr "ATR"
 
 msgid "ATR %"
-msgstr ""
+msgstr "ATR %"
 
 msgid "ATR Coefficient"
 msgstr "Коэффициент ATR"
@@ -251,7 +251,7 @@ msgid "Account settings"
 msgstr "Настройки счёта"
 
 msgid "Account size"
-msgstr ""
+msgstr "Account size"
 
 msgid "Account size required"
 msgstr "Необходимый размер счёта"
@@ -266,13 +266,13 @@ msgid "Active"
 msgstr "Активно"
 
 msgid "Active alerts on chart"
-msgstr ""
+msgstr "Active alerts on chart"
 
 msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
 msgstr "Сначала добавьте стратегию на график. Стратегия — это скрипт, который начинается с strategy(…)."
 
 msgid "Add alert on {0} at {1}..."
-msgstr ""
+msgstr "Add alert on {0} at {1}..."
 
 msgid "Add alert on {0}..."
 msgstr "Добавить оповещение для {0}..."
@@ -290,7 +290,7 @@ msgid "Add section"
 msgstr "Добавить раздел"
 
 msgid "Add text"
-msgstr ""
+msgstr "Add text"
 
 msgid "Add to chart"
 msgstr "Добавить на график"
@@ -352,13 +352,13 @@ msgid "Alert"
 msgstr "Оповещение"
 
 msgid "Alert created"
-msgstr ""
+msgstr "Alert created"
 
 msgid "Alert or line from the price scale"
 msgstr "Оповещение или линия от ценовой шкалы"
 
 msgid "Alert sync"
-msgstr ""
+msgstr "Alert sync"
 
 msgid "Alerts"
 msgstr "Оповещения"
@@ -373,7 +373,7 @@ msgid "Alerts only fire while Opentern is open."
 msgstr "Оповещения срабатывают, только пока Opentern открыт."
 
 msgid "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
-msgstr ""
+msgstr "Alerts render as dashed amber lines with a price scale badge, draggable to adjust price, with an interactive hover pill and quick-delete button."
 
 #, message
 msgid "Alerts: {0}"
@@ -417,10 +417,10 @@ msgid "Also used by {0}"
 msgstr "Также используется: {0}"
 
 msgid "Always show stats"
-msgstr ""
+msgstr "Always show stats"
 
 msgid "Always-On Host"
-msgstr ""
+msgstr "Always-On Host"
 
 msgid "Americas"
 msgstr "Америка"
@@ -468,7 +468,7 @@ msgid "Applied to the chart."
 msgstr "Применено к графику."
 
 msgid "Apply Default Drawing Template"
-msgstr ""
+msgstr "Apply Default Drawing Template"
 
 msgid "Apply a lab result"
 msgstr "Применить результат лаборатории"
@@ -536,8 +536,11 @@ msgstr "август"
 msgid "Australia Day"
 msgstr "День Австралии"
 
+msgid "Authenticated alert sync pairing"
+msgstr "Authenticated alert sync pairing"
+
 msgid "Authentication failed or incompatible version."
-msgstr ""
+msgstr "Authentication failed or incompatible version."
 
 msgid "Auto"
 msgstr "Авто"
@@ -609,22 +612,22 @@ msgid "Awesome Oscillator"
 msgstr "Чудесный осциллятор"
 
 msgid "BBPower"
-msgstr ""
+msgstr "BBPower"
 
 msgid "BOP"
-msgstr ""
+msgstr "BOP"
 
 msgid "Background"
 msgstr "Фон"
 
 msgid "Background color"
-msgstr ""
+msgstr "Background color"
 
 msgid "Backtest's max drawdown"
 msgstr "Макс. просадка бэктеста"
 
 msgid "Bakri Id"
-msgstr ""
+msgstr "Bakri Id"
 
 msgid "Balance"
 msgstr "Баланс"
@@ -714,10 +717,10 @@ msgid "Bid"
 msgstr "Покупка"
 
 msgid "Bidirectional alert sync over Tailscale"
-msgstr ""
+msgstr "Bidirectional alert sync over Tailscale"
 
 msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
-msgstr ""
+msgstr "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
 
 #, message
 msgid "Binance has no {0} bars"
@@ -745,16 +748,16 @@ msgid "Bollinger Bands %B"
 msgstr "Полосы Боллинджера %B"
 
 msgid "Border"
-msgstr ""
+msgstr "Border"
 
 msgid "Border / line style"
-msgstr ""
+msgstr "Border / line style"
 
 msgid "Borders"
 msgstr "Границы"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Bottom"
 
 #, message
 msgid "Bought {qty} {sym} at {price}"
@@ -767,10 +770,10 @@ msgid "Boxing Day"
 msgstr "День подарков"
 
 msgid "Bring forward"
-msgstr ""
+msgstr "Bring forward"
 
 msgid "Bring to front"
-msgstr ""
+msgstr "Bring to front"
 
 msgid "Brush"
 msgstr "Кисть"
@@ -807,10 +810,10 @@ msgid "Bybit has no {0} bars"
 msgstr "У Bybit нет баров {0}"
 
 msgid "CAGR"
-msgstr ""
+msgstr "CAGR"
 
 msgid "CCI"
-msgstr ""
+msgstr "CCI"
 
 msgid "CCI Histogram"
 msgstr "Гистограмма CCI"
@@ -828,16 +831,16 @@ msgid "CHARTS IN THIS WINDOW"
 msgstr "ГРАФИКИ В ЭТОМ ОКНЕ"
 
 msgid "CHOP"
-msgstr ""
+msgstr "CHOP"
 
 msgid "CRSI"
-msgstr ""
+msgstr "CRSI"
 
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 msgid "CUSTOM"
-msgstr ""
+msgstr "CUSTOM"
 
 msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
 msgstr "С 1 марта 2016 года рассчитывается по более широкому кругу сделок; более ранние значения — в том виде, в каком были опубликованы."
@@ -880,7 +883,7 @@ msgid "Categories"
 msgstr "Категории"
 
 msgid "Center"
-msgstr ""
+msgstr "Center"
 
 msgid "Centered"
 msgstr "По центру"
@@ -1030,7 +1033,7 @@ msgid "Children's Day"
 msgstr "День детей"
 
 msgid "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
-msgstr ""
+msgstr "Choose Cross, Dot or Arrow cursors, use snapping and pointer feedback, and bypass magnet snapping with Ctrl/Cmd/Alt. The text tool focuses its editor on placement."
 
 msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
 msgstr "Выбирайте уровни Fib кнопкой «Уровни» на его панели и сохраняйте стиль любого рисунка как шаблон."
@@ -1114,10 +1117,10 @@ msgid "Click the + by the price scale to add an alert or a horizontal line at th
 msgstr "Нажмите + у ценовой шкалы, чтобы добавить оповещение или горизонтальную линию на этой цене."
 
 msgid "Client"
-msgstr ""
+msgstr "Client"
 
 msgid "Clone"
-msgstr ""
+msgstr "Clone"
 
 msgid "Close"
 msgstr "Закрыть"
@@ -1164,7 +1167,7 @@ msgid "Color based on previous close"
 msgstr "Цвет по предыдущему закрытию"
 
 msgid "Color tags for watchlists"
-msgstr ""
+msgstr "Color tags for watchlists"
 
 msgid "Colours"
 msgstr "Цвета"
@@ -1209,7 +1212,7 @@ msgid "Compared with"
 msgstr "В сравнении с"
 
 msgid "Connecting and authenticating securely..."
-msgstr ""
+msgstr "Connecting and authenticating securely..."
 
 msgid "Connection dropped, trying again"
 msgstr "Соединение прервалось, повторная попытка"
@@ -1218,7 +1221,7 @@ msgid "Connors RSI"
 msgstr "RSI Коннорса"
 
 msgid "Consistent intraday bars"
-msgstr ""
+msgstr "Consistent intraday bars"
 
 msgid "Constitution Day"
 msgstr "День Конституции"
@@ -1242,7 +1245,7 @@ msgid "Conversion Line Length"
 msgstr "Длина линии конверсии"
 
 msgid "Coordinates"
-msgstr ""
+msgstr "Coordinates"
 
 #, message
 msgid "Copied to {name}."
@@ -1255,13 +1258,13 @@ msgid "Copy"
 msgstr "Копировать"
 
 msgid "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
-msgstr ""
+msgstr "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
 
 msgid "Copy image"
 msgstr "Копировать изображение"
 
 msgid "Copy price {0}"
-msgstr ""
+msgstr "Copy price {0}"
 
 msgid "Corpus Christi"
 msgstr "Праздник Тела Христова"
@@ -1463,10 +1466,10 @@ msgid "Currency"
 msgstr "Валюта"
 
 msgid "Cursor"
-msgstr ""
+msgstr "Cursor"
 
 msgid "Cursor style"
-msgstr ""
+msgstr "Cursor style"
 
 msgid "Cursors"
 msgstr "Курсоры"
@@ -1493,7 +1496,7 @@ msgid "DI Length"
 msgstr "Длина DI"
 
 msgid "DM"
-msgstr ""
+msgstr "DM"
 
 msgid "Daily"
 msgstr "Дневной"
@@ -1547,7 +1550,7 @@ msgid "Delete"
 msgstr "Удалить"
 
 msgid "Delete all alerts"
-msgstr ""
+msgstr "Delete all alerts"
 
 msgid "Delete folder (if empty)"
 msgstr "Удалить папку (если пуста)"
@@ -1604,7 +1607,7 @@ msgid "Depth of market"
 msgstr "Стакан заявок"
 
 msgid "Designate as Host"
-msgstr ""
+msgstr "Designate as Host"
 
 msgid "Detrended Price Oscillator"
 msgstr "Осциллятор цены без тренда"
@@ -1643,13 +1646,13 @@ msgid "Divisor"
 msgstr "Делитель"
 
 msgid "Diwali Balipratipada"
-msgstr ""
+msgstr "Diwali Balipratipada"
 
 msgid "Diwali Laxmi Pujan"
-msgstr ""
+msgstr "Diwali Laxmi Pujan"
 
 msgid "Don't extend"
-msgstr ""
+msgstr "Don't extend"
 
 msgid "Donchian Channels"
 msgstr "Каналы Дончиана"
@@ -1665,7 +1668,7 @@ msgid "Done. {errors} couldn't load (hover them to see why)."
 msgstr "Готово. Не загружено: {errors} (наведите, чтобы узнать почему)."
 
 msgid "Dot"
-msgstr ""
+msgstr "Dot"
 
 msgid "Dotted"
 msgstr "Пунктир"
@@ -1701,16 +1704,16 @@ msgid "Downtrend Highlighter"
 msgstr "Подсветка нисходящего тренда"
 
 msgid "Dr. Baba Saheb Ambedkar Jayanti"
-msgstr ""
+msgstr "Dr. Baba Saheb Ambedkar Jayanti"
 
 msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
 msgstr "Проведите по графику капитала в отчёте о стратегии, чтобы увидеть прибыль, просадку и сделки за отрезок. А также проценты, логарифмическая шкала и свои цвета."
 
 msgid "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
-msgstr ""
+msgstr "Drag grid dividers to resize cells; use Alt+Left/Right to switch charts, and Alt+Enter or Alt+click to maximize and restore without recreating charts."
 
 msgid "Drag to move"
-msgstr ""
+msgstr "Drag to move"
 
 msgid "Drag to scale · double-click to fit · right-click for options"
 msgstr "Тяните для масштаба · двойной щелчок — вместить · правый щелчок — параметры"
@@ -1719,7 +1722,7 @@ msgid "Draw horizontal line at {0}"
 msgstr "Провести горизонтальную линию на {0}"
 
 msgid "Draw horizontal ray at {0}"
-msgstr ""
+msgstr "Draw horizontal ray at {0}"
 
 msgid "Draw with replacement"
 msgstr "Выборка с возвращением"
@@ -1745,10 +1748,10 @@ msgid "Drawings"
 msgstr "Рисунки"
 
 msgid "Drawings and candles"
-msgstr ""
+msgstr "Drawings and candles"
 
 msgid "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
-msgstr ""
+msgstr "Drawings stay behind price bars by default. Hover or select one to bring it forward, or change its layer from Visual order."
 
 #, message
 msgid "Drew {what}"
@@ -1764,19 +1767,19 @@ msgid "Dussehra"
 msgstr "Дуссехра"
 
 msgid "EBIT"
-msgstr ""
+msgstr "EBIT"
 
 msgid "EBIT margin"
 msgstr "Маржа EBIT"
 
 msgid "EBITDA"
-msgstr ""
+msgstr "EBITDA"
 
 msgid "EBITDA margin"
 msgstr "Маржа EBITDA"
 
 msgid "EMA"
-msgstr ""
+msgstr "EMA"
 
 msgid "EMA Cross"
 msgstr "Пересечение EMA"
@@ -1785,13 +1788,13 @@ msgid "EMA Length"
 msgstr "Длина EMA"
 
 msgid "EOM"
-msgstr ""
+msgstr "EOM"
 
 msgid "EV/EBITDA"
-msgstr ""
+msgstr "EV/EBITDA"
 
 msgid "EXT"
-msgstr ""
+msgstr "EXT"
 
 msgid "Each symbol's own"
 msgstr "Своя у каждого символа"
@@ -1874,7 +1877,7 @@ msgid "Enter both the stop and the limit price."
 msgstr "Введите стоп- и лимитную цену."
 
 msgid "Enter host address and pairing code."
-msgstr ""
+msgstr "Enter host address and pairing code."
 
 #, message
 msgid "Enter how far the stop trails the price."
@@ -1893,7 +1896,7 @@ msgid "Enterprise value over trailing EBITDA. For the index: total EV over total
 msgstr "Стоимость компании к EBITDA за 12 месяцев. Для индекса: суммарная EV к суммарной EBITDA"
 
 msgid "Entry price"
-msgstr ""
+msgstr "Entry price"
 
 msgid "Entry {side}"
 msgstr "Вход {side}"
@@ -1914,7 +1917,7 @@ msgid "Eraser"
 msgstr "Ластик"
 
 msgid "Euronext Paris"
-msgstr ""
+msgstr "Euronext Paris"
 
 msgid "Europe"
 msgstr "Европа"
@@ -1984,16 +1987,16 @@ msgid "Exporting"
 msgstr "Экспорт"
 
 msgid "Extend"
-msgstr ""
+msgstr "Extend"
 
 msgid "Extend both"
-msgstr ""
+msgstr "Extend both"
 
 msgid "Extend left"
 msgstr "Продлить влево"
 
 msgid "Extend lines"
-msgstr ""
+msgstr "Extend lines"
 
 msgid "Extend lines left"
 msgstr "Продлить линии влево"
@@ -2176,7 +2179,7 @@ msgid "Gainers"
 msgstr "Лидеры роста"
 
 msgid "Ganesh Chaturthi"
-msgstr ""
+msgstr "Ganesh Chaturthi"
 
 msgid "Gann and Fibonacci tools"
 msgstr "Инструменты Ганна и Фибоначчи"
@@ -2236,16 +2239,16 @@ msgid "HOURS"
 msgstr "ЧАСЫ"
 
 msgid "HV"
-msgstr ""
+msgstr "HV"
 
 msgid "Hangul Proclamation Day"
 msgstr "День хангыля"
 
 msgid "Headless host CLI for servers"
-msgstr ""
+msgstr "Headless host CLI for servers"
 
 msgid "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
-msgstr ""
+msgstr "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
 
 msgid "Heatmap"
 msgstr "Тепловая карта"
@@ -2260,7 +2263,7 @@ msgid "Hide"
 msgstr "Скрыть"
 
 msgid "Hide / show"
-msgstr ""
+msgstr "Hide / show"
 
 msgid "Hide VWAP on 1D or Above"
 msgstr "Скрывать VWAP на 1D и выше"
@@ -2311,7 +2314,7 @@ msgid "Hong Kong"
 msgstr "Гонконг"
 
 msgid "Hong Kong Exchanges"
-msgstr ""
+msgstr "Hong Kong Exchanges"
 
 msgid "Hong Kong Special Region Establishment Day"
 msgstr "День САР Гонконг"
@@ -2329,7 +2332,7 @@ msgid "Horz grid lines"
 msgstr "Гориз. сетка"
 
 msgid "Host Tailscale IP / MagicDNS:"
-msgstr ""
+msgstr "Host Tailscale IP / MagicDNS:"
 
 msgid "Hotlists"
 msgstr "Лидеры рынка"
@@ -2470,7 +2473,7 @@ msgid "Inputs"
 msgstr "Параметры"
 
 msgid "Inside"
-msgstr ""
+msgstr "Inside"
 
 msgid "Install {0}"
 msgstr "Установить {0}"
@@ -2479,20 +2482,20 @@ msgid "Installing {0}"
 msgstr "Установка {0}"
 
 msgid "Interactive Brokers"
-msgstr ""
+msgstr "Interactive Brokers"
 
 msgid "Interval"
 msgstr "Интервал"
 
 msgid "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
-msgstr ""
+msgstr "Intraday resampling for 24-hour markets now aligns to the local day's midnight."
 
 #, message
 msgid "It ended with code {n}."
 msgstr "Завершено с кодом {n}."
 
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 msgid "Jan"
 msgstr "янв."
@@ -2501,7 +2504,7 @@ msgid "January"
 msgstr "январь"
 
 msgid "Japan Exchange Group"
-msgstr ""
+msgstr "Japan Exchange Group"
 
 msgid "Jaw"
 msgstr "Челюсть"
@@ -2534,7 +2537,7 @@ msgid "KEEP IN SYNC"
 msgstr "СИНХРОНИЗИРОВАТЬ"
 
 msgid "KST"
-msgstr ""
+msgstr "KST"
 
 msgid "Kagi"
 msgstr "Каги"
@@ -2567,7 +2570,7 @@ msgid "Know Sure Thing"
 msgstr "Know Sure Thing"
 
 msgid "Korea Exchange"
-msgstr ""
+msgstr "Korea Exchange"
 
 msgid "Korean National Foundation Day"
 msgstr "День основания Кореи"
@@ -2577,7 +2580,7 @@ msgid "Kraken has no {0} bars"
 msgstr "У Kraken нет баров {0}"
 
 msgid "LEVELS"
-msgstr ""
+msgstr "LEVELS"
 
 msgid "Labels on price scale"
 msgstr "Метки на шкале цен"
@@ -2694,7 +2697,7 @@ msgid "Line color"
 msgstr "Цвет линии"
 
 msgid "Line style"
-msgstr ""
+msgstr "Line style"
 
 msgid "Line width"
 msgstr "Толщина линии"
@@ -2765,10 +2768,10 @@ msgid "Local"
 msgstr "Местное"
 
 msgid "Lock"
-msgstr ""
+msgstr "Lock"
 
 msgid "Lock / unlock"
-msgstr ""
+msgstr "Lock / unlock"
 
 msgid "Lock all drawings"
 msgstr "Закрепить все рисунки"
@@ -2786,7 +2789,7 @@ msgid "London"
 msgstr "Лондон"
 
 msgid "London Stock Exchange"
-msgstr ""
+msgstr "London Stock Exchange"
 
 msgid "Long"
 msgstr "Лонг"
@@ -2860,7 +2863,7 @@ msgid "Losing trades"
 msgstr "Убыточные сделки"
 
 msgid "Lot size"
-msgstr ""
+msgstr "Lot size"
 
 msgid "Low"
 msgstr "Низкое"
@@ -2902,7 +2905,7 @@ msgid "Lunar New Year"
 msgstr "Лунный Новый год"
 
 msgid "MA"
-msgstr ""
+msgstr "MA"
 
 msgid "MA #1"
 msgstr "Средняя 1"
@@ -2938,16 +2941,16 @@ msgid "MA Type"
 msgstr "Тип средней"
 
 msgid "MACD"
-msgstr ""
+msgstr "MACD"
 
 msgid "MF"
-msgstr ""
+msgstr "MF"
 
 msgid "MINUTES"
 msgstr "МИНУТЫ"
 
 msgid "MR"
-msgstr ""
+msgstr "MR"
 
 #, message
 msgid "Made the index {0}"
@@ -2967,7 +2970,7 @@ msgid "Mahashivratri"
 msgstr "Махашиваратри"
 
 msgid "Mahatma Gandhi Jayanti"
-msgstr ""
+msgstr "Mahatma Gandhi Jayanti"
 
 msgid "Majority Rule"
 msgstr "Правило большинства"
@@ -3145,10 +3148,10 @@ msgid "Middle RCI Length"
 msgstr "Длина среднего RCI"
 
 msgid "Middle line"
-msgstr ""
+msgstr "Middle line"
 
 msgid "Middle line style"
-msgstr ""
+msgstr "Middle line style"
 
 msgid "Millions, billions"
 msgstr "Миллионы, миллиарды"
@@ -3200,7 +3203,7 @@ msgid "More"
 msgstr "Ещё"
 
 msgid "More precise chart controls"
-msgstr ""
+msgstr "More precise chart controls"
 
 msgid "More scripts run"
 msgstr "Работает больше скриптов"
@@ -3288,13 +3291,13 @@ msgid "NEW SCRIPT HERE"
 msgstr "НОВЫЙ СКРИПТ"
 
 msgid "NIFTY 500"
-msgstr ""
+msgstr "NIFTY 500"
 
 msgid "NSE · BSE"
-msgstr ""
+msgstr "NSE · BSE"
 
 msgid "NYSE · NASDAQ"
-msgstr ""
+msgstr "NYSE · NASDAQ"
 
 msgid "Name"
 msgstr "Имя"
@@ -3621,7 +3624,7 @@ msgid "OUTPUT"
 msgstr "ВЫВОД"
 
 msgid "Object tree"
-msgstr ""
+msgstr "Object tree"
 
 msgid "Object tree and data window"
 msgstr "Дерево объектов и окно данных"
@@ -3666,7 +3669,7 @@ msgid "Once per bar close"
 msgstr "Раз при закрытии бара"
 
 msgid "One menu for drawings"
-msgstr ""
+msgstr "One menu for drawings"
 
 msgid "Only once"
 msgstr "Только один раз"
@@ -3760,7 +3763,7 @@ msgid "Opentern isn't allowed to replace itself where it's installed."
 msgstr "У Opentern нет прав заменить себя в папке, где он установлен."
 
 msgid "Opentern {0}"
-msgstr ""
+msgstr "Opentern {0}"
 
 msgid "Opentern {0} is available. Click to update."
 msgstr "Доступен Opentern {0}. Нажмите, чтобы обновить."
@@ -3780,7 +3783,7 @@ msgid "Opentern {0} is ready to install from the rail."
 msgstr "Opentern {0} можно установить с боковой панели."
 
 msgid "Opentern {version}"
-msgstr ""
+msgstr "Opentern {version}"
 
 msgid "Open|price"
 msgstr "Открытие"
@@ -3789,7 +3792,7 @@ msgid "Optimize"
 msgstr "Оптимизация"
 
 msgid "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
-msgstr ""
+msgstr "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
 
 msgid "Orange"
 msgstr "Оранжевый"
@@ -3862,31 +3865,31 @@ msgid "PAT margin"
 msgstr "Чистая маржа"
 
 msgid "POC"
-msgstr ""
+msgstr "POC"
 
 msgid "PROBLEMS"
 msgstr "ПРОБЛЕМЫ"
 
 msgid "PROFIT LEVEL"
-msgstr ""
+msgstr "PROFIT LEVEL"
 
 msgid "PVT"
-msgstr ""
+msgstr "PVT"
 
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Выплачивается между лонгами и шортами в конце отсчёта. Плюс: лонги платят шортам."
 
 msgid "Pair as Client"
-msgstr ""
+msgstr "Pair as Client"
 
 msgid "Pair with Host or Become Host"
-msgstr ""
+msgstr "Pair with Host or Become Host"
 
 msgid "Pairing Code / Secret:"
-msgstr ""
+msgstr "Pairing Code / Secret:"
 
 msgid "Pairing code cannot be empty."
-msgstr ""
+msgstr "Pairing code cannot be empty."
 
 msgid "Paper Trading"
 msgstr "Демоторговля"
@@ -3958,7 +3961,7 @@ msgid "Peace Memorial Day"
 msgstr "День мира"
 
 msgid "Peer:"
-msgstr ""
+msgstr "Peer:"
 
 msgid "Per contract"
 msgstr "За контракт"
@@ -4000,7 +4003,7 @@ msgid "Periods"
 msgstr "Периоды"
 
 msgid "Persistent headless host mode"
-msgstr ""
+msgstr "Persistent headless host mode"
 
 #, message
 msgid "Pick at least one input to optimize."
@@ -4073,7 +4076,7 @@ msgid "Practice"
 msgstr "Демо"
 
 msgid "Prakash Gurpurb Sri Guru Nanak Dev"
-msgstr ""
+msgstr "Prakash Gurpurb Sri Guru Nanak Dev"
 
 msgid "Pre-market"
 msgstr "До открытия"
@@ -4193,7 +4196,7 @@ msgid "Quantity"
 msgstr "Количество"
 
 msgid "Quantity precision"
-msgstr ""
+msgstr "Quantity precision"
 
 msgid "Quarter"
 msgstr "Квартал"
@@ -4205,16 +4208,16 @@ msgid "Quick watchlist colors"
 msgstr "Быстрая смена цветов в списке наблюдения"
 
 msgid "RCI"
-msgstr ""
+msgstr "RCI"
 
 msgid "RCI Ribbon"
 msgstr "Лента RCI"
 
 msgid "RMA"
-msgstr ""
+msgstr "RMA"
 
 msgid "ROC"
-msgstr ""
+msgstr "ROC"
 
 msgid "ROC Length"
 msgstr "Длина ROC"
@@ -4232,10 +4235,10 @@ msgid "ROC Length #4"
 msgstr "Длина ROC 4"
 
 msgid "RSI"
-msgstr ""
+msgstr "RSI"
 
 msgid "RSI (14)"
-msgstr ""
+msgstr "RSI (14)"
 
 msgid "RSI Length"
 msgstr "Длина RSI"
@@ -4247,10 +4250,10 @@ msgid "RSI-based MA"
 msgstr "Средняя на основе RSI"
 
 msgid "RVGI"
-msgstr ""
+msgstr "RVGI"
 
 msgid "RVI"
-msgstr ""
+msgstr "RVI"
 
 msgid "Ran the Strategy Lab"
 msgstr "Запущена лаборатория стратегий"
@@ -4456,7 +4459,7 @@ msgid "Reset account"
 msgstr "Сбросить счёт"
 
 msgid "Reset chart view"
-msgstr ""
+msgstr "Reset chart view"
 
 msgid "Reset levels"
 msgstr "Сбросить уровни"
@@ -4474,7 +4477,7 @@ msgid "Reset to default"
 msgstr "Сбросить по умолчанию"
 
 msgid "Resizable multi-chart layouts"
-msgstr ""
+msgstr "Resizable multi-chart layouts"
 
 msgid "Respect for the Aged Day"
 msgstr "День почитания пожилых"
@@ -4531,7 +4534,7 @@ msgid "Right Bars"
 msgstr "Баров справа"
 
 msgid "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
-msgstr ""
+msgstr "Right-click a drawing for its settings, templates and visual order, alongside the chart's usual options."
 
 msgid "Right-click a drawing for simpler action rows. Hover Template or Visual order to open its submenu."
 msgstr "Щёлкните правой кнопкой мыши рисунок, чтобы увидеть простые действия. Наведите курсор на Шаблон или Порядок отображения, чтобы открыть подменю."
@@ -4540,13 +4543,13 @@ msgid "Rises and falls"
 msgstr "Рост и падение"
 
 msgid "Risk"
-msgstr ""
+msgstr "Risk"
 
 msgid "Risk/performance ratios"
 msgstr "Показатели риска и доходности"
 
 msgid "Role:"
-msgstr ""
+msgstr "Role:"
 
 msgid "Ruin at drawdown"
 msgstr "Разорение при просадке"
@@ -4561,7 +4564,7 @@ msgid "Run a command"
 msgstr "Выполнить команду"
 
 msgid "Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."
-msgstr ""
+msgstr "Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."
 
 msgid "Run the Strategy Lab"
 msgstr "Запустить лабораторию стратегий"
@@ -4582,7 +4585,7 @@ msgid "Runs"
 msgstr "Прогоны"
 
 msgid "S&P 500"
-msgstr ""
+msgstr "S&P 500"
 
 msgid "SAVED"
 msgstr "СОХРАНЁННЫЕ"
@@ -4594,10 +4597,10 @@ msgid "SIP: prices from all US exchanges, not just IEX"
 msgstr "SIP: цены со всех бирж США, а не только IEX"
 
 msgid "SIX Swiss Exchange"
-msgstr ""
+msgstr "SIX Swiss Exchange"
 
 msgid "SMA"
-msgstr ""
+msgstr "SMA"
 
 msgid "SMA Length #1"
 msgstr "Длина SMA 1"
@@ -4612,7 +4615,7 @@ msgid "SMA Length #4"
 msgstr "Длина SMA 4"
 
 msgid "SMI"
-msgstr ""
+msgstr "SMI"
 
 msgid "SMI Ergodic Indicator"
 msgstr "Эргодический индикатор SMI"
@@ -4624,13 +4627,13 @@ msgid "SMI-based EMA"
 msgstr "EMA на основе SMI"
 
 msgid "SMMA (RMA)"
-msgstr ""
+msgstr "SMMA (RMA)"
 
 msgid "SMTP server"
 msgstr "SMTP-сервер"
 
 msgid "STOP LEVEL"
-msgstr ""
+msgstr "STOP LEVEL"
 
 msgid "Same % scale"
 msgstr "Та же шкала %"
@@ -4645,10 +4648,10 @@ msgid "Save"
 msgstr "Сохранить"
 
 msgid "Save As..."
-msgstr ""
+msgstr "Save As..."
 
 msgid "Save Drawing Template As..."
-msgstr ""
+msgstr "Save Drawing Template As..."
 
 msgid "Save a snapshot"
 msgstr "Сохранить снимок"
@@ -4779,7 +4782,10 @@ msgid "Secret key"
 msgstr "Секретный ключ"
 
 msgid "Secure credential transfer"
-msgstr ""
+msgstr "Secure credential transfer"
+
+msgid "Secure mutual handshake with HMAC-SHA256 verification and MagicDNS resolution."
+msgstr "Secure mutual handshake with HMAC-SHA256 verification and MagicDNS resolution."
 
 msgid "See the symbol, alert price, and crossing direction right in the notification."
 msgstr "В уведомлении видны символ, уровень оповещения и направление пересечения."
@@ -4809,7 +4815,7 @@ msgid "Send a test email"
 msgstr "Отправить тестовое письмо"
 
 msgid "Send backward"
-msgstr ""
+msgstr "Send backward"
 
 msgid "Send to"
 msgstr "Кому"
@@ -4818,7 +4824,7 @@ msgid "Send to another device"
 msgstr "Отправить на другое устройство"
 
 msgid "Send to back"
-msgstr ""
+msgstr "Send to back"
 
 msgid "Sending to {peer}"
 msgstr "Отправка на {peer}"
@@ -4857,13 +4863,13 @@ msgid "Settings → Export and import → Import → Receive"
 msgstr "Настройки → Экспорт и импорт → Импорт → Получить"
 
 msgid "Settings..."
-msgstr ""
+msgstr "Settings..."
 
 msgid "Shanghai"
 msgstr "Шанхай"
 
 msgid "Shanghai Stock Exchange"
-msgstr ""
+msgstr "Shanghai Stock Exchange"
 
 msgid "Shapes"
 msgstr "Фигуры"
@@ -4929,7 +4935,7 @@ msgid "Show labels"
 msgstr "Показывать метки"
 
 msgid "Show on chart"
-msgstr ""
+msgstr "Show on chart"
 
 msgid "Show on intervals"
 msgstr "Показывать на интервалах"
@@ -4957,10 +4963,10 @@ msgid "Shows after your first message."
 msgstr "Появится после первого сообщения."
 
 msgid "Shri Mahavir Jayanti"
-msgstr ""
+msgstr "Shri Mahavir Jayanti"
 
 msgid "Shri Ram Navami"
-msgstr ""
+msgstr "Shri Ram Navami"
 
 msgid "Shuffle the order"
 msgstr "Перемешать порядок"
@@ -4996,7 +5002,7 @@ msgid "Singapore"
 msgstr "Сингапур"
 
 msgid "Singapore Exchange"
-msgstr ""
+msgstr "Singapore Exchange"
 
 msgid "Size"
 msgstr "Размер"
@@ -5187,7 +5193,7 @@ msgid "Stop Short"
 msgstr "Стоп шорта"
 
 msgid "Stop color"
-msgstr ""
+msgstr "Stop color"
 
 msgid "Stop limit"
 msgstr "Стоп-лимит"
@@ -5235,7 +5241,7 @@ msgid "Style"
 msgstr "Стиль"
 
 msgid "Successfully paired and authenticated!"
-msgstr ""
+msgstr "Successfully paired and authenticated!"
 
 msgid "Summer Bank Holiday"
 msgstr "Летний банковский выходной"
@@ -5300,7 +5306,7 @@ msgid "Symbols"
 msgstr "Символы"
 
 msgid "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
-msgstr ""
+msgstr "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
 
 msgid "System ({0})"
 msgstr "Система ({0})"
@@ -5312,19 +5318,19 @@ msgid "THIS LAYOUT"
 msgstr "ЭТОТ МАКЕТ"
 
 msgid "TRIX"
-msgstr ""
+msgstr "TRIX"
 
 msgid "TWAP"
-msgstr ""
+msgstr "TWAP"
 
 msgid "Table"
 msgstr "Таблица"
 
 msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
-msgstr ""
+msgstr "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
 
 msgid "Tailscale Address:"
-msgstr ""
+msgstr "Tailscale Address:"
 
 msgid "Taipei"
 msgstr "Тайбэй"
@@ -5333,7 +5339,7 @@ msgid "Taiwan Restoration Day"
 msgstr "День возвращения Тайваня"
 
 msgid "Taiwan Stock Exchange"
-msgstr ""
+msgstr "Taiwan Stock Exchange"
 
 msgid "Take a picture of the chart"
 msgstr "Сделать снимок графика"
@@ -5351,7 +5357,7 @@ msgid "Take profit"
 msgstr "Тейк-профит"
 
 msgid "Target color"
-msgstr ""
+msgstr "Target color"
 
 msgid "Target {lo}%"
 msgstr "Цель {lo}%"
@@ -5375,7 +5381,7 @@ msgid "Teeth Offset"
 msgstr "Сдвиг зубов"
 
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 msgid "Telegram bot token"
 msgstr "Токен бота Telegram"
@@ -5399,13 +5405,13 @@ msgid "Text"
 msgstr "Текст"
 
 msgid "Text alignment"
-msgstr ""
+msgstr "Text alignment"
 
 msgid "Text color"
-msgstr ""
+msgstr "Text color"
 
 msgid "Text style"
-msgstr ""
+msgstr "Text style"
 
 msgid "Thanksgiving"
 msgstr "День благодарения"
@@ -5545,7 +5551,7 @@ msgid "There's no image or file on the clipboard."
 msgstr "В буфере обмена нет изображения или файла."
 
 msgid "Thickness"
-msgstr ""
+msgstr "Thickness"
 
 msgid "Thinking"
 msgstr "Думает"
@@ -5600,7 +5606,7 @@ msgid "Ticked members of {0}"
 msgstr "Отмечены участники {0}"
 
 msgid "Ticks"
-msgstr ""
+msgstr "Ticks"
 
 msgid "Tiles show the regular session. Hover one for its extended-hours price."
 msgstr "Плитки показывают основную сессию. Наведите, чтобы увидеть цену вне сессии."
@@ -5645,7 +5651,7 @@ msgid "Took a picture of the chart"
 msgstr "Сделан снимок графика"
 
 msgid "Top"
-msgstr ""
+msgstr "Top"
 
 msgid "Top 150"
 msgstr "Топ-150"
@@ -5654,7 +5660,7 @@ msgid "Toronto"
 msgstr "Торонто"
 
 msgid "Toronto Stock Exchange"
-msgstr ""
+msgstr "Toronto Stock Exchange"
 
 msgid "Total"
 msgstr "Всего"
@@ -5687,7 +5693,7 @@ msgid "Trading range"
 msgstr "Период торговли"
 
 msgid "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
-msgstr ""
+msgstr "TradingView-parity settings: double-click any drawing for Style, Text, Coordinates, Inputs, and Visibility tabs. Fibonacci levels, position tools, and drawing templates."
 
 msgid "Traditional"
 msgstr "Традиционный"
@@ -5759,10 +5765,10 @@ msgid "Type anywhere"
 msgstr "Печатайте где угодно"
 
 msgid "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
-msgstr ""
+msgstr "Type the interval number for minute charts (i.e. 5 if it's going to be a five minute chart). Or number plus letter for other intervals: S for 1 second chart, H (Hourly), D (Daily), W (Weekly), M (Monthly)."
 
 msgid "UO"
-msgstr ""
+msgstr "UO"
 
 msgid "US Markets"
 msgstr "Рынки США"
@@ -5783,10 +5789,10 @@ msgid "Union Budget session"
 msgstr "Сессия бюджета Индии"
 
 msgid "Unlock"
-msgstr ""
+msgstr "Unlock"
 
 msgid "Unpair / Revoke Peer"
-msgstr ""
+msgstr "Unpair / Revoke Peer"
 
 msgid "Unrealized"
 msgstr "Нереализовано"
@@ -5838,7 +5844,7 @@ msgid "Updates that don't get stuck"
 msgstr "Обновления, которые не зависают"
 
 msgid "Upgraded drawing tools"
-msgstr ""
+msgstr "Upgraded drawing tools"
 
 msgid "Upper"
 msgstr "Верхняя"
@@ -5930,19 +5936,19 @@ msgid "Using {0}."
 msgstr "Используется {0}."
 
 msgid "VI +"
-msgstr ""
+msgstr "VI +"
 
 msgid "VI -"
-msgstr ""
+msgstr "VI -"
 
 msgid "VWAP"
-msgstr ""
+msgstr "VWAP"
 
 msgid "VWAP Settings"
 msgstr "Настройки VWAP"
 
 msgid "VWMA"
-msgstr ""
+msgstr "VWMA"
 
 msgid "Valuation"
 msgstr "Оценка"
@@ -5981,7 +5987,7 @@ msgid "Visible Average Price"
 msgstr "Видимая средняя цена"
 
 msgid "Visual order"
-msgstr ""
+msgstr "Visual order"
 
 msgid "Vol {0}"
 msgstr "Объём {0}"
@@ -6017,7 +6023,7 @@ msgid "Vortex Indicator"
 msgstr "Индикатор Вортекс"
 
 msgid "WMA"
-msgstr ""
+msgstr "WMA"
 
 msgid "WMA Length"
 msgstr "Длина WMA"
@@ -6158,7 +6164,7 @@ msgid "Wrote {0}"
 msgstr "Записано: {0}"
 
 msgid "Xetra"
-msgstr ""
+msgstr "Xetra"
 
 msgid "YTD"
 msgstr "С нач. года"
@@ -6324,16 +6330,16 @@ msgid "high"
 msgstr "максимум"
 
 msgid "hl2"
-msgstr ""
+msgstr "hl2"
 
 msgid "hlc3"
-msgstr ""
+msgstr "hlc3"
 
 msgid "hlcc4"
-msgstr ""
+msgstr "hlcc4"
 
 msgid "https://…"
-msgstr ""
+msgstr "https://…"
 
 msgid "in use"
 msgstr "используется"
@@ -6354,13 +6360,13 @@ msgid "macOS asks once. If Opentern isn't allowed, turn it on here, then try aga
 msgstr "macOS спрашивает один раз. Если Opentern не разрешён, включите его здесь и попробуйте снова."
 
 msgid "ohlc4"
-msgstr ""
+msgstr "ohlc4"
 
 msgid "open"
 msgstr "открытие"
 
 msgid "price, bar"
-msgstr ""
+msgstr "price, bar"
 
 msgid "sell"
 msgstr "продажа"
@@ -6418,7 +6424,7 @@ msgid "{0}  insert"
 msgstr "{0}  вставить"
 
 msgid "{0} ({1}% opacity)"
-msgstr ""
+msgstr "{0} ({1}% opacity)"
 
 msgid "{0} ({1})\n{bars} bars, {time}"
 msgstr "{0} ({1})\nбаров: {bars}, {time}"
@@ -6460,10 +6466,10 @@ msgid "{0} days"
 msgstr "{0} дн."
 
 msgid "{0} decimals"
-msgstr ""
+msgstr "{0} decimals"
 
 msgid "{0} drawings selected"
-msgstr ""
+msgstr "{0} drawings selected"
 
 msgid "{0} h {1} min"
 msgstr "{0} ч {1} мин"
@@ -6565,7 +6571,7 @@ msgid "{0}m ago"
 msgstr "{0} мин назад"
 
 msgid "{0}px"
-msgstr ""
+msgstr "{0}px"
 
 msgid "{0}{plus} mo"
 msgstr "{0}{plus} мес."
@@ -6726,4 +6732,4 @@ msgid "{w} windows × {p} runs on the chart's {n} bars."
 msgstr "Окон: {w} × прогонов: {p}, баров на графике: {n}."
 
 msgid "{w}px"
-msgstr ""
+msgstr "{w}px"

@@ -536,6 +536,9 @@ msgstr ""
 msgid "Australia Day"
 msgstr ""
 
+msgid "Authenticated alert sync pairing"
+msgstr ""
+
 msgid "Authentication failed or incompatible version."
 msgstr ""
 
@@ -4779,6 +4782,9 @@ msgid "Secret key"
 msgstr ""
 
 msgid "Secure credential transfer"
+msgstr ""
+
+msgid "Secure mutual handshake with HMAC-SHA256 verification and MagicDNS resolution."
 msgstr ""
 
 msgid "See the symbol, alert price, and crossing direction right in the notification."
