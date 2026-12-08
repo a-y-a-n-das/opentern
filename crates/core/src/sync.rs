@@ -5,7 +5,7 @@ use chacha20poly1305::{ChaCha20Poly1305, Key, Nonce};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
-use std::net::{IpAddr, TcpStream};
+use std::net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs};
 use std::time::Duration;
 
 pub const PORT: u16 = 47812;
@@ -65,6 +65,25 @@ pub fn is_tailscale_ip(ip: IpAddr) -> bool {
         }
         IpAddr::V6(a) => a.is_loopback() || a.segments()[0] & 0xff00 == 0xfd00,
     }
+}
+
+pub fn resolve_peer_addr(addr_str: &str) -> std::io::Result<SocketAddr> {
+    let target = if addr_str.contains(':') {
+        addr_str.to_string()
+    } else {
+        format!("{}:{}", addr_str, PORT)
+    };
+    let resolved = target
+        .to_socket_addrs()?
+        .next()
+        .ok_or_else(|| std::io::Error::new(std::io::ErrorKind::NotFound, "could not resolve peer address"))?;
+    if !is_tailscale_ip(resolved.ip()) {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "address is not on the Tailscale network",
+        ));
+    }
+    Ok(resolved)
 }
 
 fn subkey(key: &[u8], label: &[u8]) -> ChaCha20Poly1305 {
@@ -146,5 +165,72 @@ impl Channel {
             .map_err(|e| std::io::Error::new(std::io::ErrorKind::PermissionDenied, e.to_string()))?;
 
         serde_json::from_slice(&plain).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
+    }
+}
+
+pub fn perform_handshake(
+    channel: &mut Channel,
+    role: &str,
+    peer_name: &str,
+    secret_key: &[u8],
+    is_initiator: bool,
+) -> std::io::Result<bool> {
+    if is_initiator {
+        channel.send(&SyncMessage::Hello {
+            role: role.into(),
+            peer_name: peer_name.into(),
+            version: 1,
+        })?;
+        let resp = channel.recv()?;
+        match resp {
+            SyncMessage::Hello { version, .. } if version == 1 => {
+                let mut h = Sha256::new();
+                h.update(b"opentern-auth-challenge");
+                h.update(secret_key);
+                let proof = h.finalize().to_vec();
+                channel.send(&SyncMessage::Auth { proof })?;
+                let ack = channel.recv()?;
+                match ack {
+                    SyncMessage::Ack { status } if status == "ok" => Ok(true),
+                    _ => Ok(false),
+                }
+            }
+            _ => Ok(false),
+        }
+    } else {
+        let msg = channel.recv()?;
+        match msg {
+            SyncMessage::Hello { version, .. } if version == 1 => {
+                channel.send(&SyncMessage::Hello {
+                    role: role.into(),
+                    peer_name: peer_name.into(),
+                    version: 1,
+                })?;
+                let auth_msg = channel.recv()?;
+                match auth_msg {
+                    SyncMessage::Auth { proof } => {
+                        let mut h = Sha256::new();
+                        h.update(b"opentern-auth-challenge");
+                        h.update(secret_key);
+                        let expected = h.finalize().to_vec();
+                        if proof == expected {
+                            channel.send(&SyncMessage::Ack { status: "ok".into() })?;
+                            Ok(true)
+                        } else {
+                            channel.send(&SyncMessage::Ack { status: "auth_failed".into() })?;
+                            Ok(false)
+                        }
+                    }
+                    _ => {
+                        channel.send(&SyncMessage::Ack { status: "auth_failed".into() })?;
+                        Ok(false)
+                    }
+                }
+            }
+            _ => {
+                channel.send(&SyncMessage::Ack { status: "incompatible".into() })?;
+                Ok(false)
+            }
+        }
     }
 }

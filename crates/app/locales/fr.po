@@ -536,6 +536,9 @@ msgstr "août"
 msgid "Australia Day"
 msgstr "Australia Day"
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr "Auto"
 
@@ -1205,6 +1208,9 @@ msgstr "Indices comparés"
 msgid "Compared with"
 msgstr "Comparé à"
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr "Connexion coupée, nouvelle tentative"
 
@@ -1867,6 +1873,9 @@ msgstr "Saisir l'adresse"
 msgid "Enter both the stop and the limit price."
 msgstr "Saisissez le prix stop et le prix limite."
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr "Saisissez l'écart entre le stop et le prix."
@@ -1876,9 +1885,6 @@ msgstr "Saisissez l'ID de chat Telegram qui recevra les alertes."
 
 msgid "Enter the code from your other device"
 msgstr "Saisissez le code de votre autre appareil"
-
-msgid "Enter the host Tailscale address."
-msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "Saisissez ce code sur votre autre appareil"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "Trading fictif"
 
@@ -5224,6 +5233,9 @@ msgstr "Paramètres de la stratégie : capital, taille d'ordre, commission, glis
 
 msgid "Style"
 msgstr "Style"
+
+msgid "Successfully paired and authenticated!"
+msgstr ""
 
 msgid "Summer Bank Holiday"
 msgstr "Summer Bank Holiday"

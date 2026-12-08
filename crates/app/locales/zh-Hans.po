@@ -536,6 +536,9 @@ msgstr "八月"
 msgid "Australia Day"
 msgstr "澳大利亚国庆日"
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr "自动"
 
@@ -1205,6 +1208,9 @@ msgstr "已对比指数"
 msgid "Compared with"
 msgstr "对比对象"
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr "连接已中断，正在重试"
 
@@ -1867,6 +1873,9 @@ msgstr "输入地址"
 msgid "Enter both the stop and the limit price."
 msgstr "请输入止损价和限价。"
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr "请输入跟踪止损与价格的距离。"
@@ -1876,9 +1885,6 @@ msgstr "请输入接收警报的 Telegram 聊天 ID。"
 
 msgid "Enter the code from your other device"
 msgstr "输入另一台设备上的代码"
-
-msgid "Enter the host Tailscale address."
-msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "在另一台设备上输入此代码"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "模拟交易"
 
@@ -5224,6 +5233,9 @@ msgstr "策略设置：资金、订单规模、手续费、滑点和保证金"
 
 msgid "Style"
 msgstr "样式"
+
+msgid "Successfully paired and authenticated!"
+msgstr ""
 
 msgid "Summer Bank Holiday"
 msgstr "夏季银行假日"

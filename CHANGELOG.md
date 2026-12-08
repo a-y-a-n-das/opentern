@@ -3,7 +3,7 @@
 ## 0.4.9 (2026-12-08)
 
 ### Added
-- **Persistent headless host daemon.** `--host` mode keeps running continuously even with zero initial alerts, ready to accept client connections and sync shared alerts on headless ARM servers.
+- **Robust bidirectional alert sync over Tailscale.** Mutual authenticated handshake with HMAC-SHA256 proof validation, Tailscale IP and MagicDNS hostname resolution (`resolve_peer_addr`), non-blocking async UI pairing, dynamic background worker activation without app restarts, and persistent headless host daemon support.
 
 ## 0.4.8 (2026-12-08)
 

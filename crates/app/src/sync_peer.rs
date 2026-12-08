@@ -1,7 +1,7 @@
 //! Background sync server for host and sync client loop.
 
 use opentern_core::Store;
-use opentern_core::sync::{Channel, SyncMessage, PORT, is_tailscale_ip};
+use opentern_core::sync::{Channel, SyncMessage, PORT, is_tailscale_ip, perform_handshake};
 use std::net::TcpListener;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -53,47 +53,45 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
             if pairing.role != "client" || pairing.tailscale_addr.is_empty() {
                 continue;
             }
-            let addr = if pairing.tailscale_addr.contains(':') {
-                pairing.tailscale_addr.clone()
-            } else {
-                format!("{}:{}", pairing.tailscale_addr, PORT)
+            let resolved_addr = match opentern_core::sync::resolve_peer_addr(&pairing.tailscale_addr) {
+                Ok(a) => a,
+                Err(_) => continue,
             };
-            let Ok(stream) = std::net::TcpStream::connect_timeout(
-                &addr.parse().unwrap_or_else(|_| std::net::SocketAddr::from(([127, 0, 0, 1], PORT))),
-                Duration::from_secs(2),
-            ) else {
+            let Ok(stream) = std::net::TcpStream::connect_timeout(&resolved_addr, Duration::from_secs(2)) else {
                 continue;
             };
             if let Ok(mut channel) = Channel::new(stream, &pairing.secret_key, true) {
-                let alerts = store.alerts();
-                let alert_jsons: Vec<String> = alerts.into_iter().map(|(_, j)| j).collect();
-                if !alert_jsons.is_empty() {
-                    if channel.send(&SyncMessage::PushAlerts { alerts: alert_jsons }).is_ok() {
-                        if let Ok(SyncMessage::Ack { status }) = channel.recv() {
-                            if status == "ok" {
-                                println!("Opentern Client: successfully pushed alerts to host.");
+                if perform_handshake(&mut channel, "client", &pairing.peer_name, &pairing.secret_key, true).unwrap_or(false) {
+                    let alerts = store.alerts();
+                    let alert_jsons: Vec<String> = alerts.into_iter().map(|(_, j)| j).collect();
+                    if !alert_jsons.is_empty() {
+                        if channel.send(&SyncMessage::PushAlerts { alerts: alert_jsons }).is_ok() {
+                            if let Ok(SyncMessage::Ack { status }) = channel.recv() {
+                                if status == "ok" {
+                                    println!("Opentern Client: successfully pushed alerts to host.");
+                                }
                             }
                         }
                     }
-                }
-                if channel.send(&SyncMessage::PullRequest { last_revision: 0 }).is_ok() {
-                    if let Ok(SyncMessage::SyncResponse { alerts, .. }) = channel.recv() {
-                        for json in alerts {
-                            if let Ok(a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&json) {
-                                let existing = store.alerts();
-                                let mut found = false;
-                                for (id, ex_json) in existing {
-                                    if let Ok(ex_a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&ex_json)
-                                        && ex_a.uuid == a.uuid
-                                    {
-                                        found = true;
-                                        if a.revision >= ex_a.revision {
-                                            let _ = store.save_alert(id, &json);
+                    if channel.send(&SyncMessage::PullRequest { last_revision: 0 }).is_ok() {
+                        if let Ok(SyncMessage::SyncResponse { alerts, .. }) = channel.recv() {
+                            for json in alerts {
+                                if let Ok(a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&json) {
+                                    let existing = store.alerts();
+                                    let mut found = false;
+                                    for (id, ex_json) in existing {
+                                        if let Ok(ex_a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&ex_json)
+                                            && ex_a.uuid == a.uuid
+                                        {
+                                            found = true;
+                                            if a.revision >= ex_a.revision {
+                                                let _ = store.save_alert(id, &json);
+                                            }
                                         }
                                     }
-                                }
-                                if !found {
-                                    let _ = store.save_alert(0, &json);
+                                    if !found {
+                                        let _ = store.save_alert(0, &json);
+                                    }
                                 }
                             }
                         }
@@ -105,6 +103,10 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
 }
 
 fn host_session(store: &mut Store, channel: &mut Channel) {
+    let secret = store.pairing().ok().flatten().map(|p| p.secret_key).unwrap_or_default();
+    if !perform_handshake(channel, "host", &opentern_core::handoff::device_name(), &secret, false).unwrap_or(false) {
+        return;
+    }
     while let Ok(msg) = channel.recv() {
         match msg {
             SyncMessage::Hello { .. } => {

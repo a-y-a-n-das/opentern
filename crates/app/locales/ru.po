@@ -536,6 +536,9 @@ msgstr "август"
 msgid "Australia Day"
 msgstr "День Австралии"
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr "Авто"
 
@@ -1205,6 +1208,9 @@ msgstr "Индексы сравнены"
 msgid "Compared with"
 msgstr "В сравнении с"
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr "Соединение прервалось, повторная попытка"
 
@@ -1867,6 +1873,9 @@ msgstr "Ввести адрес"
 msgid "Enter both the stop and the limit price."
 msgstr "Введите стоп- и лимитную цену."
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr "Введите, насколько стоп отстаёт от цены."
@@ -1876,9 +1885,6 @@ msgstr "Введите ID чата Telegram для отправки оповещ
 
 msgid "Enter the code from your other device"
 msgstr "Введите код с другого устройства"
-
-msgid "Enter the host Tailscale address."
-msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "Введите этот код на другом устройстве"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "Демоторговля"
 
@@ -5224,6 +5233,9 @@ msgstr "Настройки стратегии: капитал, размер за
 
 msgid "Style"
 msgstr "Стиль"
+
+msgid "Successfully paired and authenticated!"
+msgstr ""
 
 msgid "Summer Bank Holiday"
 msgstr "Летний банковский выходной"

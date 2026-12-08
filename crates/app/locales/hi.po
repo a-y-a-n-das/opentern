@@ -536,6 +536,9 @@ msgstr "अगस्त"
 msgid "Australia Day"
 msgstr "ऑस्ट्रेलिया दिवस"
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr "ऑटो"
 
@@ -1205,6 +1208,9 @@ msgstr "सूचकांकों की तुलना की"
 msgid "Compared with"
 msgstr "इससे तुलना"
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr "कनेक्शन टूट गया, फिर से कोशिश हो रही है"
 
@@ -1867,6 +1873,9 @@ msgstr "पता डालें"
 msgid "Enter both the stop and the limit price."
 msgstr "स्टॉप और लिमिट दोनों भाव डालें।"
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr "डालें कि स्टॉप भाव से कितना पीछे रहे।"
@@ -1876,9 +1885,6 @@ msgstr "Telegram चैट आईडी डालें जहाँ अलर�
 
 msgid "Enter the code from your other device"
 msgstr "दूसरे डिवाइस का कोड डालें"
-
-msgid "Enter the host Tailscale address."
-msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "यह कोड दूसरे डिवाइस पर डालें"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "पेपर ट्रेडिंग"
 
@@ -5224,6 +5233,9 @@ msgstr "स्ट्रैटेजी सेटिंग्स: पूँजी
 
 msgid "Style"
 msgstr "शैली"
+
+msgid "Successfully paired and authenticated!"
+msgstr ""
 
 msgid "Summer Bank Holiday"
 msgstr "ग्रीष्म बैंक अवकाश"

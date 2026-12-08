@@ -536,6 +536,9 @@ msgstr "8月"
 msgid "Australia Day"
 msgstr "オーストラリア・デー"
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr "自動"
 
@@ -1205,6 +1208,9 @@ msgstr "指数を比較しました"
 msgid "Compared with"
 msgstr "比較対象"
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr "接続が切れました。もう一度試しています"
 
@@ -1867,6 +1873,9 @@ msgstr "アドレスを入力"
 msgid "Enter both the stop and the limit price."
 msgstr "逆指値と指値の両方を入力してください。"
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr "ストップが価格を追う幅を入力してください。"
@@ -1876,9 +1885,6 @@ msgstr "アラートの送信先のTelegramチャットIDを入力してくだ�
 
 msgid "Enter the code from your other device"
 msgstr "もう一方のデバイスのコードを入力"
-
-msgid "Enter the host Tailscale address."
-msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "もう一方のデバイスでこのコードを入力"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "デモ取引"
 
@@ -5224,6 +5233,9 @@ msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリ�
 
 msgid "Style"
 msgstr "スタイル"
+
+msgid "Successfully paired and authenticated!"
+msgstr ""
 
 msgid "Summer Bank Holiday"
 msgstr "夏の銀行休業日"

@@ -536,6 +536,9 @@ msgstr "augusti"
 msgid "Australia Day"
 msgstr "Australiens nationaldag"
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr "Auto"
 
@@ -1205,6 +1208,9 @@ msgstr "Jämförde indexen"
 msgid "Compared with"
 msgstr "Jämfört med"
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr "Anslutningen bröts, försöker igen"
 
@@ -1867,6 +1873,9 @@ msgstr "Ange adress"
 msgid "Enter both the stop and the limit price."
 msgstr "Ange både stopp- och limitpris."
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr "Ange hur långt efter priset stoppen följer."
@@ -1876,9 +1885,6 @@ msgstr "Ange det Telegram-chatt-id som larmen ska skickas till."
 
 msgid "Enter the code from your other device"
 msgstr "Ange koden från din andra enhet"
-
-msgid "Enter the host Tailscale address."
-msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "Ange den här koden på din andra enhet"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "Övningshandel"
 
@@ -5224,6 +5233,9 @@ msgstr "Strategiinställningar: kapital, orderstorlek, courtage, glidning och ma
 
 msgid "Style"
 msgstr "Stil"
+
+msgid "Successfully paired and authenticated!"
+msgstr ""
 
 msgid "Summer Bank Holiday"
 msgstr "Brittisk sommarhelgdag"

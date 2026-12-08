@@ -536,6 +536,9 @@ msgstr ""
 msgid "Australia Day"
 msgstr ""
 
+msgid "Authentication failed or incompatible version."
+msgstr ""
+
 msgid "Auto"
 msgstr ""
 
@@ -1205,6 +1208,9 @@ msgstr ""
 msgid "Compared with"
 msgstr ""
 
+msgid "Connecting and authenticating securely..."
+msgstr ""
+
 msgid "Connection dropped, trying again"
 msgstr ""
 
@@ -1867,6 +1873,9 @@ msgstr ""
 msgid "Enter both the stop and the limit price."
 msgstr ""
 
+msgid "Enter host address and pairing code."
+msgstr ""
+
 #, message
 msgid "Enter how far the stop trails the price."
 msgstr ""
@@ -1875,9 +1884,6 @@ msgid "Enter the Telegram chat id to send alerts to."
 msgstr ""
 
 msgid "Enter the code from your other device"
-msgstr ""
-
-msgid "Enter the host Tailscale address."
 msgstr ""
 
 msgid "Enter this code on your other device"
@@ -3879,6 +3885,9 @@ msgstr ""
 msgid "Pairing Code / Secret:"
 msgstr ""
 
+msgid "Pairing code cannot be empty."
+msgstr ""
+
 msgid "Paper Trading"
 msgstr ""
 
@@ -5223,6 +5232,9 @@ msgid "Strategy settings: capital, order size, commission, slippage and margin"
 msgstr ""
 
 msgid "Style"
+msgstr ""
+
+msgid "Successfully paired and authenticated!"
 msgstr ""
 
 msgid "Summer Bank Holiday"
