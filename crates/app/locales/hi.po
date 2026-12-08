@@ -357,6 +357,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "प्राइस स्केल से अलर्ट या रेखा"
 
+msgid "Alert sync"
+msgstr ""
+
 msgid "Alerts"
 msgstr "अलर्ट"
 
@@ -414,6 +417,9 @@ msgid "Also used by {0}"
 msgstr "{0} भी इसका उपयोग करता है"
 
 msgid "Always show stats"
+msgstr ""
+
+msgid "Always-On Host"
 msgstr ""
 
 msgid "Americas"
@@ -703,6 +709,9 @@ msgstr "बीटा"
 
 msgid "Bid"
 msgstr "बिड"
+
+msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgstr ""
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1098,6 +1107,9 @@ msgstr "जहाँ से शुरू करना हो उस बार �
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "उस कीमत पर अलर्ट या क्षैतिज रेखा जोड़ने के लिए प्राइस स्केल के पास + पर क्लिक करें।"
 
+msgid "Client"
+msgstr ""
+
 msgid "Clone"
 msgstr ""
 
@@ -1232,6 +1244,9 @@ msgstr "कॉपॉक कर्व"
 
 msgid "Copy"
 msgstr "कॉपी करें"
+
+msgid "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
+msgstr ""
 
 msgid "Copy image"
 msgstr "चित्र कॉपी करें"
@@ -1579,6 +1594,9 @@ msgstr "गहराई"
 msgid "Depth of market"
 msgstr "बाज़ार की गहराई"
 
+msgid "Designate as Host"
+msgstr ""
+
 msgid "Detrended Price Oscillator"
 msgstr "डीट्रेंडेड प्राइस ऑसिलेटर"
 
@@ -1855,6 +1873,9 @@ msgstr "Telegram चैट आईडी डालें जहाँ अलर�
 
 msgid "Enter the code from your other device"
 msgstr "दूसरे डिवाइस का कोड डालें"
+
+msgid "Enter the host Tailscale address."
+msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "यह कोड दूसरे डिवाइस पर डालें"
@@ -2291,6 +2312,9 @@ msgstr "क्षैतिज टूलबार"
 
 msgid "Horz grid lines"
 msgstr "क्षैतिज ग्रिड"
+
+msgid "Host Tailscale IP / MagicDNS:"
+msgstr ""
 
 msgid "Hotlists"
 msgstr "हॉटलिस्ट"
@@ -3834,6 +3858,15 @@ msgstr ""
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "उलटी गिनती के अंत में लॉन्ग और शॉर्ट के बीच भुगतान। धनात्मक: लॉन्ग शॉर्ट को देते हैं।"
 
+msgid "Pair as Client"
+msgstr ""
+
+msgid "Pair with Host or Become Host"
+msgstr ""
+
+msgid "Pairing Code / Secret:"
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "पेपर ट्रेडिंग"
 
@@ -3902,6 +3935,9 @@ msgstr "अलर्ट रोकें"
 
 msgid "Peace Memorial Day"
 msgstr "शांति स्मृति दिवस"
+
+msgid "Peer:"
+msgstr ""
 
 msgid "Per contract"
 msgstr "प्रति कॉन्ट्रैक्ट"
@@ -4485,6 +4521,9 @@ msgstr ""
 msgid "Risk/performance ratios"
 msgstr "जोखिम/प्रदर्शन अनुपात"
 
+msgid "Role:"
+msgstr ""
+
 msgid "Ruin at drawdown"
 msgstr "इस ड्रॉडाउन पर बर्बादी"
 
@@ -4706,14 +4745,14 @@ msgstr "वेब पर खोजा: {0}"
 msgid "Seasonality"
 msgstr "मौसमी रुझान"
 
-msgid "See the symbol, alert price, and crossing direction right in the notification."
-msgstr "सूचना में सिंबल, अलर्ट का मूल्य और क्रॉस होने की दिशा देखें।"
-
 msgid "Seconds"
 msgstr "सेकंड"
 
 msgid "Secret key"
 msgstr "गुप्त कुंजी"
+
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "सूचना में सिंबल, अलर्ट का मूल्य और क्रॉस होने की दिशा देखें।"
 
 msgid "Select all"
 msgstr "सभी चुनें"
@@ -5248,6 +5287,9 @@ msgstr "तालिका"
 msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
 msgstr ""
 
+msgid "Tailscale Address:"
+msgstr ""
+
 msgid "Taipei"
 msgstr "ताइपे"
 
@@ -5705,6 +5747,9 @@ msgid "Union Budget session"
 msgstr "केंद्रीय बजट सत्र"
 
 msgid "Unlock"
+msgstr ""
+
+msgid "Unpair / Revoke Peer"
 msgstr ""
 
 msgid "Unrealized"

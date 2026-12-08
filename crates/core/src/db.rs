@@ -68,6 +68,25 @@ pub(crate) const MIGRATIONS: &[&str] = &[
     );
     CREATE INDEX alert_log_time ON alert_log (time);
     "#,
+    // v5: alert sync pairing and sync queue.
+    r#"
+    CREATE TABLE pairing (
+        id INTEGER PRIMARY KEY,
+        role TEXT NOT NULL,
+        peer_name TEXT NOT NULL,
+        tailscale_addr TEXT NOT NULL,
+        secret_key BLOB NOT NULL,
+        paired_at INTEGER NOT NULL,
+        settings_transferred INTEGER NOT NULL
+    );
+    CREATE TABLE alert_sync_queue (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        action TEXT NOT NULL,
+        payload TEXT NOT NULL,
+        status TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+    );
+    "#,
 ];
 
 pub fn open(dir: &Path) -> Result<Connection> {

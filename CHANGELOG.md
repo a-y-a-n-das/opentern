@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Production-ready bidirectional alert sync over Tailscale.** Pair two Opentern installations with a designated always-on host and client. Automatic background synchronization, single host evaluation, exactly-once notifications, robust encryption, and secure OS keychain credential transfer with consent.
+
 ## 0.4.6 (2026-12-07)
 
 Price alerts are easier to add and clearer in Telegram, with session indicators aligned across forex and crypto feeds.

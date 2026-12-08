@@ -170,6 +170,10 @@ fn trim(v: f64) -> String {
 #[serde(default)]
 pub struct Alert {
     pub id: i64,
+    pub uuid: String,
+    pub revision: u64,
+    pub shared: bool,
+    pub deleted: bool,
     pub name: String,
     /// Symbol id (`BINANCE:BTCUSDT`).
     pub symbol: String,
@@ -208,6 +212,10 @@ impl Default for Alert {
     fn default() -> Self {
         Alert {
             id: 0,
+            uuid: opentern_core::new_uuid(),
+            revision: 1,
+            shared: false,
+            deleted: false,
             name: String::new(),
             symbol: String::new(),
             tf: "1m".into(),

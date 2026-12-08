@@ -83,6 +83,7 @@ pub struct App {
     pub price_menu: Option<PriceMenu>,
     /// The Settings page, when open (it takes the chart area).
     pub settings: Option<crate::settings::SettingsPage>,
+    pub(crate) sync_settings_state: Option<crate::sync_ui::SyncSettings>,
     pub scripts: Vec<crate::scripting::ScriptRun>,
     /// Strategy runs and the Strategy Report's state.
     pub strategies: crate::strategy::Strategies,
@@ -290,6 +291,7 @@ impl App {
             chart_menu: None,
             price_menu: None,
             settings: None,
+            sync_settings_state: None,
             scripts: Vec::new(),
             strategies: Default::default(),
             paper,

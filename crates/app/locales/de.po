@@ -357,6 +357,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Alarm oder Linie von der Preisskala"
 
+msgid "Alert sync"
+msgstr ""
+
 msgid "Alerts"
 msgstr "Alarme"
 
@@ -414,6 +417,9 @@ msgid "Also used by {0}"
 msgstr "Auch belegt von {0}"
 
 msgid "Always show stats"
+msgstr ""
+
+msgid "Always-On Host"
 msgstr ""
 
 msgid "Americas"
@@ -703,6 +709,9 @@ msgstr "Beta"
 
 msgid "Bid"
 msgstr "Geld"
+
+msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgstr ""
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1098,6 +1107,9 @@ msgstr "Klicke auf einen Balken, um dort zu beginnen"
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "Klicke auf das + an der Preisskala, um bei diesem Preis einen Alarm oder eine horizontale Linie hinzuzufügen."
 
+msgid "Client"
+msgstr ""
+
 msgid "Clone"
 msgstr ""
 
@@ -1232,6 +1244,9 @@ msgstr "Coppock-Kurve"
 
 msgid "Copy"
 msgstr "Kopieren"
+
+msgid "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
+msgstr ""
 
 msgid "Copy image"
 msgstr "Bild kopieren"
@@ -1579,6 +1594,9 @@ msgstr "Tiefe"
 msgid "Depth of market"
 msgstr "Markttiefe"
 
+msgid "Designate as Host"
+msgstr ""
+
 msgid "Detrended Price Oscillator"
 msgstr "Detrended Price Oscillator"
 
@@ -1855,6 +1873,9 @@ msgstr "Gib die Telegram-Chat-ID ein, an die Alarme gehen sollen."
 
 msgid "Enter the code from your other device"
 msgstr "Gib den Code von deinem anderen Gerät ein"
+
+msgid "Enter the host Tailscale address."
+msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "Gib diesen Code auf deinem anderen Gerät ein"
@@ -2291,6 +2312,9 @@ msgstr "Horizontale Symbolleiste"
 
 msgid "Horz grid lines"
 msgstr "Horiz. Gitterlinien"
+
+msgid "Host Tailscale IP / MagicDNS:"
+msgstr ""
 
 msgid "Hotlists"
 msgstr "Hotlists"
@@ -3834,6 +3858,15 @@ msgstr ""
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Zwischen Longs und Shorts am Ende des Countdowns gezahlt. Positiv: Longs zahlen Shorts."
 
+msgid "Pair as Client"
+msgstr ""
+
+msgid "Pair with Host or Become Host"
+msgstr ""
+
+msgid "Pairing Code / Secret:"
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "Papierhandel"
 
@@ -3902,6 +3935,9 @@ msgstr "Alarme pausieren"
 
 msgid "Peace Memorial Day"
 msgstr "Friedensgedenktag"
+
+msgid "Peer:"
+msgstr ""
 
 msgid "Per contract"
 msgstr "Pro Kontrakt"
@@ -4485,6 +4521,9 @@ msgstr ""
 msgid "Risk/performance ratios"
 msgstr "Risiko-/Performance-Kennzahlen"
 
+msgid "Role:"
+msgstr ""
+
 msgid "Ruin at drawdown"
 msgstr "Ruin bei Drawdown"
 
@@ -4706,14 +4745,14 @@ msgstr "Im Web gesucht: {0}"
 msgid "Seasonality"
 msgstr "Saisonalität"
 
-msgid "See the symbol, alert price, and crossing direction right in the notification."
-msgstr "Die Benachrichtigung zeigt Symbol, Alarmkurs und Kreuzungsrichtung."
-
 msgid "Seconds"
 msgstr "Sekunden"
 
 msgid "Secret key"
 msgstr "Geheimer Schlüssel"
+
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "Die Benachrichtigung zeigt Symbol, Alarmkurs und Kreuzungsrichtung."
 
 msgid "Select all"
 msgstr "Alle auswählen"
@@ -5248,6 +5287,9 @@ msgstr "Tabelle"
 msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
 msgstr ""
 
+msgid "Tailscale Address:"
+msgstr ""
+
 msgid "Taipei"
 msgstr "Taipeh"
 
@@ -5705,6 +5747,9 @@ msgid "Union Budget session"
 msgstr "Sitzung zum Unionshaushalt"
 
 msgid "Unlock"
+msgstr ""
+
+msgid "Unpair / Revoke Peer"
 msgstr ""
 
 msgid "Unrealized"

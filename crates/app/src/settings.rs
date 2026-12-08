@@ -19,16 +19,18 @@ pub enum Cat {
     Providers,
     Shortcuts,
     Transfer,
+    AlertSync,
     About,
 }
 
 impl Cat {
-    pub const ALL: [Cat; 6] = [
+    pub const ALL: [Cat; 7] = [
         Cat::General,
         Cat::Chart,
         Cat::Providers,
         Cat::Shortcuts,
         Cat::Transfer,
+        Cat::AlertSync,
         Cat::About,
     ];
 
@@ -39,6 +41,7 @@ impl Cat {
             Cat::Providers => nt!("Data providers"),
             Cat::Shortcuts => nt!("Keyboard shortcuts"),
             Cat::Transfer => nt!("Export and import"),
+            Cat::AlertSync => nt!("Alert sync"),
             Cat::About => nt!("About"),
         }
     }
@@ -50,6 +53,7 @@ impl Cat {
             Cat::Providers => ph::DATABASE,
             Cat::Shortcuts => ph::KEYBOARD,
             Cat::Transfer => ph::ARROWS_LEFT_RIGHT,
+            Cat::AlertSync => ph::BELL,
             Cat::About => ph::INFO,
         }
     }
@@ -257,6 +261,7 @@ impl App {
                     .transfer
                     .get_or_insert_with(|| crate::transfer::Transfer::new(self))
                     .page(ui, self, t),
+                Cat::AlertSync => self.alert_sync_settings(ui, t),
                 Cat::About => self.about(ui, t),
             }
             ui.add_space(24.0);

@@ -314,6 +314,49 @@ impl Store {
         Ok(())
     }
 
+    /// Pairing configuration for alert sync.
+    pub fn pairing(&self) -> Result<Option<crate::sync::PairingConfig>> {
+        let mut q = self.conn.prepare(
+            "SELECT role, peer_name, tailscale_addr, secret_key, paired_at, settings_transferred FROM pairing LIMIT 1",
+        )?;
+        let res = q
+            .query_row([], |r| {
+                Ok(crate::sync::PairingConfig {
+                    role: r.get(0)?,
+                    peer_name: r.get(1)?,
+                    tailscale_addr: r.get(2)?,
+                    secret_key: r.get(3)?,
+                    paired_at: r.get(4)?,
+                    settings_transferred: r.get::<_, i64>(5)? != 0,
+                })
+            })
+            .optional()?;
+        Ok(res)
+    }
+
+    pub fn save_pairing(&mut self, cfg: &crate::sync::PairingConfig) -> Result<()> {
+        self.conn.execute("DELETE FROM pairing", [])?;
+        self.conn.execute(
+            "INSERT INTO pairing (role, peer_name, tailscale_addr, secret_key, paired_at, settings_transferred) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![
+                cfg.role,
+                cfg.peer_name,
+                cfg.tailscale_addr,
+                cfg.secret_key,
+                cfg.paired_at,
+                cfg.settings_transferred as i64
+            ],
+        )?;
+        self.version += 1;
+        Ok(())
+    }
+
+    pub fn clear_pairing(&mut self) -> Result<()> {
+        self.conn.execute("DELETE FROM pairing", [])?;
+        self.version += 1;
+        Ok(())
+    }
+
     /// A free-form setting the app owns (current layout, active watchlist).
     pub fn value(&self, key: &str) -> Option<String> {
         self.conn

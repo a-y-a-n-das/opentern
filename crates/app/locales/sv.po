@@ -357,6 +357,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr "Larm eller linje från prisskalan"
 
+msgid "Alert sync"
+msgstr ""
+
 msgid "Alerts"
 msgstr "Larm"
 
@@ -414,6 +417,9 @@ msgid "Also used by {0}"
 msgstr "Används också av {0}"
 
 msgid "Always show stats"
+msgstr ""
+
+msgid "Always-On Host"
 msgstr ""
 
 msgid "Americas"
@@ -703,6 +709,9 @@ msgstr "Beta"
 
 msgid "Bid"
 msgstr "Köp"
+
+msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgstr ""
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1098,6 +1107,9 @@ msgstr "Klicka på en stapel för att börja där"
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr "Klicka på + vid prisskalan för att lägga till ett larm eller en horisontell linje vid det priset."
 
+msgid "Client"
+msgstr ""
+
 msgid "Clone"
 msgstr ""
 
@@ -1232,6 +1244,9 @@ msgstr "Coppock-kurva"
 
 msgid "Copy"
 msgstr "Kopiera"
+
+msgid "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
+msgstr ""
 
 msgid "Copy image"
 msgstr "Kopiera bild"
@@ -1579,6 +1594,9 @@ msgstr "Djup"
 msgid "Depth of market"
 msgstr "Marknadsdjup"
 
+msgid "Designate as Host"
+msgstr ""
+
 msgid "Detrended Price Oscillator"
 msgstr "Trendrensad prisoscillator"
 
@@ -1855,6 +1873,9 @@ msgstr "Ange det Telegram-chatt-id som larmen ska skickas till."
 
 msgid "Enter the code from your other device"
 msgstr "Ange koden från din andra enhet"
+
+msgid "Enter the host Tailscale address."
+msgstr ""
 
 msgid "Enter this code on your other device"
 msgstr "Ange den här koden på din andra enhet"
@@ -2291,6 +2312,9 @@ msgstr "Horisontellt verktygsfält"
 
 msgid "Horz grid lines"
 msgstr "Horis. rutnät"
+
+msgid "Host Tailscale IP / MagicDNS:"
+msgstr ""
 
 msgid "Hotlists"
 msgstr "Topplistor"
@@ -3834,6 +3858,15 @@ msgstr ""
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr "Betalas mellan långa och korta när nedräkningen tar slut. Positivt: långa betalar korta."
 
+msgid "Pair as Client"
+msgstr ""
+
+msgid "Pair with Host or Become Host"
+msgstr ""
+
+msgid "Pairing Code / Secret:"
+msgstr ""
+
 msgid "Paper Trading"
 msgstr "Övningshandel"
 
@@ -3902,6 +3935,9 @@ msgstr "Pausa larm"
 
 msgid "Peace Memorial Day"
 msgstr "Fredens minnesdag"
+
+msgid "Peer:"
+msgstr ""
 
 msgid "Per contract"
 msgstr "Per kontrakt"
@@ -4485,6 +4521,9 @@ msgstr ""
 msgid "Risk/performance ratios"
 msgstr "Risk- och resultatmått"
 
+msgid "Role:"
+msgstr ""
+
 msgid "Ruin at drawdown"
 msgstr "Ruin vid nedgång"
 
@@ -4706,14 +4745,14 @@ msgstr "Sökte på webben: {0}"
 msgid "Seasonality"
 msgstr "Säsongsmönster"
 
-msgid "See the symbol, alert price, and crossing direction right in the notification."
-msgstr "Se symbolen, larmpriset och korsningsriktningen direkt i aviseringen."
-
 msgid "Seconds"
 msgstr "Sekunder"
 
 msgid "Secret key"
 msgstr "Hemlig nyckel"
+
+msgid "See the symbol, alert price, and crossing direction right in the notification."
+msgstr "Se symbolen, larmpriset och korsningsriktningen direkt i aviseringen."
 
 msgid "Select all"
 msgstr "Markera alla"
@@ -5248,6 +5287,9 @@ msgstr "Tabell"
 msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
 msgstr ""
 
+msgid "Tailscale Address:"
+msgstr ""
+
 msgid "Taipei"
 msgstr ""
 
@@ -5705,6 +5747,9 @@ msgid "Union Budget session"
 msgstr "Budgetsession"
 
 msgid "Unlock"
+msgstr ""
+
+msgid "Unpair / Revoke Peer"
 msgstr ""
 
 msgid "Unrealized"

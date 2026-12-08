@@ -60,6 +60,7 @@ mod side;
 mod snapshot;
 mod sources;
 mod strategy;
+mod sync_ui;
 mod sysfonts;
 mod theme;
 mod timezones;

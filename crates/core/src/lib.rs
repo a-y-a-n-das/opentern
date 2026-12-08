@@ -10,9 +10,24 @@ pub mod handoff;
 pub mod model;
 pub mod secrets;
 pub mod store;
+pub mod sync;
 pub mod transfer;
 pub mod update;
 mod venue_days;
+
+pub fn new_uuid() -> String {
+    let mut b = [0u8; 16];
+    if getrandom::fill(&mut b).is_err() {
+        let now = jiff::Timestamp::now().as_nanosecond();
+        b[..8].copy_from_slice(&now.to_le_bytes());
+    }
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    format!(
+        "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
+        b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12], b[13], b[14], b[15]
+    )
+}
 
 pub use model::*;
 pub use store::{Settings, Store};

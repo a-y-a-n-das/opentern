@@ -357,6 +357,9 @@ msgstr ""
 msgid "Alert or line from the price scale"
 msgstr ""
 
+msgid "Alert sync"
+msgstr ""
+
 msgid "Alerts"
 msgstr ""
 
@@ -414,6 +417,9 @@ msgid "Also used by {0}"
 msgstr ""
 
 msgid "Always show stats"
+msgstr ""
+
+msgid "Always-On Host"
 msgstr ""
 
 msgid "Americas"
@@ -702,6 +708,9 @@ msgid "Beta"
 msgstr ""
 
 msgid "Bid"
+msgstr ""
+
+msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
 msgstr ""
 
 #, message
@@ -1098,6 +1107,9 @@ msgstr ""
 msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
 msgstr ""
 
+msgid "Client"
+msgstr ""
+
 msgid "Clone"
 msgstr ""
 
@@ -1231,6 +1243,9 @@ msgid "Coppock Curve"
 msgstr ""
 
 msgid "Copy"
+msgstr ""
+
+msgid "Copy alert-runtime credentials (Telegram, API keys) to host with consent"
 msgstr ""
 
 msgid "Copy image"
@@ -1579,6 +1594,9 @@ msgstr ""
 msgid "Depth of market"
 msgstr ""
 
+msgid "Designate as Host"
+msgstr ""
+
 msgid "Detrended Price Oscillator"
 msgstr ""
 
@@ -1854,6 +1872,9 @@ msgid "Enter the Telegram chat id to send alerts to."
 msgstr ""
 
 msgid "Enter the code from your other device"
+msgstr ""
+
+msgid "Enter the host Tailscale address."
 msgstr ""
 
 msgid "Enter this code on your other device"
@@ -2290,6 +2311,9 @@ msgid "Horizontal toolbar"
 msgstr ""
 
 msgid "Horz grid lines"
+msgstr ""
+
+msgid "Host Tailscale IP / MagicDNS:"
 msgstr ""
 
 msgid "Hotlists"
@@ -3834,6 +3858,15 @@ msgstr ""
 msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
 msgstr ""
 
+msgid "Pair as Client"
+msgstr ""
+
+msgid "Pair with Host or Become Host"
+msgstr ""
+
+msgid "Pairing Code / Secret:"
+msgstr ""
+
 msgid "Paper Trading"
 msgstr ""
 
@@ -3901,6 +3934,9 @@ msgid "Pause alerts"
 msgstr ""
 
 msgid "Peace Memorial Day"
+msgstr ""
+
+msgid "Peer:"
 msgstr ""
 
 msgid "Per contract"
@@ -4485,6 +4521,9 @@ msgstr ""
 msgid "Risk/performance ratios"
 msgstr ""
 
+msgid "Role:"
+msgstr ""
+
 msgid "Ruin at drawdown"
 msgstr ""
 
@@ -4706,13 +4745,13 @@ msgstr ""
 msgid "Seasonality"
 msgstr ""
 
-msgid "See the symbol, alert price, and crossing direction right in the notification."
-msgstr ""
-
 msgid "Seconds"
 msgstr ""
 
 msgid "Secret key"
+msgstr ""
+
+msgid "See the symbol, alert price, and crossing direction right in the notification."
 msgstr ""
 
 msgid "Select all"
@@ -5248,6 +5287,9 @@ msgstr ""
 msgid "Tag a symbol from its row menu, then use the matching color tab to see all assets with that tag across your watchlists."
 msgstr ""
 
+msgid "Tailscale Address:"
+msgstr ""
+
 msgid "Taipei"
 msgstr ""
 
@@ -5705,6 +5747,9 @@ msgid "Union Budget session"
 msgstr ""
 
 msgid "Unlock"
+msgstr ""
+
+msgid "Unpair / Revoke Peer"
 msgstr ""
 
 msgid "Unrealized"

@@ -70,3 +70,5 @@ Moved out of `CLAUDE.md` (Nov 2026) to keep the briefing short. Keep it current:
   module is in `git stash` ("shelved: trade journal"); its glue (tab, App
   field, `Snap::Journal`, notes' trade link) was removed. Don't bring it
   back unless asked.
+- **Alert Sync over Tailscale** (December 2026): bidirectional synchronization between a designated always-on alert host and a client installation. Uses Tailscale private network path (`100.64.0.0/10` and MagicDNS), authenticated encrypted sessions (ChaCha20-Poly1305 over TCP port 47812), durable sync queues, revisions and tombstones for conflict-free reconciliation, single-evaluator host architecture ensuring exactly-once notifications, and explicit consent for secure OS keychain credential transfer.
+
