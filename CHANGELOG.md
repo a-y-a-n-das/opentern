@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.9 (2026-12-08)
+
+### Added
+- **Persistent headless host daemon.** `--host` mode keeps running continuously even with zero initial alerts, ready to accept client connections and sync shared alerts on headless ARM servers.
+
 ## 0.4.8 (2026-12-08)
 
 ### Added

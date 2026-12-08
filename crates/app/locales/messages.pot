@@ -2238,6 +2238,9 @@ msgstr ""
 msgid "Headless host CLI for servers"
 msgstr ""
 
+msgid "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
+msgstr ""
+
 msgid "Heatmap"
 msgstr ""
 
@@ -3985,6 +3988,9 @@ msgid "Performance"
 msgstr ""
 
 msgid "Periods"
+msgstr ""
+
+msgid "Persistent headless host mode"
 msgstr ""
 
 #, message

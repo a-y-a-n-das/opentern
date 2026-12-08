@@ -134,15 +134,18 @@ pub fn run(dir: PathBuf, demo: bool) -> i32 {
         return 0;
     }
     crate::i18n::set(crate::i18n::Lang::saved(&store));
+    let pairing = store.pairing().ok().flatten();
+    let is_host = pairing.is_some_and(|p| p.role == "host");
+    let cancel_sync = Arc::new(AtomicBool::new(false));
+    if is_host {
+        crate::sync_peer::start_host_sync(dir.clone(), cancel_sync.clone());
+        println!("Opentern alert host running, listening on Tailscale port 47812.");
+    }
     let scripts = crate::settings::Folders::load(&store)
         .scripts
         .unwrap_or_else(|| dir.join("scripts"));
     let mut alerts = Alerts::load(&store, scripts);
-    let cancel_sync = Arc::new(AtomicBool::new(false));
-    if store.pairing().ok().flatten().is_some_and(|p| p.role == "host") {
-        crate::sync_peer::start_host_sync(dir.clone(), cancel_sync.clone());
-    }
-    if !alerts.list.iter().any(|(a, _)| a.active) {
+    if !alerts.list.iter().any(|(a, _)| a.active) && !is_host {
         cancel_sync.store(true, Ordering::Relaxed);
         return 0;
     }

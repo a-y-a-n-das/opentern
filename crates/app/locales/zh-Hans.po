@@ -2238,6 +2238,9 @@ msgstr "韩文日"
 msgid "Headless host CLI for servers"
 msgstr ""
 
+msgid "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
+msgstr ""
+
 msgid "Heatmap"
 msgstr "热力图"
 
@@ -3986,6 +3989,9 @@ msgstr "表现"
 
 msgid "Periods"
 msgstr "周期数"
+
+msgid "Persistent headless host mode"
+msgstr ""
 
 #, message
 msgid "Pick at least one input to optimize."

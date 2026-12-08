@@ -2238,6 +2238,9 @@ msgstr "Jour du hangeul"
 msgid "Headless host CLI for servers"
 msgstr ""
 
+msgid "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
+msgstr ""
+
 msgid "Heatmap"
 msgstr "Carte thermique"
 
@@ -3986,6 +3989,9 @@ msgstr "Performance"
 
 msgid "Periods"
 msgstr "Périodes"
+
+msgid "Persistent headless host mode"
+msgstr ""
 
 #, message
 msgid "Pick at least one input to optimize."

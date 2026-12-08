@@ -33,6 +33,17 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.9",
+        items: &[
+            Item {
+                icon: ph::TERMINAL,
+                title: nt!("Persistent headless host mode"),
+                body: nt!("Headless host daemon runs continuously on servers, ready to sync alerts from clients."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.8",
         items: &[
             Item {

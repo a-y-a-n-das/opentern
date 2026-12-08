@@ -2238,6 +2238,9 @@ msgstr "Hanguldagen"
 msgid "Headless host CLI for servers"
 msgstr ""
 
+msgid "Headless host daemon runs continuously on servers, ready to sync alerts from clients."
+msgstr ""
+
 msgid "Heatmap"
 msgstr "Värmekarta"
 
@@ -3986,6 +3989,9 @@ msgstr "Utveckling"
 
 msgid "Periods"
 msgstr "Perioder"
+
+msgid "Persistent headless host mode"
+msgstr ""
 
 #, message
 msgid "Pick at least one input to optimize."
