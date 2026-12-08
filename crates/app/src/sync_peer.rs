@@ -44,6 +44,61 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
     });
 }
 
+pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
+    thread::spawn(move || {
+        while !cancel.load(Ordering::Relaxed) {
+            thread::sleep(Duration::from_secs(3));
+            let Ok(mut store) = Store::open(&dir) else { continue };
+            let Some(pairing) = store.pairing().ok().flatten() else { continue };
+            if pairing.role != "client" || pairing.tailscale_addr.is_empty() {
+                continue;
+            }
+            let addr = if pairing.tailscale_addr.contains(':') {
+                pairing.tailscale_addr.clone()
+            } else {
+                format!("{}:{}", pairing.tailscale_addr, PORT)
+            };
+            let Ok(stream) = std::net::TcpStream::connect_timeout(
+                &addr.parse().unwrap_or_else(|_| std::net::SocketAddr::from(([127, 0, 0, 1], PORT))),
+                Duration::from_secs(2),
+            ) else {
+                continue;
+            };
+            if let Ok(mut channel) = Channel::new(stream, &pairing.secret_key, true) {
+                let alerts = store.alerts();
+                let alert_jsons: Vec<String> = alerts.into_iter().map(|(_, j)| j).collect();
+                if !alert_jsons.is_empty() {
+                    let _ = channel.send(&SyncMessage::PushAlerts { alerts: alert_jsons });
+                    let _ = channel.recv();
+                }
+                if channel.send(&SyncMessage::PullRequest { last_revision: 0 }).is_ok() {
+                    if let Ok(SyncMessage::SyncResponse { alerts, .. }) = channel.recv() {
+                        for json in alerts {
+                            if let Ok(a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&json) {
+                                let existing = store.alerts();
+                                let mut found = false;
+                                for (id, ex_json) in existing {
+                                    if let Ok(ex_a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&ex_json)
+                                        && ex_a.uuid == a.uuid
+                                    {
+                                        found = true;
+                                        if a.revision >= ex_a.revision {
+                                            let _ = store.save_alert(id, &json);
+                                        }
+                                    }
+                                }
+                                if !found {
+                                    let _ = store.save_alert(0, &json);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
 fn host_session(store: &mut Store, channel: &mut Channel) {
     while let Ok(msg) = channel.recv() {
         match msg {
@@ -69,7 +124,9 @@ fn host_session(store: &mut Store, channel: &mut Channel) {
             SyncMessage::DeleteAlert { uuid, .. } => {
                 let alerts = store.alerts();
                 for (id, json) in alerts {
-                    if let Ok(a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&json) && a.uuid == uuid {
+                    if let Ok(a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&json)
+                        && a.uuid == uuid
+                    {
                         let _ = store.delete_alert(id);
                     }
                 }

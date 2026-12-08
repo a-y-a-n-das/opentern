@@ -213,6 +213,14 @@ impl App {
             demo,
             std::sync::Arc::new(move || wake_ctx.request_repaint()),
         );
+        if let Ok(Some(pairing)) = store.pairing() {
+            let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+            if pairing.role == "host" {
+                crate::sync_peer::start_host_sync(store.dir().to_path_buf(), cancel);
+            } else if pairing.role == "client" {
+                crate::sync_peer::start_client_sync(store.dir().to_path_buf(), cancel);
+            }
+        }
         let folders = crate::settings::Folders::load(&store);
         let logos = crate::logos::Logos::new(
             store.dir().join("logos"),
