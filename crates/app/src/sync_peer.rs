@@ -68,8 +68,13 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                 let alerts = store.alerts();
                 let alert_jsons: Vec<String> = alerts.into_iter().map(|(_, j)| j).collect();
                 if !alert_jsons.is_empty() {
-                    let _ = channel.send(&SyncMessage::PushAlerts { alerts: alert_jsons });
-                    let _ = channel.recv();
+                    if channel.send(&SyncMessage::PushAlerts { alerts: alert_jsons }).is_ok() {
+                        if let Ok(SyncMessage::Ack { status }) = channel.recv() {
+                            if status == "ok" {
+                                println!("Opentern Client: successfully pushed alerts to host.");
+                            }
+                        }
+                    }
                 }
                 if channel.send(&SyncMessage::PullRequest { last_revision: 0 }).is_ok() {
                     if let Ok(SyncMessage::SyncResponse { alerts, .. }) = channel.recv() {
@@ -111,6 +116,7 @@ fn host_session(store: &mut Store, channel: &mut Channel) {
                         a.revision += 1;
                         let updated_json = serde_json::to_string(&a).unwrap_or_default();
                         let _ = store.save_alert(a.id, &updated_json);
+                        println!("Opentern Host: successfully received and synced alert '{}' ({})", a.name, a.uuid);
                     }
                 }
                 let _ = channel.send(&SyncMessage::Ack { status: "ok".into() });
