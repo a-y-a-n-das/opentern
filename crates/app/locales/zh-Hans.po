@@ -2235,6 +2235,9 @@ msgstr ""
 msgid "Hangul Proclamation Day"
 msgstr "韩文日"
 
+msgid "Headless host CLI for servers"
+msgstr ""
+
 msgid "Heatmap"
 msgstr "热力图"
 
@@ -4541,6 +4544,9 @@ msgstr "运行 IBKR 的 Client Portal 网关并登录，然后使用 IBKR:AAPL �
 
 msgid "Run a command"
 msgstr "运行命令"
+
+msgid "Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."
+msgstr ""
 
 msgid "Run the Strategy Lab"
 msgstr "运行策略实验室"

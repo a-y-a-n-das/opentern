@@ -33,6 +33,17 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.8",
+        items: &[
+            Item {
+                icon: ph::TERMINAL,
+                title: nt!("Headless host CLI for servers"),
+                body: nt!("Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.7",
         items: &[
             Item {

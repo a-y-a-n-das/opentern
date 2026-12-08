@@ -2235,6 +2235,9 @@ msgstr ""
 msgid "Hangul Proclamation Day"
 msgstr "Hangul-Tag"
 
+msgid "Headless host CLI for servers"
+msgstr ""
+
 msgid "Heatmap"
 msgstr "Heatmap"
 
@@ -4541,6 +4544,9 @@ msgstr "Starte das Client-Portal-Gateway von IBKR und melde dich an; nutze dann 
 
 msgid "Run a command"
 msgstr "Einen Befehl ausführen"
+
+msgid "Run opentern --host on headless servers like ARM Ubuntu to start the background alert host instantly."
+msgstr ""
 
 msgid "Run the Strategy Lab"
 msgstr "Strategielabor ausführen"

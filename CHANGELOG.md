@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.8 (2026-12-08)
+
+### Added
+- **Headless host CLI options (`--host`, `--pairing-secret`).** Easily initialize and run Opentern as an always-on alert host on headless servers like ARM Ubuntu without needing a GUI.
+
 ## 0.4.7 (2026-12-08)
 
 ### Added
