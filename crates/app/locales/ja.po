@@ -710,6 +710,9 @@ msgstr "ベータ"
 msgid "Bid"
 msgstr "買気配"
 
+msgid "Bidirectional alert sync over Tailscale"
+msgstr ""
+
 msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
 msgstr ""
 
@@ -3773,6 +3776,9 @@ msgstr "始値"
 msgid "Optimize"
 msgstr "最適化"
 
+msgid "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
+msgstr ""
+
 msgid "Orange"
 msgstr "オレンジ"
 
@@ -4751,6 +4757,9 @@ msgstr "秒"
 msgid "Secret key"
 msgstr "シークレットキー"
 
+msgid "Secure credential transfer"
+msgstr ""
+
 msgid "See the symbol, alert price, and crossing direction right in the notification."
 msgstr "通知でシンボル、アラート価格、突破方向を確認できます。"
 
@@ -5265,6 +5274,9 @@ msgstr "銘柄の透かし"
 
 msgid "Symbols"
 msgstr "銘柄"
+
+msgid "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
+msgstr ""
 
 msgid "System ({0})"
 msgstr "システム ({0})"

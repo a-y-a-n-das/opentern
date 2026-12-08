@@ -33,6 +33,23 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.7",
+        items: &[
+            Item {
+                icon: ph::BELL,
+                title: nt!("Bidirectional alert sync over Tailscale"),
+                body: nt!("Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."),
+                image: None,
+            },
+            Item {
+                icon: ph::SHIELD_CHECK,
+                title: nt!("Secure credential transfer"),
+                body: nt!("Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.6",
         items: &[
             Item {

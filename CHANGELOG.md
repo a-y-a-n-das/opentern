@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.7 (2026-12-08)
 
 ### Added
 - **Production-ready bidirectional alert sync over Tailscale.** Pair two Opentern installations with a designated always-on host and client. Automatic background synchronization, single host evaluation, exactly-once notifications, robust encryption, and secure OS keychain credential transfer with consent.

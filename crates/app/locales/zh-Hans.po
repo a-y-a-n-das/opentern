@@ -710,6 +710,9 @@ msgstr "贝塔"
 msgid "Bid"
 msgstr "买价"
 
+msgid "Bidirectional alert sync over Tailscale"
+msgstr ""
+
 msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
 msgstr ""
 
@@ -3773,6 +3776,9 @@ msgstr "开盘"
 msgid "Optimize"
 msgstr "优化"
 
+msgid "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
+msgstr ""
+
 msgid "Orange"
 msgstr "橙色"
 
@@ -4751,6 +4757,9 @@ msgstr "秒"
 msgid "Secret key"
 msgstr "私密密钥"
 
+msgid "Secure credential transfer"
+msgstr ""
+
 msgid "See the symbol, alert price, and crossing direction right in the notification."
 msgstr "在通知中即可查看交易品种、提醒价格和穿越方向。"
 
@@ -5265,6 +5274,9 @@ msgstr "品种水印"
 
 msgid "Symbols"
 msgstr "品种"
+
+msgid "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
+msgstr ""
 
 msgid "System ({0})"
 msgstr "系统 ({0})"

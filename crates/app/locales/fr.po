@@ -710,6 +710,9 @@ msgstr "Bêta"
 msgid "Bid"
 msgstr "Achat"
 
+msgid "Bidirectional alert sync over Tailscale"
+msgstr ""
+
 msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
 msgstr ""
 
@@ -3773,6 +3776,9 @@ msgstr "Ouverture"
 msgid "Optimize"
 msgstr "Optimiser"
 
+msgid "Optionally transfer alert-runtime credentials into the OS keychain with explicit consent during pairing."
+msgstr ""
+
 msgid "Orange"
 msgstr "Orange"
 
@@ -4751,6 +4757,9 @@ msgstr "Secondes"
 msgid "Secret key"
 msgstr "Clé secrète"
 
+msgid "Secure credential transfer"
+msgstr ""
+
 msgid "See the symbol, alert price, and crossing direction right in the notification."
 msgstr "Retrouvez le symbole, le niveau d’alerte et le sens du franchissement dans la notification."
 
@@ -5265,6 +5274,9 @@ msgstr "Filigrane du symbole"
 
 msgid "Symbols"
 msgstr "Symboles"
+
+msgid "Sync alerts between two installations with an always-on host and client. Background evaluation ensures exactly-once notifications."
+msgstr ""
 
 msgid "System ({0})"
 msgstr "Système ({0})"
