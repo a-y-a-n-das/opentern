@@ -5,7 +5,7 @@ use crate::i18n::tr;
 use crate::theme::Theme;
 use egui::Ui;
 use opentern_core::Store;
-use opentern_core::sync::{Channel, PairingConfig, discover_tailscale_peers, perform_handshake, resolve_peer_addr};
+use opentern_core::sync::{Channel, PairingConfig, SyncMessage, discover_tailscale_peers, perform_handshake, resolve_peer_addr};
 use std::sync::mpsc::channel;
 use std::time::{Duration, Instant};
 
@@ -227,6 +227,32 @@ impl App {
                                                                     approved: true,
                                                                 };
                                                                 let _ = store.save_pairing(&cfg);
+
+                                                                if copy_creds {
+                                                                    let mut creds = std::collections::HashMap::new();
+                                                                    if let Some(token) = opentern_core::secrets::get(crate::alerts::TELEGRAM_TOKEN) {
+                                                                        creds.insert(crate::alerts::TELEGRAM_TOKEN.to_string(), token);
+                                                                    }
+                                                                    if let Some(pw) = opentern_core::secrets::get(crate::alerts::EMAIL_PASSWORD) {
+                                                                        creds.insert(crate::alerts::EMAIL_PASSWORD.to_string(), pw);
+                                                                    }
+                                                                    let mut settings = std::collections::HashMap::new();
+                                                                    if let Some(chat) = store.value(crate::alerts::TELEGRAM_CHAT) {
+                                                                        settings.insert(crate::alerts::TELEGRAM_CHAT.to_string(), chat);
+                                                                    }
+                                                                    if let Some(to) = store.value(crate::alerts::EMAIL_TO) {
+                                                                        settings.insert(crate::alerts::EMAIL_TO.to_string(), to);
+                                                                    }
+                                                                    if let Ok(res_addr) = resolve_peer_addr(&host_addr)
+                                                                        && let Ok(strm) = std::net::TcpStream::connect_timeout(&res_addr, Duration::from_secs(2))
+                                                                        && let Ok(mut c) = Channel::new(strm, true)
+                                                                    {
+                                                                        if perform_handshake(&mut c, "client", &host_addr, true).is_ok() {
+                                                                            let _ = c.send(&SyncMessage::SyncCredentials { credentials: creds, settings });
+                                                                            let _ = c.recv();
+                                                                        }
+                                                                    }
+                                                                }
                                                             }
                                                             let _ = tx.send(PairingStatus::Success);
                                                         }
