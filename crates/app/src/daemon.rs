@@ -191,9 +191,15 @@ pub fn run(dir: PathBuf, demo: bool) -> i32 {
             .filter(|(a, _)| a.active)
             .map(|(a, _)| a.clone())
             .collect();
-        if active.is_empty() {
+        if active.is_empty() && !is_host {
             crate::diag::crumb("alerts: none active, stopping");
             break;
+        }
+        if is_host {
+            let scripts = crate::settings::Folders::load(&store)
+                .scripts
+                .unwrap_or_else(|| dir.join("scripts"));
+            alerts = Alerts::load(&store, scripts);
         }
         alerts.watcher.sync(active.iter(), &|r| hub.send(r));
         let fire = alerts.evaluate(&mut store, |a, w, now| w.probe(a, now));
