@@ -14,7 +14,7 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
             Ok(l) => l,
             Err(_) => return,
         };
-        let _ = listener.set_nonblocking(true);
+        let _ = listener.set_nonblocking(false);
         while !cancel.load(Ordering::Relaxed) {
             match listener.accept() {
                 Ok((stream, peer_addr)) => {
@@ -22,7 +22,8 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                         continue;
                     }
                     let dir = dir.clone();
-                    thread::spawn(move || {
+                    // Handle session in a dedicated thread with error recovery
+                    let _ = thread::Builder::new().name("sync-host-session".into()).spawn(move || {
                         let Ok(mut store) = Store::open(&dir) else { return };
                         let Some(pairing) = store.pairing().ok().flatten() else { return };
                         if pairing.role != "host" {
@@ -33,11 +34,8 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                         }
                     });
                 }
-                Err(ref e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                    thread::sleep(Duration::from_millis(100));
-                }
                 Err(_) => {
-                    thread::sleep(Duration::from_millis(500));
+                    thread::sleep(Duration::from_millis(200));
                 }
             }
         }
@@ -47,7 +45,8 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
 pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
     thread::spawn(move || {
         while !cancel.load(Ordering::Relaxed) {
-            thread::sleep(Duration::from_secs(3));
+            // Poll every 15 seconds to avoid thread/connection flooding
+            thread::sleep(Duration::from_secs(15));
             let Ok(mut store) = Store::open(&dir) else { continue };
             let Some(pairing) = store.pairing().ok().flatten() else { continue };
             if pairing.role != "client" || pairing.tailscale_addr.is_empty() {
@@ -57,7 +56,7 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                 Ok(a) => a,
                 Err(_) => continue,
             };
-            let Ok(stream) = std::net::TcpStream::connect_timeout(&resolved_addr, Duration::from_secs(2)) else {
+            let Ok(stream) = std::net::TcpStream::connect_timeout(&resolved_addr, Duration::from_secs(3)) else {
                 continue;
             };
             if let Ok(mut channel) = Channel::new(stream, &pairing.secret_key, true) {
