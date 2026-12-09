@@ -95,6 +95,8 @@ pub struct Delivery {
     pub sound: bool,
     pub webhook: String,
     pub telegram_chat: Option<String>,
+    pub telegram_token: Option<String>,
+    pub email_pw: Option<String>,
     pub email: Option<EmailTo>,
 }
 
@@ -163,8 +165,10 @@ fn deliver(d: &Delivery) {
         }
     }
     if let Some(chat) = &d.telegram_chat {
-        match opentern_core::secrets::get(TELEGRAM_TOKEN).ok_or(()) {
-            Ok(token) => {
+        let token = d.telegram_token.clone()
+            .or_else(|| opentern_core::secrets::get(TELEGRAM_TOKEN));
+        match token {
+            Some(token) => {
                 let url = format!("https://api.telegram.org/bot{token}/sendMessage");
                 if let Err(e) =
                     ureq::post(&url).send_form([("chat_id", chat.as_str()), ("text", d.telegram_message.as_str())])
@@ -174,17 +178,19 @@ fn deliver(d: &Delivery) {
                     crate::diag::crumb(format!("telegram failed: {msg}"));
                 }
             }
-            Err(_) => crate::diag::crumb("telegram: no bot token in the keychain"),
+            None => crate::diag::crumb("telegram: no bot token in the keychain or settings"),
         }
     }
     if let Some(e) = &d.email {
-        match opentern_core::secrets::get(EMAIL_PASSWORD) {
+        let pw = d.email_pw.clone()
+            .or_else(|| opentern_core::secrets::get(EMAIL_PASSWORD));
+        match pw {
             Some(pw) => {
                 if let Err(err) = send_email(e, &pw, &d.title, &d.body) {
                     crate::diag::crumb(format!("email to {} failed: {}", e.host, err.replace(&pw, "…")));
                 }
             }
-            None => crate::diag::crumb("email: no password in the keychain"),
+            None => crate::diag::crumb("email: no password in the keychain or settings"),
         }
     }
 }
@@ -410,6 +416,10 @@ impl Alerts {
                 .then(|| store.value(TELEGRAM_CHAT))
                 .flatten()
                 .filter(|c| !c.trim().is_empty());
+            let token = opentern_core::secrets::get(TELEGRAM_TOKEN)
+                .or_else(|| store.value(TELEGRAM_TOKEN));
+            let email_pw = opentern_core::secrets::get(EMAIL_PASSWORD)
+                .or_else(|| store.value(EMAIL_PASSWORD));
             let email = a.email.then(|| email_to(store)).flatten();
             let _ = tx.send(Delivery {
                 title: format!("Opentern: {name}"),
@@ -419,6 +429,8 @@ impl Alerts {
                 sound: a.sound,
                 webhook: a.webhook.clone(),
                 telegram_chat: chat,
+                telegram_token: token,
+                email_pw,
                 email,
             });
         }
