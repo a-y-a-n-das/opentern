@@ -24,6 +24,7 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                     if !is_tailscale_ip(peer_addr.ip()) {
                         continue;
                     }
+                    println!("Opentern Host: incoming connection accepted from {peer_addr}");
                     let dir = dir.clone();
                     let _ = thread::Builder::new().name("sync-host-session".into()).spawn(move || {
                         let Ok(mut store) = Store::open(&dir) else { return };
@@ -112,8 +113,10 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
 
 fn host_session(store: &mut Store, channel: &mut Channel) {
     if perform_handshake(channel, "host", &opentern_core::handoff::device_name(), false).is_err() {
+        println!("Opentern Host: handshake failed with client.");
         return;
     }
+    println!("Opentern Host: client successfully authenticated and paired.");
     while let Ok(msg) = channel.recv() {
         match msg {
             SyncMessage::PushAlerts { alerts } => {

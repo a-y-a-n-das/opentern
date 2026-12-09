@@ -33,6 +33,17 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.14",
+        items: &[
+            Item {
+                icon: ph::TERMINAL,
+                title: nt!("Interactive host terminal logs"),
+                body: nt!("Remote host CLI and background daemon print real-time connection, sync, and firing events."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.13",
         items: &[
             Item {

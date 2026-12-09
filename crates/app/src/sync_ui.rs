@@ -218,9 +218,10 @@ impl App {
                                                     match perform_handshake(&mut chan, "client", &opentern_core::handoff::device_name(), true) {
                                                         Ok(()) => {
                                                             if let Ok(mut store) = Store::open(&dir) {
+                                                                let host_addr_clone = host_addr.clone();
                                                                 let cfg = PairingConfig {
                                                                     role: "client".into(),
-                                                                    peer_name: host_addr.clone(),
+                                                                    peer_name: host_addr_clone.clone(),
                                                                     tailscale_addr: host_addr,
                                                                     paired_at: jiff::Timestamp::now().as_millisecond(),
                                                                     settings_transferred: copy_creds,
@@ -243,11 +244,11 @@ impl App {
                                                                     if let Some(to) = store.value(crate::alerts::EMAIL_TO) {
                                                                         settings.insert(crate::alerts::EMAIL_TO.to_string(), to);
                                                                     }
-                                                                    if let Ok(res_addr) = resolve_peer_addr(&host_addr)
+                                                                    if let Ok(res_addr) = resolve_peer_addr(&host_addr_clone)
                                                                         && let Ok(strm) = std::net::TcpStream::connect_timeout(&res_addr, Duration::from_secs(2))
                                                                         && let Ok(mut c) = Channel::new(strm, true)
                                                                     {
-                                                                        if perform_handshake(&mut c, "client", &host_addr, true).is_ok() {
+                                                                        if perform_handshake(&mut c, "client", &host_addr_clone, true).is_ok() {
                                                                             let _ = c.send(&SyncMessage::SyncCredentials { credentials: creds, settings });
                                                                             let _ = c.recv();
                                                                         }

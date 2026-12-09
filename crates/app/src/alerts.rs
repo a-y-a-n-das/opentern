@@ -252,7 +252,7 @@ impl Alerts {
                 if store.pairing().ok().flatten().is_some_and(|p| p.role == "client") {
                     let dir = store.dir().to_path_buf();
                     std::thread::spawn(move || {
-                        if let Ok(mut s) = opentern_core::Store::open(&dir) {
+                        if let Ok(s) = opentern_core::Store::open(&dir) {
                             if let Ok(Some(pairing)) = s.pairing() {
                                 if let Ok(resolved) = opentern_core::sync::resolve_peer_addr(&pairing.tailscale_addr) {
                                     if let Ok(stream) = std::net::TcpStream::connect_timeout(&resolved, std::time::Duration::from_secs(2)) {

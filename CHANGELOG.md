@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.14 (2026-12-09)
+
+### Added
+- **Interactive terminal responsiveness for host CLI and daemon.** Clear real-time terminal logging on remote hosts for incoming connections, handshakes, alert synchronization, and notification firing events.
+
 ## 0.4.13 (2026-12-09)
 
 ### Added

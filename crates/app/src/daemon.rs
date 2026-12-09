@@ -205,7 +205,8 @@ pub fn run(dir: PathBuf, demo: bool) -> i32 {
         let fire = alerts.evaluate(&mut store, |a, w, now| w.probe(a, now));
         for (i, msg) in fire {
             let price = alerts.watcher.price(&alerts.list[i].0.symbol).unwrap_or(f64::NAN);
-            alerts.fire(&mut store, i, price, msg);
+            let fired = alerts.fire(&mut store, i, price, msg);
+            println!("Opentern Host Daemon: Shared alert '{}' ({}) fired! Notification sent.", fired.name, fired.symbol);
             fired_away += 1;
             let _ = store.set_value(FIRED_AWAY, &fired_away.to_string());
         }
