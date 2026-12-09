@@ -539,9 +539,6 @@ msgstr "День Австралии"
 msgid "Authenticated alert sync pairing"
 msgstr "Authenticated alert sync pairing"
 
-msgid "Authentication failed or incompatible version."
-msgstr "Authentication failed or incompatible version."
-
 msgid "Auto"
 msgstr "Авто"
 
@@ -719,8 +716,8 @@ msgstr "Покупка"
 msgid "Bidirectional alert sync over Tailscale"
 msgstr "Bidirectional alert sync over Tailscale"
 
-msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
-msgstr "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgid "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
+msgstr "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1211,8 +1208,11 @@ msgstr "Индексы сравнены"
 msgid "Compared with"
 msgstr "В сравнении с"
 
-msgid "Connecting and authenticating securely..."
-msgstr "Connecting and authenticating securely..."
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connecting securely over Tailscale..."
+msgstr "Connecting securely over Tailscale..."
 
 msgid "Connection dropped, trying again"
 msgstr "Соединение прервалось, повторная попытка"
@@ -1621,6 +1621,9 @@ msgstr "Разница"
 msgid "Directional Movement Index"
 msgstr "Индекс направленного движения"
 
+msgid "Discovered Tailscale Peers:"
+msgstr "Discovered Tailscale Peers:"
+
 msgid "Display cumulative volume"
 msgstr "Показывать накопленный объём"
 
@@ -1876,8 +1879,8 @@ msgstr "Ввести адрес"
 msgid "Enter both the stop and the limit price."
 msgstr "Введите стоп- и лимитную цену."
 
-msgid "Enter host address and pairing code."
-msgstr "Enter host address and pairing code."
+msgid "Enter host address."
+msgstr "Enter host address."
 
 #, message
 msgid "Enter how far the stop trails the price."
@@ -3099,6 +3102,9 @@ msgstr "Измерить"
 msgid "Measure (or Shift+drag)"
 msgstr "Измерить (или Shift+перетаскивание)"
 
+msgid "Measuring..."
+msgstr "Measuring..."
+
 msgid "Median"
 msgstr "Медиана"
 
@@ -3885,12 +3891,6 @@ msgstr "Pair as Client"
 msgid "Pair with Host or Become Host"
 msgstr "Pair with Host or Become Host"
 
-msgid "Pairing Code / Secret:"
-msgstr "Pairing Code / Secret:"
-
-msgid "Pairing code cannot be empty."
-msgstr "Pairing code cannot be empty."
-
 msgid "Paper Trading"
 msgstr "Демоторговля"
 
@@ -3960,9 +3960,6 @@ msgstr "Приостановить оповещения"
 msgid "Peace Memorial Day"
 msgstr "День мира"
 
-msgid "Peer:"
-msgstr "Peer:"
-
 msgid "Per contract"
 msgstr "За контракт"
 
@@ -4020,6 +4017,9 @@ msgstr "Выберите первый график"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Скрипты Pine, Luau и JavaScript изолированы внутри Opentern. Это более безопасный вариант."
+
+msgid "Ping:"
+msgstr "Ping:"
 
 msgid "Pink"
 msgstr "Розовый"
@@ -4736,6 +4736,9 @@ msgstr "Скрипты"
 msgid "Scroll to the most recent bar"
 msgstr "К последнему бару"
 
+msgid "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+msgstr "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+
 msgid "Search"
 msgstr "Поиск"
 
@@ -5150,6 +5153,9 @@ msgstr "Строка статуса"
 msgid "Status line and scale text"
 msgstr "Текст строки состояния и шкалы"
 
+msgid "Status:"
+msgstr "Status:"
+
 msgid "StdDev"
 msgstr "Ст. откл."
 
@@ -5240,8 +5246,8 @@ msgstr "Настройки стратегии: капитал, размер за
 msgid "Style"
 msgstr "Стиль"
 
-msgid "Successfully paired and authenticated!"
-msgstr "Successfully paired and authenticated!"
+msgid "Successfully connected!"
+msgstr "Successfully connected!"
 
 msgid "Summer Bank Holiday"
 msgstr "Летний банковский выходной"
@@ -6267,6 +6273,9 @@ msgstr "Ноль"
 
 msgid "Zero Line"
 msgstr "Нулевая линия"
+
+msgid "Zero-config alert sync pairing"
+msgstr "Zero-config alert sync pairing"
 
 msgid "Zig Zag"
 msgstr "Зигзаг"

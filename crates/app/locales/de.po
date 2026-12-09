@@ -539,9 +539,6 @@ msgstr "Australia Day"
 msgid "Authenticated alert sync pairing"
 msgstr "Authenticated alert sync pairing"
 
-msgid "Authentication failed or incompatible version."
-msgstr "Authentication failed or incompatible version."
-
 msgid "Auto"
 msgstr "Auto"
 
@@ -719,8 +716,8 @@ msgstr "Geld"
 msgid "Bidirectional alert sync over Tailscale"
 msgstr "Bidirectional alert sync over Tailscale"
 
-msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
-msgstr "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgid "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
+msgstr "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1211,8 +1208,11 @@ msgstr "Indizes verglichen"
 msgid "Compared with"
 msgstr "Verglichen mit"
 
-msgid "Connecting and authenticating securely..."
-msgstr "Connecting and authenticating securely..."
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connecting securely over Tailscale..."
+msgstr "Connecting securely over Tailscale..."
 
 msgid "Connection dropped, trying again"
 msgstr "Verbindung abgebrochen, neuer Versuch"
@@ -1621,6 +1621,9 @@ msgstr "Differenz"
 msgid "Directional Movement Index"
 msgstr "Directional Movement Index"
 
+msgid "Discovered Tailscale Peers:"
+msgstr "Discovered Tailscale Peers:"
+
 msgid "Display cumulative volume"
 msgstr "Kumuliertes Volumen anzeigen"
 
@@ -1876,8 +1879,8 @@ msgstr "Adresse eingeben"
 msgid "Enter both the stop and the limit price."
 msgstr "Gib sowohl den Stop- als auch den Limitpreis ein."
 
-msgid "Enter host address and pairing code."
-msgstr "Enter host address and pairing code."
+msgid "Enter host address."
+msgstr "Enter host address."
 
 #, message
 msgid "Enter how far the stop trails the price."
@@ -3099,6 +3102,9 @@ msgstr "Messen"
 msgid "Measure (or Shift+drag)"
 msgstr "Messen (oder Umschalt+Ziehen)"
 
+msgid "Measuring..."
+msgstr "Measuring..."
+
 msgid "Median"
 msgstr "Median"
 
@@ -3885,12 +3891,6 @@ msgstr "Pair as Client"
 msgid "Pair with Host or Become Host"
 msgstr "Pair with Host or Become Host"
 
-msgid "Pairing Code / Secret:"
-msgstr "Pairing Code / Secret:"
-
-msgid "Pairing code cannot be empty."
-msgstr "Pairing code cannot be empty."
-
 msgid "Paper Trading"
 msgstr "Papierhandel"
 
@@ -3960,9 +3960,6 @@ msgstr "Alarme pausieren"
 msgid "Peace Memorial Day"
 msgstr "Friedensgedenktag"
 
-msgid "Peer:"
-msgstr "Peer:"
-
 msgid "Per contract"
 msgstr "Pro Kontrakt"
 
@@ -4020,6 +4017,9 @@ msgstr "Wähle deinen ersten Chart"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine-, Luau- und JavaScript-Skripte bleiben in Opentern abgeschottet. Sie sind sicherere Alternativen."
+
+msgid "Ping:"
+msgstr "Ping:"
 
 msgid "Pink"
 msgstr "Pink"
@@ -4736,6 +4736,9 @@ msgstr "Skripte"
 msgid "Scroll to the most recent bar"
 msgstr "Zum neuesten Balken scrollen"
 
+msgid "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+msgstr "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+
 msgid "Search"
 msgstr "Suchen"
 
@@ -5150,6 +5153,9 @@ msgstr "Statuszeile"
 msgid "Status line and scale text"
 msgstr "Statuszeilen- und Skalierungstext"
 
+msgid "Status:"
+msgstr "Status:"
+
 msgid "StdDev"
 msgstr "StdAbw."
 
@@ -5240,8 +5246,8 @@ msgstr "Strategieeinstellungen: Kapital, Ordergröße, Kommission, Slippage und 
 msgid "Style"
 msgstr "Stil"
 
-msgid "Successfully paired and authenticated!"
-msgstr "Successfully paired and authenticated!"
+msgid "Successfully connected!"
+msgstr "Successfully connected!"
 
 msgid "Summer Bank Holiday"
 msgstr "Summer Bank Holiday"
@@ -6267,6 +6273,9 @@ msgstr "Null"
 
 msgid "Zero Line"
 msgstr "Nulllinie"
+
+msgid "Zero-config alert sync pairing"
+msgstr "Zero-config alert sync pairing"
 
 msgid "Zig Zag"
 msgstr "Zig Zag"

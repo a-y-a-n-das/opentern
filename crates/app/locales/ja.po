@@ -539,9 +539,6 @@ msgstr "オーストラリア・デー"
 msgid "Authenticated alert sync pairing"
 msgstr "Authenticated alert sync pairing"
 
-msgid "Authentication failed or incompatible version."
-msgstr "Authentication failed or incompatible version."
-
 msgid "Auto"
 msgstr "自動"
 
@@ -719,8 +716,8 @@ msgstr "買気配"
 msgid "Bidirectional alert sync over Tailscale"
 msgstr "Bidirectional alert sync over Tailscale"
 
-msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
-msgstr "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgid "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
+msgstr "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1211,8 +1208,11 @@ msgstr "指数を比較しました"
 msgid "Compared with"
 msgstr "比較対象"
 
-msgid "Connecting and authenticating securely..."
-msgstr "Connecting and authenticating securely..."
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connecting securely over Tailscale..."
+msgstr "Connecting securely over Tailscale..."
 
 msgid "Connection dropped, trying again"
 msgstr "接続が切れました。もう一度試しています"
@@ -1621,6 +1621,9 @@ msgstr "差"
 msgid "Directional Movement Index"
 msgstr "方向性指数 (DMI)"
 
+msgid "Discovered Tailscale Peers:"
+msgstr "Discovered Tailscale Peers:"
+
 msgid "Display cumulative volume"
 msgstr "累積出来高を表示"
 
@@ -1876,8 +1879,8 @@ msgstr "アドレスを入力"
 msgid "Enter both the stop and the limit price."
 msgstr "逆指値と指値の両方を入力してください。"
 
-msgid "Enter host address and pairing code."
-msgstr "Enter host address and pairing code."
+msgid "Enter host address."
+msgstr "Enter host address."
 
 #, message
 msgid "Enter how far the stop trails the price."
@@ -3099,6 +3102,9 @@ msgstr "計測"
 msgid "Measure (or Shift+drag)"
 msgstr "計測 (または Shift+ドラッグ)"
 
+msgid "Measuring..."
+msgstr "Measuring..."
+
 msgid "Median"
 msgstr "中央値"
 
@@ -3885,12 +3891,6 @@ msgstr "Pair as Client"
 msgid "Pair with Host or Become Host"
 msgstr "Pair with Host or Become Host"
 
-msgid "Pairing Code / Secret:"
-msgstr "Pairing Code / Secret:"
-
-msgid "Pairing code cannot be empty."
-msgstr "Pairing code cannot be empty."
-
 msgid "Paper Trading"
 msgstr "デモ取引"
 
@@ -3960,9 +3960,6 @@ msgstr "アラートを停止"
 msgid "Peace Memorial Day"
 msgstr "平和記念日"
 
-msgid "Peer:"
-msgstr "Peer:"
-
 msgid "Per contract"
 msgstr "1枚あたり"
 
@@ -4020,6 +4017,9 @@ msgstr "最初のチャートを選択"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine、Luau、JavaScriptのスクリプトはOpentern内に隔離されます。より安全な選択肢です。"
+
+msgid "Ping:"
+msgstr "Ping:"
 
 msgid "Pink"
 msgstr "ピンク"
@@ -4736,6 +4736,9 @@ msgstr "スクリプト"
 msgid "Scroll to the most recent bar"
 msgstr "最新の足へスクロール"
 
+msgid "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+msgstr "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+
 msgid "Search"
 msgstr "検索"
 
@@ -5150,6 +5153,9 @@ msgstr "ステータスライン"
 msgid "Status line and scale text"
 msgstr "ステータスラインと目盛りのテキスト"
 
+msgid "Status:"
+msgstr "Status:"
+
 msgid "StdDev"
 msgstr "標準偏差"
 
@@ -5240,8 +5246,8 @@ msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリ�
 msgid "Style"
 msgstr "スタイル"
 
-msgid "Successfully paired and authenticated!"
-msgstr "Successfully paired and authenticated!"
+msgid "Successfully connected!"
+msgstr "Successfully connected!"
 
 msgid "Summer Bank Holiday"
 msgstr "夏の銀行休業日"
@@ -6267,6 +6273,9 @@ msgstr "ゼロ"
 
 msgid "Zero Line"
 msgstr "ゼロライン"
+
+msgid "Zero-config alert sync pairing"
+msgstr "Zero-config alert sync pairing"
 
 msgid "Zig Zag"
 msgstr "ジグザグ"

@@ -248,6 +248,29 @@ impl Alerts {
                 }
                 self.fed.remove(&id);
                 self.seen.remove(&id);
+
+                if store.pairing().ok().flatten().is_some_and(|p| p.role == "client") {
+                    let dir = store.dir().to_path_buf();
+                    std::thread::spawn(move || {
+                        if let Ok(mut s) = opentern_core::Store::open(&dir) {
+                            if let Ok(Some(pairing)) = s.pairing() {
+                                if let Ok(resolved) = opentern_core::sync::resolve_peer_addr(&pairing.tailscale_addr) {
+                                    if let Ok(stream) = std::net::TcpStream::connect_timeout(&resolved, std::time::Duration::from_secs(2)) {
+                                        if let Ok(mut channel) = opentern_core::sync::Channel::new(stream, true) {
+                                            if opentern_core::sync::perform_handshake(&mut channel, "client", &pairing.peer_name, true).is_ok() {
+                                                let alerts = s.alerts();
+                                                let alert_jsons: Vec<String> = alerts.into_iter().map(|(_, j)| j).collect();
+                                                let _ = channel.send(&opentern_core::sync::SyncMessage::PushAlerts { alerts: alert_jsons });
+                                                let _ = channel.recv();
+                                                println!("Opentern Client: immediately synced alert to host upon creation.");
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
             }
             Err(e) => crate::diag::crumb(format!("couldn't save an alert: {e}")),
         }

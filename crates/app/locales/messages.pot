@@ -539,9 +539,6 @@ msgstr ""
 msgid "Authenticated alert sync pairing"
 msgstr ""
 
-msgid "Authentication failed or incompatible version."
-msgstr ""
-
 msgid "Auto"
 msgstr ""
 
@@ -719,7 +716,7 @@ msgstr ""
 msgid "Bidirectional alert sync over Tailscale"
 msgstr ""
 
-msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgid "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
 msgstr ""
 
 #, message
@@ -1211,7 +1208,10 @@ msgstr ""
 msgid "Compared with"
 msgstr ""
 
-msgid "Connecting and authenticating securely..."
+msgid "Connected"
+msgstr ""
+
+msgid "Connecting securely over Tailscale..."
 msgstr ""
 
 msgid "Connection dropped, trying again"
@@ -1621,6 +1621,9 @@ msgstr ""
 msgid "Directional Movement Index"
 msgstr ""
 
+msgid "Discovered Tailscale Peers:"
+msgstr ""
+
 msgid "Display cumulative volume"
 msgstr ""
 
@@ -1876,7 +1879,7 @@ msgstr ""
 msgid "Enter both the stop and the limit price."
 msgstr ""
 
-msgid "Enter host address and pairing code."
+msgid "Enter host address."
 msgstr ""
 
 #, message
@@ -3099,6 +3102,9 @@ msgstr ""
 msgid "Measure (or Shift+drag)"
 msgstr ""
 
+msgid "Measuring..."
+msgstr ""
+
 msgid "Median"
 msgstr ""
 
@@ -3885,12 +3891,6 @@ msgstr ""
 msgid "Pair with Host or Become Host"
 msgstr ""
 
-msgid "Pairing Code / Secret:"
-msgstr ""
-
-msgid "Pairing code cannot be empty."
-msgstr ""
-
 msgid "Paper Trading"
 msgstr ""
 
@@ -3960,9 +3960,6 @@ msgstr ""
 msgid "Peace Memorial Day"
 msgstr ""
 
-msgid "Peer:"
-msgstr ""
-
 msgid "Per contract"
 msgstr ""
 
@@ -4019,6 +4016,9 @@ msgid "Pick your first chart"
 msgstr ""
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
+msgstr ""
+
+msgid "Ping:"
 msgstr ""
 
 msgid "Pink"
@@ -4736,6 +4736,9 @@ msgstr ""
 msgid "Scroll to the most recent bar"
 msgstr ""
 
+msgid "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+msgstr ""
+
 msgid "Search"
 msgstr ""
 
@@ -5150,6 +5153,9 @@ msgstr ""
 msgid "Status line and scale text"
 msgstr ""
 
+msgid "Status:"
+msgstr ""
+
 msgid "StdDev"
 msgstr ""
 
@@ -5240,7 +5246,7 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-msgid "Successfully paired and authenticated!"
+msgid "Successfully connected!"
 msgstr ""
 
 msgid "Summer Bank Holiday"
@@ -6266,6 +6272,9 @@ msgid "Zero"
 msgstr ""
 
 msgid "Zero Line"
+msgstr ""
+
+msgid "Zero-config alert sync pairing"
 msgstr ""
 
 msgid "Zig Zag"

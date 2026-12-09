@@ -539,9 +539,6 @@ msgstr "ऑस्ट्रेलिया दिवस"
 msgid "Authenticated alert sync pairing"
 msgstr "Authenticated alert sync pairing"
 
-msgid "Authentication failed or incompatible version."
-msgstr "Authentication failed or incompatible version."
-
 msgid "Auto"
 msgstr "ऑटो"
 
@@ -719,8 +716,8 @@ msgstr "बिड"
 msgid "Bidirectional alert sync over Tailscale"
 msgstr "Bidirectional alert sync over Tailscale"
 
-msgid "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
-msgstr "Bidirectional alert synchronization over Tailscale. The designated host evaluates shared alerts in the background and sends notifications once. Both installations stay in sync automatically."
+msgid "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
+msgstr "Bidirectional alert synchronization over Tailscale. Connect using the host's Tailscale IP or MagicDNS name."
 
 #, message
 msgid "Binance has no {0} bars"
@@ -1211,8 +1208,11 @@ msgstr "सूचकांकों की तुलना की"
 msgid "Compared with"
 msgstr "इससे तुलना"
 
-msgid "Connecting and authenticating securely..."
-msgstr "Connecting and authenticating securely..."
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connecting securely over Tailscale..."
+msgstr "Connecting securely over Tailscale..."
 
 msgid "Connection dropped, trying again"
 msgstr "कनेक्शन टूट गया, फिर से कोशिश हो रही है"
@@ -1621,6 +1621,9 @@ msgstr "अंतर"
 msgid "Directional Movement Index"
 msgstr "दिशात्मक गति सूचकांक"
 
+msgid "Discovered Tailscale Peers:"
+msgstr "Discovered Tailscale Peers:"
+
 msgid "Display cumulative volume"
 msgstr "संचयी वॉल्यूम दिखाएँ"
 
@@ -1876,8 +1879,8 @@ msgstr "पता डालें"
 msgid "Enter both the stop and the limit price."
 msgstr "स्टॉप और लिमिट दोनों भाव डालें।"
 
-msgid "Enter host address and pairing code."
-msgstr "Enter host address and pairing code."
+msgid "Enter host address."
+msgstr "Enter host address."
 
 #, message
 msgid "Enter how far the stop trails the price."
@@ -3099,6 +3102,9 @@ msgstr "मापें"
 msgid "Measure (or Shift+drag)"
 msgstr "मापें (या Shift+खींचें)"
 
+msgid "Measuring..."
+msgstr "Measuring..."
+
 msgid "Median"
 msgstr "माध्यिका"
 
@@ -3885,12 +3891,6 @@ msgstr "Pair as Client"
 msgid "Pair with Host or Become Host"
 msgstr "Pair with Host or Become Host"
 
-msgid "Pairing Code / Secret:"
-msgstr "Pairing Code / Secret:"
-
-msgid "Pairing code cannot be empty."
-msgstr "Pairing code cannot be empty."
-
 msgid "Paper Trading"
 msgstr "पेपर ट्रेडिंग"
 
@@ -3960,9 +3960,6 @@ msgstr "अलर्ट रोकें"
 msgid "Peace Memorial Day"
 msgstr "शांति स्मृति दिवस"
 
-msgid "Peer:"
-msgstr "Peer:"
-
 msgid "Per contract"
 msgstr "प्रति कॉन्ट्रैक्ट"
 
@@ -4020,6 +4017,9 @@ msgstr "अपना पहला चार्ट चुनें"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside Opentern. They are safer alternatives."
 msgstr "Pine, Luau और JavaScript स्क्रिप्ट Opentern के भीतर सीमित रहती हैं। ये ज़्यादा सुरक्षित विकल्प हैं।"
+
+msgid "Ping:"
+msgstr "Ping:"
 
 msgid "Pink"
 msgstr "गुलाबी"
@@ -4736,6 +4736,9 @@ msgstr "स्क्रिप्ट"
 msgid "Scroll to the most recent bar"
 msgstr "नवीनतम बार पर जाएँ"
 
+msgid "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+msgstr "Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."
+
 msgid "Search"
 msgstr "खोजें"
 
@@ -5150,6 +5153,9 @@ msgstr "स्टेटस लाइन"
 msgid "Status line and scale text"
 msgstr "स्टेटस लाइन और स्केल टेक्स्ट"
 
+msgid "Status:"
+msgstr "Status:"
+
 msgid "StdDev"
 msgstr "मानक विचलन"
 
@@ -5240,8 +5246,8 @@ msgstr "स्ट्रैटेजी सेटिंग्स: पूँजी
 msgid "Style"
 msgstr "शैली"
 
-msgid "Successfully paired and authenticated!"
-msgstr "Successfully paired and authenticated!"
+msgid "Successfully connected!"
+msgstr "Successfully connected!"
 
 msgid "Summer Bank Holiday"
 msgstr "ग्रीष्म बैंक अवकाश"
@@ -6267,6 +6273,9 @@ msgstr "शून्य"
 
 msgid "Zero Line"
 msgstr "शून्य रेखा"
+
+msgid "Zero-config alert sync pairing"
+msgstr "Zero-config alert sync pairing"
 
 msgid "Zig Zag"
 msgstr "ज़िग ज़ैग"
