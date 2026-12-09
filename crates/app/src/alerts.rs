@@ -265,9 +265,13 @@ impl Alerts {
         let now = now_ms();
         let mut fire: Vec<(usize, String)> = Vec::new();
         let mut expired = Vec::new();
+        let is_client = store.pairing().ok().flatten().is_some_and(|p| p.role == "client");
         for i in 0..self.list.len() {
             let a = &self.list[i].0;
             if !a.active {
+                continue;
+            }
+            if a.shared && is_client {
                 continue;
             }
             if a.expired(now) {
