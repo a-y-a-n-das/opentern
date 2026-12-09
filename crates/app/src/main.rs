@@ -168,6 +168,7 @@ fn main() -> eframe::Result<()> {
             tailscale_addr: "0.0.0.0".into(),
             paired_at: jiff::Timestamp::now().as_millisecond(),
             settings_transferred: true,
+            approved: true,
         };
         let _ = store.save_pairing(&cfg);
     }
@@ -180,6 +181,7 @@ fn main() -> eframe::Result<()> {
             tailscale_addr: host_addr,
             paired_at: jiff::Timestamp::now().as_millisecond(),
             settings_transferred: true,
+            approved: true,
         };
         let _ = store.save_pairing(&cfg);
     }

@@ -34,6 +34,7 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                                 tailscale_addr: "0.0.0.0".into(),
                                 paired_at: jiff::Timestamp::now().as_millisecond(),
                                 settings_transferred: true,
+                                approved: true,
                             };
                             let _ = store.save_pairing(&cfg);
                             cfg
