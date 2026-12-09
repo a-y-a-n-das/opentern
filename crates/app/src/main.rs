@@ -89,6 +89,7 @@ OPTIONS:
                         when it closes, or at login)
     --host              Run as the always-on headless alert host (implies --daemon)
     --client-host <ADDR> Pair as a client with a host at startup
+    --set-secret <KEY> <VALUE> Save a secret into the OS keychain headlessly
     --licenses          Print the licenses of the libraries, fonts and icons it includes
     -V, --version       Print version
     -h, --help          Print this help
@@ -138,6 +139,22 @@ fn main() -> eframe::Result<()> {
                 daemon = true;
             }
             "--client-host" => client_host = args.next(),
+            "--set-secret" => {
+                let key = args.next();
+                let val = args.next();
+                if let (Some(k), Some(v)) = (key, val) {
+                    if let Err(e) = opentern_core::secrets::set(&k, &v) {
+                        eprintln!("Failed to save secret: {e}");
+                        std::process::exit(1);
+                    } else {
+                        println!("Successfully saved secret '{k}' to OS keychain.");
+                        std::process::exit(0);
+                    }
+                } else {
+                    eprintln!("--set-secret requires <KEY> and <VALUE>");
+                    std::process::exit(2);
+                }
+            }
             other => {
                 eprintln!("opentern: unknown option {other} (try --help)");
                 std::process::exit(2);

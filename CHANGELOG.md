@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.15 (2026-12-09)
+
+### Added
+- **Headless credential management CLI (`--set-secret`).** Easily store Telegram bot tokens and SMTP passwords directly into the OS keychain on remote servers.
+
 ## 0.4.14 (2026-12-09)
 
 ### Added
