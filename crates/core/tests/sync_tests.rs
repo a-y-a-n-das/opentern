@@ -1,4 +1,4 @@
-use opentern_core::sync::{Channel, SyncMessage, is_tailscale_ip};
+use opentern_core::sync::{Channel, SyncMessage, is_tailscale_ip, perform_handshake};
 use std::net::{IpAddr, Ipv4Addr, TcpListener, TcpStream};
 use std::thread;
 
@@ -11,15 +11,31 @@ fn test_tailscale_ip_detection() {
 }
 
 #[test]
+fn test_perform_handshake_success() {
+    let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let addr = listener.local_addr().unwrap();
+
+    let server_handle = thread::spawn(move || {
+        let (stream, _) = listener.accept().unwrap();
+        let mut channel = Channel::new(stream, false).unwrap();
+        perform_handshake(&mut channel, "host", "host-device", false).unwrap();
+    });
+
+    let stream = TcpStream::connect(addr).unwrap();
+    let mut channel = Channel::new(stream, true).unwrap();
+    perform_handshake(&mut channel, "client", "client-device", true).unwrap();
+
+    server_handle.join().unwrap();
+}
+
+#[test]
 fn test_encrypted_sync_channel() {
     let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
     let addr = listener.local_addr().unwrap();
-    let secret = b"my-shared-pairing-secret-key-32b!".to_vec();
 
-    let secret_server = secret.clone();
     let server_handle = thread::spawn(move || {
         let (stream, _) = listener.accept().unwrap();
-        let mut channel = Channel::new(stream, &secret_server, false).unwrap();
+        let mut channel = Channel::new(stream, false).unwrap();
         let msg = channel.recv().unwrap();
         match msg {
             SyncMessage::Hello { peer_name, .. } => {
@@ -35,7 +51,7 @@ fn test_encrypted_sync_channel() {
     });
 
     let stream = TcpStream::connect(addr).unwrap();
-    let mut channel = Channel::new(stream, &secret, true).unwrap();
+    let mut channel = Channel::new(stream, true).unwrap();
     channel
         .send(&SyncMessage::Hello {
             role: "client".into(),

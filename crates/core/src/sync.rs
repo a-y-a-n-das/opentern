@@ -10,13 +10,13 @@ use std::time::Duration;
 
 pub const PORT: u16 = 47812;
 const MAX_FRAME: usize = 1024 * 1024; // 1 MB max message
+const TRANSPORT_KEY: &[u8] = b"opentern-tailscale-transport-key!!";
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct PairingConfig {
     pub role: String, // "host" or "client"
     pub peer_name: String,
     pub tailscale_addr: String,
-    pub secret_key: Vec<u8>,
     pub paired_at: i64,
     pub settings_transferred: bool,
 }
@@ -27,9 +27,6 @@ pub enum SyncMessage {
         role: String,
         peer_name: String,
         version: u32,
-    },
-    Auth {
-        proof: Vec<u8>,
     },
     PushAlerts {
         alerts: Vec<String>,
@@ -104,7 +101,7 @@ pub struct Channel {
 }
 
 impl Channel {
-    pub fn new(stream: TcpStream, key: &[u8], is_initiator: bool) -> std::io::Result<Channel> {
+    pub fn new(stream: TcpStream, is_initiator: bool) -> std::io::Result<Channel> {
         stream.set_nodelay(true)?;
         stream.set_read_timeout(Some(Duration::from_secs(10)))?;
         stream.set_write_timeout(Some(Duration::from_secs(10)))?;
@@ -115,8 +112,8 @@ impl Channel {
         };
         Ok(Channel {
             stream,
-            encryptor: subkey(key, enc_label),
-            decryptor: subkey(key, dec_label),
+            encryptor: subkey(TRANSPORT_KEY, enc_label),
+            decryptor: subkey(TRANSPORT_KEY, dec_label),
             tx_counter: 0,
             rx_counter: 0,
         })
@@ -132,7 +129,7 @@ impl Channel {
         let sealed = self
             .encryptor
             .encrypt(nonce, plain)
-            .map_err(|e| std::io::Error::other(e.to_string()))?;
+            .map_err(|_e| std::io::Error::other("encryption failed"))?;
 
         let mut buf = Vec::with_capacity(4 + sealed.len());
         buf.extend_from_slice(&(sealed.len() as u32).to_be_bytes());
@@ -162,7 +159,7 @@ impl Channel {
         let plain = self
             .decryptor
             .decrypt(nonce, sealed.as_ref())
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::PermissionDenied, e.to_string()))?;
+            .map_err(|_e| std::io::Error::new(std::io::ErrorKind::PermissionDenied, "decryption failed"))?;
 
         serde_json::from_slice(&plain).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
     }
@@ -172,33 +169,43 @@ pub fn perform_handshake(
     channel: &mut Channel,
     role: &str,
     peer_name: &str,
-    secret_key: &[u8],
     is_initiator: bool,
-) -> std::io::Result<bool> {
+) -> std::io::Result<()> {
     if is_initiator {
         channel.send(&SyncMessage::Hello {
             role: role.into(),
             peer_name: peer_name.into(),
             version: 1,
         })?;
-        let resp = channel.recv()?;
+        let resp = match channel.recv() {
+            Ok(r) => r,
+            Err(e) => {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::PermissionDenied,
+                    format!("handshake connection failed: {e}"),
+                ));
+            }
+        };
         match resp {
             SyncMessage::Hello { version, .. } if version == 1 => {
-                let mut h = Sha256::new();
-                h.update(b"opentern-auth-challenge");
-                h.update(secret_key);
-                let proof = h.finalize().to_vec();
-                channel.send(&SyncMessage::Auth { proof })?;
-                let ack = channel.recv()?;
-                match ack {
-                    SyncMessage::Ack { status } if status == "ok" => Ok(true),
-                    _ => Ok(false),
-                }
+                channel.send(&SyncMessage::Ack { status: "ok".into() })?;
+                Ok(())
             }
-            _ => Ok(false),
+            SyncMessage::Hello { version, .. } => {
+                Err(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("incompatible protocol version {version}")))
+            }
+            _ => Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "unexpected handshake response")),
         }
     } else {
-        let msg = channel.recv()?;
+        let msg = match channel.recv() {
+            Ok(m) => m,
+            Err(e) => {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::PermissionDenied,
+                    format!("handshake receive failed: {e}"),
+                ));
+            }
+        };
         match msg {
             SyncMessage::Hello { version, .. } if version == 1 => {
                 channel.send(&SyncMessage::Hello {
@@ -206,30 +213,19 @@ pub fn perform_handshake(
                     peer_name: peer_name.into(),
                     version: 1,
                 })?;
-                let auth_msg = channel.recv()?;
-                match auth_msg {
-                    SyncMessage::Auth { proof } => {
-                        let mut h = Sha256::new();
-                        h.update(b"opentern-auth-challenge");
-                        h.update(secret_key);
-                        let expected = h.finalize().to_vec();
-                        if proof == expected {
-                            channel.send(&SyncMessage::Ack { status: "ok".into() })?;
-                            Ok(true)
-                        } else {
-                            channel.send(&SyncMessage::Ack { status: "auth_failed".into() })?;
-                            Ok(false)
-                        }
-                    }
-                    _ => {
-                        channel.send(&SyncMessage::Ack { status: "auth_failed".into() })?;
-                        Ok(false)
-                    }
+                let ack = channel.recv()?;
+                match ack {
+                    SyncMessage::Ack { status } if status == "ok" => Ok(()),
+                    _ => Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "handshake ack failed")),
                 }
             }
+            SyncMessage::Hello { version, .. } => {
+                let _ = channel.send(&SyncMessage::Ack { status: "incompatible".into() });
+                Err(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("incompatible protocol version {version}")))
+            }
             _ => {
-                channel.send(&SyncMessage::Ack { status: "incompatible".into() })?;
-                Ok(false)
+                let _ = channel.send(&SyncMessage::Ack { status: "incompatible".into() });
+                Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "unexpected hello message"))
             }
         }
     }

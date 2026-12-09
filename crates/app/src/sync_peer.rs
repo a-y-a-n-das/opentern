@@ -22,14 +22,13 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                         continue;
                     }
                     let dir = dir.clone();
-                    // Handle session in a dedicated thread with error recovery
                     let _ = thread::Builder::new().name("sync-host-session".into()).spawn(move || {
                         let Ok(mut store) = Store::open(&dir) else { return };
-                        let Some(pairing) = store.pairing().ok().flatten() else { return };
-                        if pairing.role != "host" {
+                        let pairing = store.pairing().ok().flatten();
+                        if pairing.is_none() {
                             return;
                         }
-                        if let Ok(mut channel) = Channel::new(stream, &pairing.secret_key, false) {
+                        if let Ok(mut channel) = Channel::new(stream, false) {
                             host_session(&mut store, &mut channel);
                         }
                     });
@@ -45,7 +44,6 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
 pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
     thread::spawn(move || {
         while !cancel.load(Ordering::Relaxed) {
-            // Poll every 15 seconds to avoid thread/connection flooding
             thread::sleep(Duration::from_secs(15));
             let Ok(mut store) = Store::open(&dir) else { continue };
             let Some(pairing) = store.pairing().ok().flatten() else { continue };
@@ -59,8 +57,8 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
             let Ok(stream) = std::net::TcpStream::connect_timeout(&resolved_addr, Duration::from_secs(3)) else {
                 continue;
             };
-            if let Ok(mut channel) = Channel::new(stream, &pairing.secret_key, true) {
-                if perform_handshake(&mut channel, "client", &pairing.peer_name, &pairing.secret_key, true).unwrap_or(false) {
+            if let Ok(mut channel) = Channel::new(stream, true) {
+                if perform_handshake(&mut channel, "client", &pairing.peer_name, true).is_ok() {
                     let alerts = store.alerts();
                     let alert_jsons: Vec<String> = alerts.into_iter().map(|(_, j)| j).collect();
                     if !alert_jsons.is_empty() {
@@ -102,15 +100,11 @@ pub fn start_client_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
 }
 
 fn host_session(store: &mut Store, channel: &mut Channel) {
-    let secret = store.pairing().ok().flatten().map(|p| p.secret_key).unwrap_or_default();
-    if !perform_handshake(channel, "host", &opentern_core::handoff::device_name(), &secret, false).unwrap_or(false) {
+    if perform_handshake(channel, "host", &opentern_core::handoff::device_name(), false).is_err() {
         return;
     }
     while let Ok(msg) = channel.recv() {
         match msg {
-            SyncMessage::Hello { .. } => {
-                let _ = channel.send(&SyncMessage::Ack { status: "welcome".into() });
-            }
             SyncMessage::PushAlerts { alerts } => {
                 for json in alerts {
                     if let Ok(mut a) = serde_json::from_str::<opentern_engine::alerts::Alert>(&json) {

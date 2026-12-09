@@ -11,12 +11,10 @@ fn test_local_bidirectional_alert_sync_flow() {
     let mut host_store = Store::open(dir_host.path()).unwrap();
     let mut client_store = Store::open(dir_client.path()).unwrap();
 
-    let secret = b"test-shared-secret-key-32bytes!!!!".to_vec();
     let pairing = PairingConfig {
         role: "host".into(),
         peer_name: "host-pc".into(),
         tailscale_addr: "127.0.0.1".into(),
-        secret_key: secret.clone(),
         paired_at: 1000,
         settings_transferred: true,
     };
@@ -25,7 +23,6 @@ fn test_local_bidirectional_alert_sync_flow() {
         role: "client".into(),
         peer_name: "client-pc".into(),
         tailscale_addr: "127.0.0.1".into(),
-        secret_key: secret.clone(),
         paired_at: 1000,
         settings_transferred: true,
     }).unwrap();
@@ -34,10 +31,9 @@ fn test_local_bidirectional_alert_sync_flow() {
     let port = listener.local_addr().unwrap().port();
 
     let dir_host_path = dir_host.path().to_path_buf();
-    let server_secret = secret.clone();
     let server_handle = thread::spawn(move || {
         let (stream, _) = listener.accept().unwrap();
-        let mut channel = Channel::new(stream, &server_secret, false).unwrap();
+        let mut channel = Channel::new(stream, false).unwrap();
         let mut store = Store::open(&dir_host_path).unwrap();
         while let Ok(msg) = channel.recv() {
             match msg {
@@ -58,7 +54,7 @@ fn test_local_bidirectional_alert_sync_flow() {
     });
 
     let stream = TcpStream::connect(format!("127.0.0.1:{}", port)).unwrap();
-    let mut client_channel = Channel::new(stream, &secret, true).unwrap();
+    let mut client_channel = Channel::new(stream, true).unwrap();
 
     let alert_json = "{\"id\":0,\"uuid\":\"test-uuid-123\",\"revision\":1,\"shared\":true,\"name\":\"BTC Alert\",\"symbol\":\"BINANCE:BTCUSDT\",\"tf\":\"1m\",\"condition\":{\"Price\":{\"op\":\"GreaterThan\",\"value\":50000.0}},\"freq\":\"Once\",\"message\":\"BTC > 50k\",\"active\":true}";
     client_channel.send(&SyncMessage::PushAlerts { alerts: vec![alert_json.into()] }).unwrap();

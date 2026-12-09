@@ -317,7 +317,7 @@ impl Store {
     /// Pairing configuration for alert sync.
     pub fn pairing(&self) -> Result<Option<crate::sync::PairingConfig>> {
         let mut q = self.conn.prepare(
-            "SELECT role, peer_name, tailscale_addr, secret_key, paired_at, settings_transferred FROM pairing LIMIT 1",
+            "SELECT role, peer_name, tailscale_addr, paired_at, settings_transferred FROM pairing LIMIT 1",
         )?;
         let res = q
             .query_row([], |r| {
@@ -325,9 +325,8 @@ impl Store {
                     role: r.get(0)?,
                     peer_name: r.get(1)?,
                     tailscale_addr: r.get(2)?,
-                    secret_key: r.get(3)?,
-                    paired_at: r.get(4)?,
-                    settings_transferred: r.get::<_, i64>(5)? != 0,
+                    paired_at: r.get(3)?,
+                    settings_transferred: r.get::<_, i64>(4)? != 0,
                 })
             })
             .optional()?;
@@ -342,7 +341,7 @@ impl Store {
                 cfg.role,
                 cfg.peer_name,
                 cfg.tailscale_addr,
-                cfg.secret_key,
+                Vec::<u8>::new(),
                 cfg.paired_at,
                 cfg.settings_transferred as i64
             ],
