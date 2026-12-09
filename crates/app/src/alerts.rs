@@ -337,19 +337,25 @@ impl Alerts {
             .map(|t| t.to_string())
             .unwrap_or_default();
         let default_message = script_message.is_empty() && a.message.trim().is_empty();
-        let message = if !script_message.is_empty() {
+        let mut message = if !script_message.is_empty() {
             script_message
         } else if a.message.trim().is_empty() {
             format!("{} — {}", ticker, a.condition.summary())
         } else {
             opentern_engine::alerts::fill_message(&a.message, &ticker, &exchange, &a.tf, price, &time)
         };
+        if a.shared {
+            message.push('*');
+        }
         // Kept in English, sent in the interface's language.
-        let body = if message == format!("{ticker} — {}", a.condition.summary()) {
+        let mut body = if message.trim_end_matches('*') == format!("{ticker} — {}", a.condition.summary()) {
             format!("{ticker} — {}", condition(&a.condition))
         } else {
             message.clone()
         };
+        if a.shared && !body.ends_with('*') {
+            body.push('*');
+        }
         let name = if a.name.is_empty() {
             ticker.clone()
         } else {
@@ -395,7 +401,7 @@ impl Alerts {
 }
 
 fn telegram_message(alert: &Alert, ticker: &str, name: &str, body: &str, default_message: bool) -> String {
-    let text = if default_message {
+    let mut text = if default_message {
         match &alert.condition {
             Condition::Price { op, value } => match op {
                 opentern_engine::alerts::Op::Crossing => trf!("{} crossed {}", ticker, num(*value)),
@@ -409,6 +415,9 @@ fn telegram_message(alert: &Alert, ticker: &str, name: &str, body: &str, default
     } else {
         format!("{name}: {body}")
     };
+    if alert.shared && !text.ends_with('*') {
+        text.push('*');
+    }
     format!("🔔 {text}")
 }
 
