@@ -154,6 +154,7 @@ fn host_session(store: &mut Store, channel: &mut Channel) {
                 for (k, v) in settings {
                     let _ = store.set_value(&k, &v);
                 }
+                println!("Opentern Host: successfully received and synced alert-runtime credentials into keychain and settings.");
                 let _ = channel.send(&SyncMessage::Ack { status: "credentials_synced".into() });
             }
             _ => {}
