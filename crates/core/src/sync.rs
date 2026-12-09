@@ -19,6 +19,48 @@ pub struct PairingConfig {
     pub tailscale_addr: String,
     pub paired_at: i64,
     pub settings_transferred: bool,
+    pub approved: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TailscalePeer {
+    pub hostname: String,
+    pub ip: String,
+    pub online: bool,
+}
+
+pub fn discover_tailscale_peers() -> Vec<TailscalePeer> {
+    let output = std::process::Command::new("tailscale")
+        .arg("status")
+        .arg("--json")
+        .output();
+    let Ok(out) = output else {
+        return Vec::new();
+    };
+    if !out.status.success() {
+        return Vec::new();
+    }
+    let Ok(val) = serde_json::from_slice::<serde_json::Value>(&out.stdout) else {
+        return Vec::new();
+    };
+    let mut peers = Vec::new();
+    if let Some(peer_map) = val.get("Peer").and_then(|p| p.as_object()) {
+        for (_, p) in peer_map {
+            let hostname = p.get("HostName").and_then(|h| h.as_str()).unwrap_or("Unknown").to_string();
+            let online = p.get("Online").and_then(|o| o.as_bool()).unwrap_or(false);
+            let ips = p.get("TailscaleIPs").and_then(|i| i.as_array());
+            if let Some(ip_arr) = ips {
+                if let Some(ip_val) = ip_arr.first().and_then(|v| v.as_str()) {
+                    peers.push(TailscalePeer {
+                        hostname,
+                        ip: ip_val.to_string(),
+                        online,
+                    });
+                }
+            }
+        }
+    }
+    peers
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -28,6 +70,8 @@ pub enum SyncMessage {
         peer_name: String,
         version: u32,
     },
+    Ping,
+    Pong,
     PushAlerts {
         alerts: Vec<String>,
     }, // serialized alert JSONs

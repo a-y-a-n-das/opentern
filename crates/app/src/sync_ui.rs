@@ -1,11 +1,11 @@
-//! Alert sync settings view: simple IP/MagicDNS pairing over Tailscale.
+//! Alert sync settings view: Tailscale peer discovery and connection status over Tailscale.
 
 use crate::app::App;
 use crate::i18n::tr;
 use crate::theme::Theme;
 use egui::Ui;
 use opentern_core::Store;
-use opentern_core::sync::{Channel, PairingConfig, perform_handshake, resolve_peer_addr};
+use opentern_core::sync::{Channel, PairingConfig, discover_tailscale_peers, perform_handshake, resolve_peer_addr};
 use std::sync::mpsc::channel;
 use std::time::{Duration, Instant};
 
@@ -142,6 +142,21 @@ impl App {
                 ui.heading(tr("Pair with Host or Become Host"));
                 ui.add_space(8.0);
 
+                let discovered = discover_tailscale_peers();
+                if !discovered.is_empty() {
+                    ui.label(tr("Discovered Tailscale Peers:"));
+                    ui.add_space(4.0);
+                    for peer in discovered {
+                        ui.horizontal(|ui| {
+                            let label = format!("{} ({}) — {}", peer.hostname, peer.ip, if peer.online { "Online" } else { "Offline" });
+                            if ui.button(label).clicked() {
+                                state.host_addr = peer.ip.clone();
+                            }
+                        });
+                    }
+                    ui.add_space(12.0);
+                }
+
                 ui.vertical(|ui| {
                     ui.label(tr("Host Tailscale IP / MagicDNS:"));
                     ui.add_space(2.0);
@@ -172,6 +187,7 @@ impl App {
                         tailscale_addr: "0.0.0.0".into(),
                         paired_at: jiff::Timestamp::now().as_millisecond(),
                         settings_transferred: state.copy_credentials,
+                        approved: true,
                     };
                     if let Err(e) = self.store.save_pairing(&cfg) {
                         state.status = PairingStatus::Failed(e.to_string());
@@ -208,6 +224,7 @@ impl App {
                                                                     tailscale_addr: host_addr,
                                                                     paired_at: jiff::Timestamp::now().as_millisecond(),
                                                                     settings_transferred: copy_creds,
+                                                                    approved: true,
                                                                 };
                                                                 let _ = store.save_pairing(&cfg);
                                                             }

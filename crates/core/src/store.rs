@@ -327,6 +327,7 @@ impl Store {
                     tailscale_addr: r.get(2)?,
                     paired_at: r.get(3)?,
                     settings_transferred: r.get::<_, i64>(4)? != 0,
+                    approved: true,
                 })
             })
             .optional()?;

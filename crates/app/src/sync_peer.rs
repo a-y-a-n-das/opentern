@@ -1,7 +1,7 @@
 //! Background sync server for host and sync client loop.
 
 use opentern_core::Store;
-use opentern_core::sync::{Channel, SyncMessage, PORT, is_tailscale_ip, perform_handshake};
+use opentern_core::sync::{Channel, PairingConfig, SyncMessage, PORT, is_tailscale_ip, perform_handshake};
 use std::net::TcpListener;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -12,7 +12,10 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
     thread::spawn(move || {
         let listener = match TcpListener::bind(("0.0.0.0", PORT)) {
             Ok(l) => l,
-            Err(_) => return,
+            Err(e) => {
+                eprintln!("Opentern Host Error: could not bind to sync port {PORT}: {e}. Ensure no other Opentern host is running.");
+                return;
+            }
         };
         let _ = listener.set_nonblocking(false);
         while !cancel.load(Ordering::Relaxed) {
@@ -24,10 +27,17 @@ pub fn start_host_sync(dir: std::path::PathBuf, cancel: Arc<AtomicBool>) {
                     let dir = dir.clone();
                     let _ = thread::Builder::new().name("sync-host-session".into()).spawn(move || {
                         let Ok(mut store) = Store::open(&dir) else { return };
-                        let pairing = store.pairing().ok().flatten();
-                        if pairing.is_none() {
-                            return;
-                        }
+                        let _pairing = store.pairing().ok().flatten().unwrap_or_else(|| {
+                            let cfg = PairingConfig {
+                                role: "host".into(),
+                                peer_name: opentern_core::handoff::device_name(),
+                                tailscale_addr: "0.0.0.0".into(),
+                                paired_at: jiff::Timestamp::now().as_millisecond(),
+                                settings_transferred: true,
+                            };
+                            let _ = store.save_pairing(&cfg);
+                            cfg
+                        });
                         if let Ok(mut channel) = Channel::new(stream, false) {
                             host_session(&mut store, &mut channel);
                         }

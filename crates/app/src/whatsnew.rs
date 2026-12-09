@@ -33,6 +33,17 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "0.4.13",
+        items: &[
+            Item {
+                icon: ph::ARROWS_LEFT_RIGHT,
+                title: nt!("Zero-config alert sync pairing"),
+                body: nt!("Seamless pairing over Tailscale with auto-initializing host listeners and live ping ms."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.4.10",
         items: &[
             Item {

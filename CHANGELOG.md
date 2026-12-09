@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.13 (2026-12-09)
+
+### Added
+- **Seamless zero-config pairing and robust socket listeners.** Auto-initialization of host pairing records on demand and explicit port-binding diagnostics to eliminate connection resets.
+
 ## 0.4.10 (2026-12-08)
 
 ### Added

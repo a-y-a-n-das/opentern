@@ -16,6 +16,7 @@ fn test_headless_host_and_client_sync_lifecycle() {
         tailscale_addr: "0.0.0.0".into(),
         paired_at: 1000,
         settings_transferred: true,
+        approved: true,
     }).unwrap();
 
     let mut client_store = Store::open(client_dir.path()).unwrap();
@@ -25,6 +26,7 @@ fn test_headless_host_and_client_sync_lifecycle() {
         tailscale_addr: "127.0.0.1".into(),
         paired_at: 1000,
         settings_transferred: true,
+        approved: true,
     }).unwrap();
 
     let listener = TcpListener::bind(("127.0.0.1", PORT)).unwrap();

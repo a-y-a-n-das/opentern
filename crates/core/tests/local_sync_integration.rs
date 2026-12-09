@@ -17,6 +17,7 @@ fn test_local_bidirectional_alert_sync_flow() {
         tailscale_addr: "127.0.0.1".into(),
         paired_at: 1000,
         settings_transferred: true,
+        approved: true,
     };
     host_store.save_pairing(&pairing).unwrap();
     client_store.save_pairing(&PairingConfig {
@@ -25,6 +26,7 @@ fn test_local_bidirectional_alert_sync_flow() {
         tailscale_addr: "127.0.0.1".into(),
         paired_at: 1000,
         settings_transferred: true,
+        approved: true,
     }).unwrap();
 
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
