@@ -84,6 +84,7 @@ pub struct App {
     /// The Settings page, when open (it takes the chart area).
     pub settings: Option<crate::settings::SettingsPage>,
     pub(crate) sync_settings_state: Option<crate::sync_ui::SyncSettings>,
+    pub(crate) sync_cancel: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
     pub scripts: Vec<crate::scripting::ScriptRun>,
     /// Strategy runs and the Strategy Report's state.
     pub strategies: crate::strategy::Strategies,
@@ -213,14 +214,6 @@ impl App {
             demo,
             std::sync::Arc::new(move || wake_ctx.request_repaint()),
         );
-        if let Ok(Some(pairing)) = store.pairing() {
-            let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-            if pairing.role == "host" {
-                crate::sync_peer::start_host_sync(store.dir().to_path_buf(), cancel);
-            } else if pairing.role == "client" {
-                crate::sync_peer::start_client_sync(store.dir().to_path_buf(), cancel);
-            }
-        }
         let folders = crate::settings::Folders::load(&store);
         let logos = crate::logos::Logos::new(
             store.dir().join("logos"),
@@ -300,6 +293,7 @@ impl App {
             price_menu: None,
             settings: None,
             sync_settings_state: None,
+            sync_cancel: None,
             scripts: Vec::new(),
             strategies: Default::default(),
             paper,
@@ -364,6 +358,15 @@ impl App {
             {
                 app.draw_styles.insert(tool, template.style);
                 app.draw_texts.insert(tool, template.text);
+            }
+        }
+        if let Ok(Some(pairing)) = app.store.pairing() {
+            let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+            app.sync_cancel = Some(cancel.clone());
+            if pairing.role == "host" {
+                crate::sync_peer::start_host_sync(app.store.dir().to_path_buf(), cancel);
+            } else if pairing.role == "client" {
+                crate::sync_peer::start_client_sync(app.store.dir().to_path_buf(), cancel);
             }
         }
         app.send_credentials();
